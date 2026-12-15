@@ -1,0 +1,2 @@
+# Preserve source snapshot bytes so provenance hashes survive Linux checkout.
+* -text
