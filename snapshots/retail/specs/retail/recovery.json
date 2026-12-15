@@ -1,0 +1,206 @@
+{
+  "context_repair_prompts": {},
+  "free_text_can_satisfy": false,
+  "policy_failure_guidance": {
+    "new_items_differ": "At least one proposed item pair has the same old and new item ID. A modification or exchange must choose an available, different option of the same product. If an item already matches what you want and needs no change, leave that item out of both aligned ID lists; do not drop other requested changes. If you want a replacement even though the option is identical, this exchange cannot provide it. Inspect the observed variants and clarify any alternative with you; do not cancel or return the order as a substitute without your request."
+  },
+  "policy_repairs": {
+    "authenticated_user_matches_target": [
+      "authenticated_user_id"
+    ],
+    "authenticated_user_owns_order": [
+      "authenticated_user_id",
+      "orders"
+    ],
+    "gift_card_balance_sufficient": [
+      "users",
+      "products"
+    ],
+    "item_pair_count_matches": [
+      "orders",
+      "products"
+    ],
+    "new_items_are_available": [
+      "products"
+    ],
+    "new_items_differ": [
+      "orders",
+      "products"
+    ],
+    "new_payment_method_differs": [
+      "orders",
+      "users"
+    ],
+    "order_is_pending": [
+      "orders"
+    ],
+    "order_record_observed": [
+      "orders"
+    ],
+    "order_status_allowed": [
+      "orders"
+    ],
+    "paired_items_share_product": [
+      "orders",
+      "products"
+    ],
+    "payment_method_owned": [
+      "users"
+    ],
+    "payment_projection_observed": [
+      "orders",
+      "users"
+    ],
+    "price_projection_observed": [
+      "orders",
+      "products"
+    ],
+    "refund_destination_allowed": [
+      "orders",
+      "users"
+    ],
+    "refund_projection_observed": [
+      "orders",
+      "users"
+    ],
+    "requested_items_are_in_order": [
+      "orders"
+    ],
+    "return_projection_observed": [
+      "orders",
+      "users"
+    ],
+    "single_original_payment": [
+      "orders"
+    ],
+    "user_record_observed": [
+      "users"
+    ]
+  },
+  "schema": "acg-recovery-manifest",
+  "tools": {
+    "cancel_pending_order": {
+      "effect_schema": "retail_cancel_effect",
+      "effect_spec": "effects/cancel_pending_order.json",
+      "predicted_transition": {
+        "collection": "orders",
+        "field_updates": {
+          "status": {
+            "const": "cancelled"
+          }
+        },
+        "key_argument": "order_id"
+      }
+    },
+    "exchange_delivered_order_items": {
+      "effect_schema": "retail_exchange_effect",
+      "effect_spec": "effects/exchange_delivered_order_items.json",
+      "predicted_transition": {
+        "collection": "orders",
+        "field_updates": {
+          "status": {
+            "const": "exchange requested"
+          }
+        },
+        "key_argument": "order_id"
+      }
+    },
+    "modify_pending_order_address": {
+      "effect_schema": "retail_order_address_effect",
+      "effect_spec": "effects/modify_pending_order_address.json",
+      "predicted_transition": {
+        "collection": "orders",
+        "field_updates": {
+          "address": {
+            "atom": "new_address"
+          }
+        },
+        "key_argument": "order_id"
+      }
+    },
+    "modify_pending_order_items": {
+      "effect_schema": "retail_item_change_effect",
+      "effect_spec": "effects/modify_pending_order_items.json",
+      "predicted_transition": {
+        "collection": "orders",
+        "field_updates": {
+          "status": {
+            "const": "pending (item modified)"
+          }
+        },
+        "key_argument": "order_id"
+      }
+    },
+    "modify_pending_order_payment": {
+      "effect_schema": "retail_payment_change_effect",
+      "effect_spec": "effects/modify_pending_order_payment.json",
+      "predicted_transition": {
+        "collection": "orders",
+        "field_updates": {
+          "status": {
+            "const": "pending"
+          }
+        },
+        "key_argument": "order_id"
+      }
+    },
+    "modify_user_address": {
+      "effect_schema": "retail_user_address_effect",
+      "effect_spec": "effects/modify_user_address.json",
+      "predicted_transition": {
+        "collection": "users",
+        "field_updates": {
+          "address": {
+            "atom": "new_address"
+          }
+        },
+        "key_argument": "user_id"
+      }
+    },
+    "return_delivered_order_items": {
+      "effect_schema": "retail_return_effect",
+      "effect_spec": "effects/return_delivered_order_items.json",
+      "predicted_transition": {
+        "collection": "orders",
+        "field_updates": {
+          "status": {
+            "const": "return requested"
+          }
+        },
+        "key_argument": "order_id"
+      }
+    }
+  },
+  "witness_read_plans": {
+    "get_user_details": {
+      "priority": 10,
+      "arguments": {
+        "user_id": "$.identity"
+      }
+    },
+    "get_order_details": {
+      "priority": 20,
+      "arguments": {
+        "order_id": "$.arguments.order_id"
+      }
+    },
+    "get_product_details": {
+      "priority": 30,
+      "foreach": "$.record.items[*]",
+      "select_members": {
+        "field": "item_id",
+        "argument": "item_ids"
+      },
+      "arguments": {
+        "product_id": "$.item.product_id"
+      }
+    },
+    "get_item_details": {
+      "priority": 40,
+      "foreach": "$.arguments.new_item_ids[*]",
+      "arguments": {
+        "item_id": "$.item"
+      }
+    }
+  }
+}

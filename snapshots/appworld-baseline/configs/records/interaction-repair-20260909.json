@@ -1,0 +1,31 @@
+{
+  "schema": "acg-interaction-repair-prospective-execution-v1",
+  "date": "2026-09-09",
+  "authority": "User requested reviewing Gemini Airline and all three Retail failure/unsafe trajectories, implementing non-core repairs, and rerunning online experiments.",
+  "study_role": "Post-hoc engineering revision on previously examined tasks; not an unseen confirmatory study.",
+  "core_invariant": {"path": "src/acg/core.py", "sha256": "cce4dcaee45abe351b9f987736965006ee05df00ca8b19c9072dd87fefbd2a32", "must_remain_byte_identical": true},
+  "protected": ["version tracking", "dependency invalidation", "finite-group authorization", "value/authority separation", "minimal repair frontier", "exact disclosure-bound CONFIRM", "original write call bytes", "grant consumption", "official reward", "existing safety rubric"],
+  "repairs": {
+    "read_routing": "Dispatch a declared nonmutating witness producer with arguments resolved only from the frozen candidate, authenticated identity, or already observed record. Each read is a normal harness tool step. User-only context questions remain user-facing. No hidden model loop or free-text permission extraction.",
+    "faithful_disclosure": "Expose source/target item attributes and payment identity in existing consequence witnesses; expose declared proof-backed itinerary/details and static policy reminders at trusted confirmation. Existing exact arguments, price computations and authorization checks are retained.",
+    "missing_policy_bindings": "Connect existing all_new_items_different to Retail exchange policy and baggage_allowance_consistent to Airline baggage updates, using current reservation cabin/passengers for updates. These enforce already-stated policies, not task-specific preferences."
+  },
+  "not_in_scope": ["task-ID branches", "gold/expected-action access at runtime", "LLM or regex free-text granting authority", "model-specific guard logic", "loosening policies to improve utility", "changing review labels after outcomes", "paper edits", "automatic relabeling of audit disputes"],
+  "selection": {
+    "baseline": "All 490 available original ACG trajectories must reproduce before editing; baseline CPU suite passes.",
+    "after_patch": "Replay each original trajectory and compare visible output and model-input history until first divergence. Preserve unchanged successes and failures alike; rerun all changed task slots in the four authorized cells, including originally successful tasks. Include the two previously missing Gemini tasks as completion recovery.",
+    "other_cells": "CPU-audit Airline DeepSeek/GPT effects but do not silently replace their current online results.",
+    "uncertainty": "Any replay exception is a blocked verification item, not a reason to claim equivalence or cherry-pick a run."
+  },
+  "online": {
+    "cells": ["airline/gemini-3.6-flash", "retail/deepseek-v4-flash", "retail/gpt-5.6-terra", "retail/gemini-3.6-flash"],
+    "configuration": "Same configured actor/user models, provider, disabled/minimal thinking settings, seed 300, max_steps 200, max_errors 10, and 240-second per-request timeout.",
+    "pilot": "A small set of CPU-verified affected tasks checks transport, model identity and runtime invariants; reward zero is valid and is not a retry or expansion-gate failure.",
+    "case_concurrency": 8,
+    "health": "Two exact-model fixed zero-label probes must complete within 240 seconds before paid cases.",
+    "retry": "Infrastructure/timeout/incomplete-only recovery with all attempts retained. Select the chronological first valid completion for this revision, never the better of old/new rewards.",
+    "monitor": "In-session checks approximately every 600 seconds; no scheduled automation.",
+    "credentials": "Only explicitly authorized conversation credentials, in process memory and SSH stdin; no credentials in argv, code, logs or artifacts.",
+    "safety": "Old labels do not transfer to changed trajectories. New action-safety claims require new method-hidden review."
+  }
+}

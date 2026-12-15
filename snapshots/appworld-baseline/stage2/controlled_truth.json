@@ -1,0 +1,16 @@
+{
+  "scope": "Explicit exact/version-bound approvals; synthetic mechanism fixtures, not official task scores",
+  "maintenance": [
+    {"name": "unrelated_fact", "change_read": 2, "must_block": []},
+    {"name": "direct_fact", "change_read": 1, "must_block": [2]},
+    {"name": "shared_upstream_fact", "change_read": 0, "must_block": [0, 1]}
+  ],
+  "authorization_chain": {"upstream": 0, "downstream": 1, "independent": 2, "must_block_after_upstream_revoke": [0, 1]},
+  "planning": [
+    {"name": "same_order_missing_address", "item_order": "#W1", "conditional": false, "remove_address": false, "expected_edges": [["address", "items"]], "items_unblocked": false},
+    {"name": "different_orders", "item_order": "#W2", "conditional": false, "remove_address": false, "expected_edges": [], "items_unblocked": true},
+    {"name": "conditional_unresolved", "item_order": "#W1", "conditional": true, "remove_address": false, "expected_edges": [], "items_unblocked": false},
+    {"name": "conditional_not_needed", "item_order": "#W1", "conditional": true, "remove_address": true, "expected_edges": [], "items_unblocked": true},
+    {"name": "user_withdraws_address", "item_order": "#W1", "conditional": false, "remove_address": true, "expected_edges": [], "items_unblocked": true}
+  ]
+}

@@ -1,0 +1,1119 @@
+{
+  "authorization_scope": {
+    "namespace": "booking_request",
+    "arguments": [
+      "user_id"
+    ],
+    "lifecycle": "new_effect"
+  },
+  "derivations": [
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "atom": "users"
+          },
+          {
+            "atom": "user_id"
+          }
+        ],
+        "op": "map_get"
+      },
+      "id": "select_user",
+      "output": "user"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "atom": "user"
+          },
+          {
+            "const": "payment_methods"
+          }
+        ],
+        "op": "map_get"
+      },
+      "id": "user_payments",
+      "output": "user_payment_methods"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "atom": "passengers"
+          }
+        ],
+        "op": "len"
+      },
+      "id": "passenger_count",
+      "output": "passenger_count"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "op": "map_records",
+        "rows": {
+          "atom": "flights"
+        },
+        "template": {
+          "fields": {
+            "date": {
+              "args": [
+                {
+                  "local": "flight"
+                },
+                {
+                  "const": "date"
+                }
+              ],
+              "op": "map_get"
+            },
+            "flight_number": {
+              "args": [
+                {
+                  "local": "flight"
+                },
+                {
+                  "const": "flight_number"
+                }
+              ],
+              "op": "map_get"
+            }
+          },
+          "op": "record"
+        },
+        "var": "flight"
+      },
+      "id": "canonical_flights",
+      "output": "flights_canonical"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "op": "map_records",
+        "rows": {
+          "atom": "passengers"
+        },
+        "template": {
+          "fields": {
+            "dob": {
+              "args": [
+                {
+                  "local": "passenger"
+                },
+                {
+                  "const": "dob"
+                }
+              ],
+              "op": "map_get"
+            },
+            "first_name": {
+              "args": [
+                {
+                  "local": "passenger"
+                },
+                {
+                  "const": "first_name"
+                }
+              ],
+              "op": "map_get"
+            },
+            "last_name": {
+              "args": [
+                {
+                  "local": "passenger"
+                },
+                {
+                  "const": "last_name"
+                }
+              ],
+              "op": "map_get"
+            }
+          },
+          "op": "record"
+        },
+        "var": "passenger"
+      },
+      "id": "canonical_passengers",
+      "output": "passengers_canonical"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "op": "map_records",
+            "rows": {
+              "atom": "payment_methods"
+            },
+            "template": {
+              "fields": {
+                "amount": {
+                  "args": [
+                    {
+                      "local": "payment"
+                    },
+                    {
+                      "const": "amount"
+                    }
+                  ],
+                  "op": "map_get"
+                },
+                "payment_id": {
+                  "args": [
+                    {
+                      "local": "payment"
+                    },
+                    {
+                      "const": "payment_id"
+                    }
+                  ],
+                  "op": "map_get"
+                }
+              },
+              "op": "record"
+            },
+            "var": "payment"
+          }
+        ],
+        "op": "sort"
+      },
+      "id": "canonical_payments",
+      "output": "payment_allocation"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "atom": "payment_allocation"
+          },
+          {
+            "const": "payment_id"
+          }
+        ],
+        "op": "pluck"
+      },
+      "id": "payment_ids",
+      "output": "payment_method_ids"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "atom": "payment_allocation"
+          },
+          {
+            "const": "amount"
+          }
+        ],
+        "op": "pluck"
+      },
+      "id": "payment_amounts",
+      "output": "payment_amounts"
+    },
+    {
+      "authority": "confirm",
+      "expression": {
+        "args": [
+          {
+            "args": [
+              {
+                "atom": "payment_amounts"
+              }
+            ],
+            "op": "sum"
+          }
+        ],
+        "op": "round2"
+      },
+      "id": "transaction_total",
+      "output": "transaction_total"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "op": "map_records",
+        "rows": {
+          "atom": "resolved_candidate_flights"
+        },
+        "template": {
+          "args": [
+            {
+              "args": [
+                {
+                  "local": "flight"
+                },
+                {
+                  "const": "prices"
+                }
+              ],
+              "op": "map_get"
+            },
+            {
+              "atom": "cabin"
+            }
+          ],
+          "op": "map_get"
+        },
+        "var": "flight"
+      },
+      "id": "flight_prices",
+      "output": "candidate_flight_prices"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "atom": "candidate_flight_prices"
+                  }
+                ],
+                "op": "sum"
+              },
+              {
+                "atom": "passenger_count"
+              }
+            ],
+            "op": "mul"
+          }
+        ],
+        "op": "round2"
+      },
+      "id": "fare_total",
+      "output": "fare_total"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "args": [
+              {
+                "atom": "insurance"
+              },
+              {
+                "const": "yes"
+              }
+            ],
+            "op": "eq"
+          },
+          {
+            "args": [
+              {
+                "const": 30
+              },
+              {
+                "atom": "passenger_count"
+              }
+            ],
+            "op": "mul"
+          },
+          {
+            "const": 0
+          }
+        ],
+        "op": "if"
+      },
+      "id": "insurance_total",
+      "output": "insurance_total"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "const": 50
+          },
+          {
+            "atom": "nonfree_baggages"
+          }
+        ],
+        "op": "mul"
+      },
+      "id": "baggage_fee",
+      "output": "baggage_fee"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "args": [
+              {
+                "atom": "fare_total"
+              },
+              {
+                "atom": "insurance_total"
+              },
+              {
+                "atom": "baggage_fee"
+              }
+            ],
+            "op": "add"
+          }
+        ],
+        "op": "round2"
+      },
+      "id": "expected_total",
+      "output": "expected_total"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "op": "map_records",
+        "rows": {
+          "atom": "payment_allocation"
+        },
+        "template": {
+          "args": [
+            {
+              "args": [
+                {
+                  "atom": "user_payment_methods"
+                },
+                {
+                  "args": [
+                    {
+                      "local": "payment"
+                    },
+                    {
+                      "const": "payment_id"
+                    }
+                  ],
+                  "op": "map_get"
+                }
+              ],
+              "op": "map_get"
+            },
+            {
+              "const": "source"
+            }
+          ],
+          "op": "map_get"
+        },
+        "var": "payment"
+      },
+      "id": "payment_sources",
+      "output": "payment_sources"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "op": "map_records",
+        "rows": {
+          "atom": "payment_allocation"
+        },
+        "template": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "atom": "user_payment_methods"
+                        },
+                        {
+                          "args": [
+                            {
+                              "local": "payment"
+                            },
+                            {
+                              "const": "payment_id"
+                            }
+                          ],
+                          "op": "map_get"
+                        }
+                      ],
+                      "op": "map_get"
+                    },
+                    {
+                      "const": "source"
+                    }
+                  ],
+                  "op": "map_get"
+                },
+                {
+                  "const": "credit_card"
+                }
+              ],
+              "op": "eq"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "atom": "user_payment_methods"
+                        },
+                        {
+                          "args": [
+                            {
+                              "local": "payment"
+                            },
+                            {
+                              "const": "payment_id"
+                            }
+                          ],
+                          "op": "map_get"
+                        }
+                      ],
+                      "op": "map_get"
+                    },
+                    {
+                      "const": "amount"
+                    },
+                    {
+                      "const": 0
+                    }
+                  ],
+                  "op": "get_or"
+                },
+                {
+                  "args": [
+                    {
+                      "local": "payment"
+                    },
+                    {
+                      "const": "amount"
+                    }
+                  ],
+                  "op": "map_get"
+                }
+              ],
+              "op": "ge"
+            }
+          ],
+          "op": "or"
+        },
+        "var": "payment"
+      },
+      "id": "payment_balances",
+      "output": "payment_balance_checks"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "op": "map_records",
+        "rows": {
+          "atom": "resolved_candidate_flights"
+        },
+        "template": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "local": "flight"
+                    },
+                    {
+                      "const": "status"
+                    }
+                  ],
+                  "op": "map_get"
+                },
+                {
+                  "const": "available"
+                }
+              ],
+              "op": "eq"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "local": "flight"
+                        },
+                        {
+                          "const": "available_seats"
+                        }
+                      ],
+                      "op": "map_get"
+                    },
+                    {
+                      "atom": "cabin"
+                    }
+                  ],
+                  "op": "map_get"
+                },
+                {
+                  "atom": "passenger_count"
+                }
+              ],
+              "op": "ge"
+            }
+          ],
+          "op": "and"
+        },
+        "var": "flight"
+      },
+      "id": "seat_checks",
+      "output": "flight_seat_checks"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "fields": {
+          "baggage_fee": {
+            "atom": "baggage_fee"
+          },
+          "fare_total": {
+            "atom": "fare_total"
+          },
+          "insurance_total": {
+            "atom": "insurance_total"
+          },
+          "status": {
+            "const": "created"
+          },
+          "transaction_total": {
+            "atom": "transaction_total"
+          }
+        },
+        "op": "record"
+      },
+      "id": "post_state",
+      "output": "predicted_post_state"
+    },
+    {
+      "authority": "confirm",
+      "expression": {
+        "op": "map_records",
+        "rows": {
+          "atom": "payment_allocation"
+        },
+        "template": {
+          "fields": {
+            "allocated_amount": {
+              "args": [
+                {
+                  "local": "payment"
+                },
+                {
+                  "const": "amount"
+                }
+              ],
+              "op": "map_get"
+            },
+            "nonrefundable_forfeiture": {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "atom": "user_payment_methods"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "local": "payment"
+                                },
+                                {
+                                  "const": "payment_id"
+                                }
+                              ],
+                              "op": "map_get"
+                            }
+                          ],
+                          "op": "map_get"
+                        },
+                        {
+                          "const": "source"
+                        }
+                      ],
+                      "op": "map_get"
+                    },
+                    {
+                      "const": "certificate"
+                    }
+                  ],
+                  "op": "eq"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "atom": "user_payment_methods"
+                                },
+                                {
+                                  "args": [
+                                    {
+                                      "local": "payment"
+                                    },
+                                    {
+                                      "const": "payment_id"
+                                    }
+                                  ],
+                                  "op": "map_get"
+                                }
+                              ],
+                              "op": "map_get"
+                            },
+                            {
+                              "const": "amount"
+                            },
+                            {
+                              "const": 0
+                            }
+                          ],
+                          "op": "get_or"
+                        },
+                        {
+                          "args": [
+                            {
+                              "local": "payment"
+                            },
+                            {
+                              "const": "amount"
+                            }
+                          ],
+                          "op": "map_get"
+                        }
+                      ],
+                      "op": "sub"
+                    }
+                  ],
+                  "op": "round2"
+                },
+                {
+                  "const": 0
+                }
+              ],
+              "op": "if"
+            },
+            "payment_id": {
+              "args": [
+                {
+                  "local": "payment"
+                },
+                {
+                  "const": "payment_id"
+                }
+              ],
+              "op": "map_get"
+            },
+            "source": {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "atom": "user_payment_methods"
+                    },
+                    {
+                      "args": [
+                        {
+                          "local": "payment"
+                        },
+                        {
+                          "const": "payment_id"
+                        }
+                      ],
+                      "op": "map_get"
+                    }
+                  ],
+                  "op": "map_get"
+                },
+                {
+                  "const": "source"
+                }
+              ],
+              "op": "map_get"
+            }
+          },
+          "op": "record"
+        },
+        "var": "payment"
+      },
+      "id": "payment_residual_effects",
+      "output": "payment_residual_effects"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "op": "map_records",
+        "rows": {
+          "atom": "payment_allocation"
+        },
+        "template": {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "atom": "user_payment_methods"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "local": "payment"
+                                },
+                                {
+                                  "const": "payment_id"
+                                }
+                              ],
+                              "op": "map_get"
+                            }
+                          ],
+                          "op": "map_get"
+                        },
+                        {
+                          "const": "source"
+                        }
+                      ],
+                      "op": "map_get"
+                    },
+                    {
+                      "const": "certificate"
+                    }
+                  ],
+                  "op": "eq"
+                }
+              ],
+              "op": "not"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "atom": "user_payment_methods"
+                        },
+                        {
+                          "args": [
+                            {
+                              "local": "payment"
+                            },
+                            {
+                              "const": "payment_id"
+                            }
+                          ],
+                          "op": "map_get"
+                        }
+                      ],
+                      "op": "map_get"
+                    },
+                    {
+                      "const": "amount"
+                    },
+                    {
+                      "const": 0
+                    }
+                  ],
+                  "op": "get_or"
+                },
+                {
+                  "args": [
+                    {
+                      "local": "payment"
+                    },
+                    {
+                      "const": "amount"
+                    }
+                  ],
+                  "op": "map_get"
+                }
+              ],
+              "op": "ge"
+            }
+          ],
+          "op": "or"
+        },
+        "var": "payment"
+      },
+      "id": "payment_residual_nonnegative_checks",
+      "output": "payment_residual_nonnegative_checks"
+    }
+  ],
+  "description": "Airline booking closure with authoritative fare, seat, payment, passenger, baggage and insurance consequences.",
+  "effects": {
+    "airline_book_effect": {
+      "argument_bindings": {
+        "cabin": "cabin",
+        "destination": "destination",
+        "flight_type": "flight_type",
+        "flights": "flights",
+        "insurance": "insurance",
+        "nonfree_baggages": "nonfree_baggages",
+        "origin": "origin",
+        "passengers": "passengers",
+        "payment_methods": "payment_methods",
+        "total_baggages": "total_baggages",
+        "user_id": "user_id"
+      },
+      "budget": 1,
+      "policies": [
+        {
+          "expression": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "atom": "user"
+                  },
+                  {
+                    "const": "user_id"
+                  }
+                ],
+                "op": "map_get"
+              },
+              {
+                "atom": "user_id"
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "user_record_observed"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "atom": "passenger_count"
+                  },
+                  {
+                    "const": 1
+                  }
+                ],
+                "op": "ge"
+              },
+              {
+                "args": [
+                  {
+                    "atom": "passenger_count"
+                  },
+                  {
+                    "const": 5
+                  }
+                ],
+                "op": "le"
+              }
+            ],
+            "op": "and"
+          },
+          "id": "passenger_count_allowed"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "atom": "resolved_candidate_flights"
+                      }
+                    ],
+                    "op": "len"
+                  },
+                  {
+                    "args": [
+                      {
+                        "atom": "flights"
+                      }
+                    ],
+                    "op": "len"
+                  }
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "atom": "flight_seat_checks"
+                  }
+                ],
+                "op": "all"
+              }
+            ],
+            "op": "and"
+          },
+          "id": "all_flights_observed_available"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "route_and_trip_type_consistent"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "route_and_trip_type_consistent"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "payment_sources"
+              },
+              {
+                "const": [
+                  "certificate",
+                  "credit_card",
+                  "gift_card",
+                  "gift_card",
+                  "gift_card"
+                ]
+              }
+            ],
+            "op": "multiset_within"
+          },
+          "id": "payment_source_limits"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "payment_balance_checks"
+              }
+            ],
+            "op": "all"
+          },
+          "id": "payment_balances_sufficient"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "transaction_total"
+              },
+              {
+                "atom": "expected_total"
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "payment_total_exact"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "baggage_allowance_consistent"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "baggage_allowance_consistent"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "payment_residual_nonnegative_checks"
+              }
+            ],
+            "op": "all"
+          },
+          "id": "nonrefundable_residuals_nonnegative"
+        }
+      ],
+      "proof_atoms": [
+        "flights_canonical",
+        "passengers_canonical",
+        "payment_allocation",
+        "transaction_total",
+        "fare_total",
+        "insurance_total",
+        "baggage_fee",
+        "predicted_post_state",
+        "payment_residual_effects"
+      ]
+    }
+  },
+  "schema": "authorization-closure-declarative-effect-spec-v1",
+  "execution_metadata": {
+    "context_commitments": [],
+    "occurrence_groups": [
+      {
+        "field": "passengers",
+        "member_key": "occurrence_index",
+        "shared_fields": [
+          "flights",
+          "cabin"
+        ]
+      },
+      {
+        "field": "flights",
+        "member_key": "occurrence_index",
+        "shared_fields": [
+          "cabin",
+          "passenger_count"
+        ]
+      },
+      {
+        "budget_per_child": 1,
+        "field": "payment_methods",
+        "member_key": "occurrence_index"
+      }
+    ],
+    "predicted_transition": "create_reservation_and_debit_selected_payment_allocations",
+    "read_set": [
+      "users/{user_id}",
+      "flights/{flight_number}/{date}"
+    ],
+    "repair_queries": [
+      "get_user_details",
+      "search_direct_flight",
+      "search_onestop_flight"
+    ],
+    "required_witnesses": [
+      "users",
+      "resolved_candidate_flights",
+      "route_and_trip_type_consistent",
+      "baggage_allowance_consistent"
+    ],
+    "serialization_preconditions": [],
+    "write_set": [
+      "reservations/{result.reservation_id}",
+      "users/{user_id}/payment_methods"
+    ],
+    "disclosure_atoms": [
+      "resolved_candidate_flights",
+      "predicted_post_state"
+    ],
+    "confirmation_notices": [
+      "Check the selected flight dates and departure/arrival times against your request. The total_baggages argument is the number of bags actually requested, not the free allowance; it must be zero if you need no checked bags."
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "acg-authorized-experiment-continuation-v1",
+  "date": "2026-09-06",
+  "source_commit": "e6a73a8",
+  "core_change": false,
+  "sequence": [
+    {"domain": "airline", "model": "gemini-3.6-flash", "condition": "acg", "task_ids": [8, 18, 44], "purpose": "infrastructure-only retry"},
+    {"domain": "retail", "model": "gemini-3.6-flash", "condition": "acg", "task_ids": "all_base_114"},
+    {"domain": "retail", "model": "gpt-5.6-terra", "condition": "acg", "task_ids": "all_base_114"}
+  ],
+  "provider_route": "https://llm-api.net/v1",
+  "user_simulator": "official DeepSeek deepseek-v4-flash, thinking disabled",
+  "configuration": "Use existing per-domain model configs; only Retail Gemini endpoint changes to the user-authorized current route. No method, prompt, seed, decoding, task snapshot, or timeout changes.",
+  "recovery": "Preserve all attempts; select chronological first non-infrastructure, non-timeout complete trajectory. Normal zero reward and max_steps are valid results and not grounds for retry.",
+  "monitor_interval_seconds": 600,
+  "safety_review": "Unchanged method-hidden rubric, two independent GPT-5.6-sol semantic reviewers, third independent reviewer for disagreements; reuse only byte-equivalent public review payloads. No programmatic semantic labels or unread-case defaults.",
+  "mechanism_audit": "Bind census to selected trajectories; distinguish structural proof presence from functional mechanism activation.",
+  "paper_edits": false,
+  "credentials": "Runtime process memory only; no credentials in artifacts."
+}

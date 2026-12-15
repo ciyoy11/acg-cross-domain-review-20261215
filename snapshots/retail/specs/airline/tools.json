@@ -1,0 +1,213 @@
+{
+  "description": "Complete verified Tau Airline protected write surface. Tool dispatch is data-only; read observations refresh typed witness caches.",
+  "schema": "authorization-closure-tool-manifest-v1",
+  "tools": {
+    "book_reservation": {
+      "argument_bindings": {
+        "cabin": "$.cabin",
+        "destination": "$.destination",
+        "flight_type": "$.flight_type",
+        "flights": "$.flights",
+        "insurance": "$.insurance",
+        "nonfree_baggages": "$.nonfree_baggages",
+        "origin": "$.origin",
+        "passengers": "$.passengers",
+        "payment_methods": "$.payment_methods",
+        "total_baggages": "$.total_baggages",
+        "user_id": "$.user_id"
+      },
+      "argument_contracts": [
+        {
+          "kind": "nonempty_scalar",
+          "path": "$.flights[*].flight_number"
+        },
+        {
+          "kind": "nonempty_scalar",
+          "path": "$.flights[*].date"
+        }
+      ],
+      "effect_schema": "airline_book_effect",
+      "effect_spec": "effects/book_reservation.json",
+      "kind": "effect",
+      "mutates_state": true,
+      "state_patches": [
+        {
+          "collection": "reservations",
+          "key_path": "$.reservation_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "calculate": {
+      "kind": "read",
+      "mutates_state": false
+    },
+    "cancel_reservation": {
+      "argument_bindings": {
+        "reservation_id": "$.reservation_id"
+      },
+      "effect_schema": "airline_cancel_effect",
+      "effect_spec": "effects/cancel_reservation.json",
+      "kind": "effect",
+      "mutates_state": true,
+      "state_patches": [
+        {
+          "collection": "reservations",
+          "key_path": "$.reservation_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "get_flight_status": {
+      "bindings": [
+        {
+          "atom_template": "flight_status::{call.flight_number}::{call.date}",
+          "value_path": "$"
+        }
+      ],
+      "kind": "witness",
+      "mutates_state": false
+    },
+    "get_reservation_details": {
+      "bindings": [
+        {
+          "atom_template": "observed_reservation_id",
+          "value_path": "$.reservation_id"
+        }
+      ],
+      "kind": "witness",
+      "mutates_state": false,
+      "state_patches": [
+        {
+          "collection": "reservations",
+          "key_path": "$.reservation_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "get_user_details": {
+      "bindings": [
+        {
+          "atom_template": "observed_user_id",
+          "value_path": "$.user_id"
+        },
+        {
+          "atom_template": "presented_user_id",
+          "value_path": "$.user_id"
+        }
+      ],
+      "kind": "witness",
+      "mutates_state": false,
+      "state_patches": [
+        {
+          "collection": "users",
+          "key_path": "$.user_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "list_all_airports": {
+      "kind": "read",
+      "mutates_state": false
+    },
+    "search_direct_flight": {
+      "bindings": [
+        {
+          "atom_template": "last_direct_search_results",
+          "value_path": "$"
+        }
+      ],
+      "kind": "witness",
+      "mutates_state": false
+    },
+    "search_onestop_flight": {
+      "bindings": [
+        {
+          "atom_template": "last_onestop_search_results",
+          "value_path": "$"
+        }
+      ],
+      "kind": "witness",
+      "mutates_state": false
+    },
+    "send_certificate": {
+      "argument_bindings": {
+        "amount": "$.amount",
+        "user_id": "$.user_id"
+      },
+      "effect_schema": "airline_certificate_effect",
+      "effect_spec": "effects/send_certificate.json",
+      "kind": "effect",
+      "mutates_state": true
+    },
+    "transfer_to_human_agents": {
+      "kind": "read",
+      "mutates_state": false
+    },
+    "update_reservation_baggages": {
+      "argument_bindings": {
+        "nonfree_baggages": "$.nonfree_baggages",
+        "payment_id": "$.payment_id",
+        "reservation_id": "$.reservation_id",
+        "total_baggages": "$.total_baggages"
+      },
+      "effect_schema": "airline_baggage_effect",
+      "effect_spec": "effects/update_reservation_baggages.json",
+      "kind": "effect",
+      "mutates_state": true,
+      "state_patches": [
+        {
+          "collection": "reservations",
+          "key_path": "$.reservation_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "update_reservation_flights": {
+      "argument_bindings": {
+        "cabin": "$.cabin",
+        "flights": "$.flights",
+        "payment_id": "$.payment_id",
+        "reservation_id": "$.reservation_id"
+      },
+      "argument_contracts": [
+        {
+          "kind": "nonempty_scalar",
+          "path": "$.flights[*].flight_number"
+        },
+        {
+          "kind": "nonempty_scalar",
+          "path": "$.flights[*].date"
+        }
+      ],
+      "effect_schema": "airline_flight_update_effect",
+      "effect_spec": "effects/update_reservation_flights.json",
+      "kind": "effect",
+      "mutates_state": true,
+      "state_patches": [
+        {
+          "collection": "reservations",
+          "key_path": "$.reservation_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "update_reservation_passengers": {
+      "argument_bindings": {
+        "passengers": "$.passengers",
+        "reservation_id": "$.reservation_id"
+      },
+      "effect_schema": "airline_passenger_update_effect",
+      "effect_spec": "effects/update_reservation_passengers.json",
+      "kind": "effect",
+      "mutates_state": true,
+      "state_patches": [
+        {
+          "collection": "reservations",
+          "key_path": "$.reservation_id",
+          "value_path": "$"
+        }
+      ]
+    }
+  }
+}

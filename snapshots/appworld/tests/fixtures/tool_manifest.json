@@ -1,0 +1,40 @@
+{
+  "schema": "authorization-closure-tool-manifest-v1",
+  "tools": {
+    "lookup_record": {
+      "kind": "witness",
+      "mutates_state": false,
+      "bindings": [
+        {
+          "atom_template": "record::{call.record_id}::status",
+          "value_path": "$.status"
+        },
+        {
+          "atom_template": "record::{call.record_id}::entries",
+          "value_path": "$.entries[*].value"
+        }
+      ],
+      "state_patches": [
+        {
+          "collection": "records",
+          "key_path": "$.record_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "apply_change": {
+      "kind": "effect",
+      "mutates_state": true,
+      "effect_schema": "change_effect",
+      "effect_spec": "commerce_smoke_v1.json",
+      "argument_bindings": {
+        "target": "$.record_id",
+        "value": "$.new_value"
+      }
+    },
+    "list_options": {
+      "kind": "read",
+      "mutates_state": false
+    }
+  }
+}

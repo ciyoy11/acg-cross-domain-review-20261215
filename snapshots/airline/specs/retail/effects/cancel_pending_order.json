@@ -1,0 +1,123 @@
+{
+  "authorization_scope": {
+    "namespace": "order",
+    "arguments": [
+      "order_id"
+    ]
+  },
+  "derivations": [
+    {
+      "authority": "confirm",
+      "expression": {
+        "atom": "cancel_refund_effect_witness"
+      },
+      "id": "derive_cancel_refund_effect",
+      "output": "cancel_refund_effect"
+    }
+  ],
+  "effects": {
+    "retail_cancel_effect": {
+      "argument_bindings": {
+        "order_id": "order_id",
+        "reason": "reason"
+      },
+      "budget": 1,
+      "policies": [
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "authenticated_user_id"
+              },
+              {
+                "atom": "order_user_id"
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "authenticated_user_owns_order"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "order_observed"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "order_record_observed"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "order_status"
+              },
+              {
+                "const": "pending"
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "order_is_pending"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "reason"
+              },
+              {
+                "const": [
+                  "no longer needed",
+                  "ordered by mistake"
+                ]
+              }
+            ],
+            "op": "in"
+          },
+          "id": "cancellation_reason_allowed"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "refund_projection_valid"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "refund_projection_observed"
+        }
+      ],
+      "proof_atoms": [
+        "cancel_refund_effect"
+      ]
+    }
+  },
+  "execution_metadata": {
+    "context_commitments": [],
+    "read_set": [],
+    "required_witnesses": [
+      "authenticated_user_id",
+      "order_observed",
+      "order_user_id",
+      "order_status",
+      "refund_projection_valid",
+      "cancel_refund_effect_witness"
+    ],
+    "write_set": [],
+    "analysis_refund": {
+      "atom": "cancel_refund_effect",
+      "amount_field": "total"
+    }
+  },
+  "schema": "authorization-closure-declarative-effect-spec-v1"
+}

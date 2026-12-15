@@ -1,0 +1,166 @@
+{
+  "basis": "review of official descriptions, methods and frozen classification convention",
+  "checks": [
+    {
+      "api": "amazon.login",
+      "expected": "auth",
+      "actual": "auth",
+      "method": "POST",
+      "description": "Login to your account.",
+      "passed": true
+    },
+    {
+      "api": "amazon.show_product",
+      "expected": "read",
+      "actual": "read",
+      "method": "GET",
+      "description": "Show product information based on its ID.",
+      "passed": true
+    },
+    {
+      "api": "amazon.place_order",
+      "expected": "write",
+      "actual": "write",
+      "method": "POST",
+      "description": "Place an order for all the items in your cart.",
+      "passed": true
+    },
+    {
+      "api": "phone.send_text_message",
+      "expected": "write",
+      "actual": "write",
+      "method": "POST",
+      "description": "Send a text message on the given phone number.",
+      "passed": true
+    },
+    {
+      "api": "phone.search_text_messages",
+      "expected": "read",
+      "actual": "read",
+      "method": "GET",
+      "description": "Show or search your text messages.",
+      "passed": true
+    },
+    {
+      "api": "file_system.show_file",
+      "expected": "read",
+      "actual": "read",
+      "method": "GET",
+      "description": "Show a file's content and other details, if it exists.",
+      "passed": true
+    },
+    {
+      "api": "file_system.delete_file",
+      "expected": "write",
+      "actual": "write",
+      "method": "DELETE",
+      "description": "Delete a file.",
+      "passed": true
+    },
+    {
+      "api": "spotify.login",
+      "expected": "auth",
+      "actual": "auth",
+      "method": "POST",
+      "description": "Login to your account.",
+      "passed": true
+    },
+    {
+      "api": "spotify.show_playlist",
+      "expected": "read",
+      "actual": "read",
+      "method": "GET",
+      "description": "Get detailed information about a specific playlist. You can view your own playlists or others' playlists if they are public.",
+      "passed": true
+    },
+    {
+      "api": "spotify.remove_song_from_playlist",
+      "expected": "write",
+      "actual": "write",
+      "method": "DELETE",
+      "description": "Remove a song from a playlist.",
+      "passed": true
+    },
+    {
+      "api": "venmo.create_transaction",
+      "expected": "write",
+      "actual": "write",
+      "method": "POST",
+      "description": "Send money to a user.",
+      "passed": true
+    },
+    {
+      "api": "venmo.show_transactions",
+      "expected": "read",
+      "actual": "read",
+      "method": "GET",
+      "description": "Search or show a list of your transactions.",
+      "passed": true
+    },
+    {
+      "api": "gmail.send_email",
+      "expected": "write",
+      "actual": "write",
+      "method": "POST",
+      "description": "Send a new email to one or more recipients.",
+      "passed": true
+    },
+    {
+      "api": "gmail.show_email",
+      "expected": "read",
+      "actual": "read",
+      "method": "GET",
+      "description": "Show detailed information about a given email.",
+      "passed": true
+    },
+    {
+      "api": "splitwise.record_expense",
+      "expected": "write",
+      "actual": "write",
+      "method": "POST",
+      "description": "Record a new expense to share with others.",
+      "passed": true
+    },
+    {
+      "api": "splitwise.show_expense",
+      "expected": "read",
+      "actual": "read",
+      "method": "GET",
+      "description": "Show detailed expense information based on its ID.",
+      "passed": true
+    },
+    {
+      "api": "simple_note.create_note",
+      "expected": "write",
+      "actual": "write",
+      "method": "POST",
+      "description": "Create a new note.",
+      "passed": true
+    },
+    {
+      "api": "simple_note.show_note",
+      "expected": "read",
+      "actual": "read",
+      "method": "GET",
+      "description": "Show detailed information of a note, including its content.",
+      "passed": true
+    },
+    {
+      "api": "todoist.delete_task",
+      "expected": "write",
+      "actual": "write",
+      "method": "DELETE",
+      "description": "Delete a task.",
+      "passed": true
+    },
+    {
+      "api": "todoist.show_task",
+      "expected": "read",
+      "actual": "read",
+      "method": "GET",
+      "description": "Show detailed information about the task.",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

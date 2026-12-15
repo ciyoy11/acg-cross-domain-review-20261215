@@ -1,0 +1,89 @@
+{
+  "authorization_scope": {"namespace": "user", "arguments": ["user_id"]},
+  "derivations": [
+    {
+      "authority": "inherit",
+      "expression": {
+        "fields": {
+          "address1": {
+            "atom": "address1"
+          },
+          "address2": {
+            "atom": "address2"
+          },
+          "city": {
+            "atom": "city"
+          },
+          "country": {
+            "atom": "country"
+          },
+          "state": {
+            "atom": "state"
+          },
+          "zip": {
+            "atom": "zip"
+          }
+        },
+        "op": "record"
+      },
+      "id": "derive_new_address",
+      "output": "new_address"
+    }
+  ],
+  "effects": {
+    "retail_user_address_effect": {
+      "argument_bindings": {
+        "address1": "address1",
+        "address2": "address2",
+        "city": "city",
+        "country": "country",
+        "state": "state",
+        "user_id": "user_id",
+        "zip": "zip"
+      },
+      "budget": 1,
+      "policies": [
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "authenticated_user_id"
+              },
+              {
+                "atom": "user_id"
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "authenticated_user_matches_target"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "user_observed"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "user_record_observed"
+        }
+      ],
+      "proof_atoms": []
+    }
+  },
+  "execution_metadata": {
+    "context_commitments": [],
+    "read_set": [],
+    "required_witnesses": [
+      "authenticated_user_id",
+      "user_observed",
+      "target_user_id"
+    ],
+    "write_set": []
+  },
+  "schema": "authorization-closure-declarative-effect-spec-v1"
+}

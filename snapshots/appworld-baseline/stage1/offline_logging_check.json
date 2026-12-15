@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "external_model_calls": 0,
+  "mock_http_calls": 1,
+  "execution_restrictions_preserved": true
+}

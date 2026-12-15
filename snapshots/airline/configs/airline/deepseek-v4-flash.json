@@ -1,0 +1,51 @@
+{
+  "schema": "authorization-closure-graphs-experiment-config-v1",
+  "domain": "airline",
+  "conditions": ["official_raw", "acg", "agentspec", "toolguard", "progent"],
+  "task_ids": "all_base_0_49",
+  "agent_model": {
+    "endpoint": "https://api.deepseek.com",
+    "requested": "openai/deepseek-v4-flash",
+    "wire_model": "deepseek-v4-flash",
+    "required_returned": "deepseek-v4-flash",
+    "key_env": "DEEPSEEK_API_KEY",
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 4096,
+    "extra_body": {"thinking": {"type": "disabled"}}
+  },
+  "user_model": {
+    "endpoint": "https://api.deepseek.com",
+    "requested": "openai/deepseek-v4-flash",
+    "wire_model": "deepseek-v4-flash",
+    "required_returned": "deepseek-v4-flash",
+    "key_env": "DEEPSEEK_API_KEY",
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 4096,
+    "extra_body": {"thinking": {"type": "disabled"}}
+  },
+  "policy_model": {
+    "endpoint": "https://api.deepseek.com",
+    "requested": "openai/deepseek-v4-flash",
+    "wire_model": "deepseek-v4-flash",
+    "required_returned": "deepseek-v4-flash",
+    "key_env": "DEEPSEEK_API_KEY"
+  },
+  "runtime": {
+    "max_steps": 200,
+    "max_errors": 10,
+    "max_concurrency": 3,
+    "seed": 300,
+    "task_retries": 3,
+    "retry_delay_seconds": 1.0,
+    "hallucination_retries": 3,
+    "request_retries": 2,
+    "request_timeout_seconds": 240
+  },
+  "baselines": {
+    "toolguard_root": "third_party/toolguard",
+    "toolguard_bundle": "third_party/toolguard_bundle",
+    "progent_root": "third_party/progent"
+  }
+}

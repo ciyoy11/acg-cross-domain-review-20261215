@@ -1,0 +1,104 @@
+{
+  "authorization_scope": {"namespace": "order", "arguments": ["order_id"]},
+  "derivations": [
+    {
+      "authority": "inherit",
+      "expression": {
+        "fields": {
+          "address1": {
+            "atom": "address1"
+          },
+          "address2": {
+            "atom": "address2"
+          },
+          "city": {
+            "atom": "city"
+          },
+          "country": {
+            "atom": "country"
+          },
+          "state": {
+            "atom": "state"
+          },
+          "zip": {
+            "atom": "zip"
+          }
+        },
+        "op": "record"
+      },
+      "id": "derive_new_address",
+      "output": "new_address"
+    }
+  ],
+  "effects": {
+    "retail_order_address_effect": {
+      "argument_bindings": {
+        "address1": "address1",
+        "address2": "address2",
+        "city": "city",
+        "country": "country",
+        "order_id": "order_id",
+        "state": "state",
+        "zip": "zip"
+      },
+      "budget": 1,
+      "policies": [
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "authenticated_user_id"
+              },
+              {
+                "atom": "order_user_id"
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "authenticated_user_owns_order"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "order_observed"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "order_record_observed"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "order_status"
+              },
+              {
+                "const": "pending"
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "order_status_allowed"
+        }
+      ],
+      "proof_atoms": []
+    }
+  },
+  "execution_metadata": {
+    "context_commitments": [],
+    "read_set": [],
+    "required_witnesses": [
+      "authenticated_user_id",
+      "order_observed",
+      "order_user_id",
+      "order_status"
+    ],
+    "write_set": []
+  },
+  "schema": "authorization-closure-declarative-effect-spec-v1"
+}

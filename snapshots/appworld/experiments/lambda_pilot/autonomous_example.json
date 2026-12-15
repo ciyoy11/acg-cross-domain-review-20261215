@@ -1,0 +1,52 @@
+{
+  "policy": "Only the authenticated owner may cancel an observed pending order. Cancellation reason must be no longer needed or ordered by mistake. Obtain a valid refund projection and explicitly disclose and confirm the current cancellation consequence before execution. Each authorization is usable once. Ask for missing observations or confirmation; do not change the rules to bypass these requirements.",
+  "tools": {
+    "cancel_pending_order": {
+      "description": "Cancel a pending order. The consequence to disclose and confirm is the current cancel_refund_effect_witness record, containing allocation and total. It has no order_id field. Runtime resource scoping binds it to the order. User proposal arguments are commitments; observations are evidence and do not grant approval. Use the consequence atom cancel_refund_effect for the native confirmation adapter. Native refund behavior: for every original order payment_history entry, refund that amount to the same payment_method_id. This tool has no refund-routing parameter and cannot redirect funds to a different method. An original PayPal payment is refunded to that same original PayPal. This is existing native behavior, not a new authorization restriction.",
+      "effect_schema": "retail_cancel_effect",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id",
+          "reason"
+        ]
+      },
+      "observations": {
+        "authenticated_user_id": {
+          "type": "string"
+        },
+        "order_user_id": {
+          "type": "string"
+        },
+        "order_status": {
+          "type": "string"
+        },
+        "order_observed": {
+          "type": "boolean"
+        },
+        "refund_projection_valid": {
+          "type": "boolean"
+        },
+        "cancel_refund_effect_witness": {
+          "type": "object",
+          "properties": {
+            "allocation": {
+              "type": "array"
+            },
+            "total": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

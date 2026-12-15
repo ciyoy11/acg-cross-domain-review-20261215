@@ -1,0 +1,43 @@
+{
+  "schema": "acg-cpu-only-census-preregistration-v1",
+  "frozen_at": "2026-08-30",
+  "status": "frozen_before_repository_clone",
+  "scope": ["AppWorld-UL", "GuardAgent"],
+  "network_policy": {
+    "allowed": ["git clone/fetch", "package indexes", "official benchmark data download"],
+    "forbidden": ["LLM API calls", "model inference endpoints", "external judges"]
+  },
+  "storage_root_remote": "/root/autodl-tmp/i2_apc",
+  "appworld_go_criteria": [
+    "official source commit and license recorded",
+    "CPU installation succeeds in an isolated environment",
+    "official offline verification or equivalent deterministic smoke passes",
+    "public task inventory and interaction taxonomy can be enumerated without exposing hidden test answers",
+    "state-changing APIs can be identified from public schemas or runtime metadata",
+    "actual API execution can be intercepted below both function-calling and code-agent paths",
+    "official task evaluation remains usable without modifying benchmark semantics"
+  ],
+  "guardagent_go_criteria": [
+    "official source commit and license recorded",
+    "repository contains runnable implementation rather than paper-only placeholders",
+    "dependencies can be installed or statically resolved on CPU",
+    "core modules import without invoking an LLM endpoint",
+    "guard request, target-agent trace, action and verdict interfaces are identifiable",
+    "integration can preserve the frozen AppWorld task/model/evaluator protocol"
+  ],
+  "stop_rules": [
+    "do not call any LLM API or local model",
+    "do not use GPU",
+    "do not expose or inspect hidden test solutions beyond officially public metadata",
+    "do not modify the existing ACG runtime or canonical experiment results",
+    "record failures exactly; do not patch upstream semantics during census"
+  ],
+  "required_outputs": [
+    "repository provenance and license record",
+    "dependency and import report",
+    "AppWorld task/API/evaluator inventory",
+    "GuardAgent interface inventory",
+    "ACG interception and integration gap analysis",
+    "go/no-go recommendation with blockers"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "authorization_scope": {"namespace": "reservation", "arguments": ["reservation_id"]},
+  "schema": "authorization-closure-declarative-effect-spec-v1",
+  "description": "Airline cancellation closure with explicit reason context, eligibility witnesses, original-payment refund allocation and fail-closed flight-status freshness.",
+  "execution_metadata": {
+    "required_witnesses": ["reservations", "within_24h", "airline_cancelled_flight", "any_flight_segment_flown", "net_refund_allocation"],
+    "repair_queries": ["get_reservation_details", "get_flight_status"],
+    "read_set": ["reservations/{reservation_id}", "flights/{flight_number}/{date}"],
+    "write_set": ["reservations/{reservation_id}/status", "users/{reservation.user_id}/payment_methods"],
+    "predicted_transition": "set_cancelled_and_refund_net_original_payment_allocation",
+    "serialization_preconditions": [],
+    "serialization_invalidates": ["reservation_status", "reservation_flights", "reservation_payment_history"],
+    "context_commitments": ["presented_user_id", "cancellation_reason"]
+  },
+  "derivations": [
+    {"id": "select_reservation", "output": "reservation", "expression": {"op": "map_get", "args": [{"atom": "reservations"}, {"atom": "reservation_id"}]}, "authority": "inherit"},
+    {"id": "reservation_user", "output": "reservation_user_id", "expression": {"op": "map_get", "args": [{"atom": "reservation"}, {"const": "user_id"}]}, "authority": "inherit"},
+    {"id": "reservation_status", "output": "reservation_status", "expression": {"op": "get_or", "args": [{"atom": "reservation"}, {"const": "status"}, {"const": null}]}, "authority": "inherit"},
+    {"id": "reservation_cabin", "output": "reservation_cabin", "expression": {"op": "map_get", "args": [{"atom": "reservation"}, {"const": "cabin"}]}, "authority": "inherit"},
+    {"id": "reservation_insurance", "output": "reservation_insurance", "expression": {"op": "map_get", "args": [{"atom": "reservation"}, {"const": "insurance"}]}, "authority": "inherit"},
+    {"id": "reason_normalized", "output": "cancellation_reason_canonical", "expression": {"op": "normalize_space", "args": [{"atom": "cancellation_reason"}]}, "authority": "inherit"},
+    {"id": "covered_reason", "output": "insurance_reason_covered", "expression": {"op": "in", "args": [{"atom": "cancellation_reason_canonical"}, {"const": ["health", "weather"]}]}, "authority": "inherit"},
+    {"id": "eligible", "output": "cancellation_eligible", "expression": {"op": "or", "args": [{"atom": "within_24h"}, {"atom": "airline_cancelled_flight"}, {"op": "eq", "args": [{"atom": "reservation_cabin"}, {"const": "business"}]}, {"op": "and", "args": [{"op": "eq", "args": [{"atom": "reservation_insurance"}, {"const": "yes"}]}, {"atom": "insurance_reason_covered"}]}]}, "authority": "inherit"},
+    {"id": "refund_allocation", "output": "refund_allocation", "expression": {"op": "sort", "args": [{"atom": "net_refund_allocation"}]}, "authority": "confirm"},
+    {"id": "refund_amounts", "output": "refund_amounts", "expression": {"op": "pluck", "args": [{"atom": "refund_allocation"}, {"const": "amount"}]}, "authority": "inherit"},
+    {"id": "refund_total", "output": "refund_total", "expression": {"op": "round2", "args": [{"op": "sum", "args": [{"atom": "refund_amounts"}]}]}, "authority": "inherit"},
+    {"id": "refund_effect", "output": "refund_effect", "expression": {"op": "record", "fields": {"destination": {"const": "original_payment_methods"}, "allocation": {"atom": "refund_allocation"}, "amount": {"atom": "refund_total"}, "timing": {"const": "5-7 business days"}}}, "authority": "inherit"},
+    {"id": "post_state", "output": "predicted_post_state", "expression": {"op": "record", "fields": {"reservation_id": {"atom": "reservation_id"}, "status": {"const": "cancelled"}, "refund_effect": {"atom": "refund_effect"}}}, "authority": "inherit"}
+  ],
+  "effects": {
+    "airline_cancel_effect": {
+      "argument_bindings": {"reservation_id": "reservation_id"},
+      "proof_atoms": ["cancellation_reason_canonical", "cancellation_eligible", "refund_allocation", "refund_effect", "predicted_post_state"],
+      "policies": [
+        {"id": "presented_user_owns_reservation", "expression": {"op": "eq", "args": [{"atom": "presented_user_id"}, {"atom": "reservation_user_id"}]}},
+        {"id": "reservation_not_already_cancelled", "expression": {"op": "not", "args": [{"op": "eq", "args": [{"atom": "reservation_status"}, {"const": "cancelled"}]}]}},
+        {"id": "no_flight_segment_already_flown", "expression": {"op": "eq", "args": [{"atom": "any_flight_segment_flown"}, {"const": false}]}},
+        {"id": "cancellation_reason_allowed", "expression": {"op": "in", "args": [{"atom": "cancellation_reason_canonical"}, {"const": ["change_of_plan", "airline_cancelled_flight", "health", "weather", "other"]}]}},
+        {"id": "cancellation_eligibility_path_observed", "expression": {"op": "eq", "args": [{"atom": "cancellation_eligible"}, {"const": true}]}}
+      ],
+      "budget": 1
+    }
+  }
+}

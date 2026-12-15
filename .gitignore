@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv*/
+.env
+.env.*
+!*.example
+runs/
+output/
+outputs/
+approved_reviews/
+*.log
+*.pem
+*.key
+*token*.txt

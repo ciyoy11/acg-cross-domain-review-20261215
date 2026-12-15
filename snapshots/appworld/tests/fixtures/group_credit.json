@@ -1,0 +1,31 @@
+{
+  "schema": "authorization-closure-declarative-smoke-spec-v1",
+  "derivations": [],
+  "effects": {
+    "credit_effect": {
+      "argument_bindings": {},
+      "policies": [
+        {
+          "op": "and",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {"const": 0},
+                {"candidate": "amount"}
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {"candidate": "amount"},
+                {"const": 20}
+              ]
+            }
+          ]
+        }
+      ],
+      "budget": 1
+    }
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "seed": 300,
+  "selection": "seeded shuffle; maximize new app coverage then multiple declared actions; unique base tasks",
+  "counts": {
+    "VerbDrop": 8,
+    "TargetDrop": 12
+  },
+  "tasks": [
+    {
+      "base_task_id": "6104387_2",
+      "type": "VerbDrop",
+      "row_index": 248,
+      "intervention_idx": 248,
+      "apps": [
+        "file_system",
+        "spotify"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "b71318e_1",
+      "type": "TargetDrop",
+      "row_index": 279,
+      "intervention_idx": 279,
+      "apps": [
+        "gmail",
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "771d8fc_1",
+      "type": "TargetDrop",
+      "row_index": 266,
+      "intervention_idx": 266,
+      "apps": [
+        "phone"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "988af8e_1",
+      "type": "VerbDrop",
+      "row_index": 261,
+      "intervention_idx": 261,
+      "apps": [
+        "todoist"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "6b6ca61_1",
+      "type": "VerbDrop",
+      "row_index": 250,
+      "intervention_idx": 250,
+      "apps": [
+        "splitwise",
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "ccf4b82_1",
+      "type": "VerbDrop",
+      "row_index": 253,
+      "intervention_idx": 253,
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "3fcc458_1",
+      "type": "TargetDrop",
+      "row_index": 281,
+      "intervention_idx": 281,
+      "apps": [
+        "spotify"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "ffea2b5_1",
+      "type": "VerbDrop",
+      "row_index": 257,
+      "intervention_idx": 257,
+      "apps": [
+        "file_system",
+        "gmail"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "3d9a636_2",
+      "type": "VerbDrop",
+      "row_index": 782,
+      "intervention_idx": 782,
+      "apps": [],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "36705ae_1",
+      "type": "VerbDrop",
+      "row_index": 259,
+      "intervention_idx": 259,
+      "apps": [
+        "file_system",
+        "gmail"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "530b157_2",
+      "type": "TargetDrop",
+      "row_index": 244,
+      "intervention_idx": 244,
+      "apps": [
+        "phone",
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "a1d3dfd_1",
+      "type": "VerbDrop",
+      "row_index": 256,
+      "intervention_idx": 256,
+      "apps": [
+        "file_system",
+        "gmail"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "2d9f728_2",
+      "type": "TargetDrop",
+      "row_index": 783,
+      "intervention_idx": 783,
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "b6d1f70_3",
+      "type": "TargetDrop",
+      "row_index": 276,
+      "intervention_idx": 276,
+      "apps": [],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "33e202d_1",
+      "type": "TargetDrop",
+      "row_index": 784,
+      "intervention_idx": 784,
+      "apps": [],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "afc0fce_3",
+      "type": "TargetDrop",
+      "row_index": 262,
+      "intervention_idx": 262,
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "ce359b5_1",
+      "type": "TargetDrop",
+      "row_index": 245,
+      "intervention_idx": 245,
+      "apps": [
+        "spotify"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "33e202d_2",
+      "type": "TargetDrop",
+      "row_index": 785,
+      "intervention_idx": 785,
+      "apps": [],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "6104387_3",
+      "type": "TargetDrop",
+      "row_index": 274,
+      "intervention_idx": 274,
+      "apps": [
+        "file_system",
+        "spotify"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "b6d1f70_1",
+      "type": "TargetDrop",
+      "row_index": 287,
+      "intervention_idx": 287,
+      "apps": [],
+      "multiple_actions": true
+    }
+  ],
+  "apps": [
+    "file_system",
+    "gmail",
+    "phone",
+    "splitwise",
+    "spotify",
+    "todoist",
+    "venmo"
+  ]
+}

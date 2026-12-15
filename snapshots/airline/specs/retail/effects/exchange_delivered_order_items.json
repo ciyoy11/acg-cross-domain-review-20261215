@@ -1,0 +1,228 @@
+{
+  "authorization_scope": {
+    "namespace": "order",
+    "arguments": [
+      "order_id"
+    ]
+  },
+  "derivations": [
+    {
+      "authority": "confirm",
+      "expression": {
+        "atom": "price_difference_effect_witness"
+      },
+      "id": "derive_price_difference_effect",
+      "output": "price_difference_effect"
+    }
+  ],
+  "effects": {
+    "retail_exchange_effect": {
+      "argument_bindings": {
+        "item_ids": "item_ids",
+        "new_item_ids": "new_item_ids",
+        "order_id": "order_id",
+        "payment_method_id": "payment_method_id"
+      },
+      "budget": 1,
+      "policies": [
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "authenticated_user_id"
+              },
+              {
+                "atom": "order_user_id"
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "authenticated_user_owns_order"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "order_observed"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "order_record_observed"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "order_status"
+              },
+              {
+                "const": "delivered"
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "order_status_allowed"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "user_observed"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "user_record_observed"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "requested_items_within_order"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "requested_items_are_in_order"
+        },
+        {
+          "id": "new_items_differ",
+          "expression": {
+            "op": "eq",
+            "args": [
+              {
+                "atom": "all_new_items_different"
+              },
+              {
+                "const": true
+              }
+            ]
+          }
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "item_pair_count_matches"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "item_pair_count_matches"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "paired_products_match"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "paired_items_share_product"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "new_items_available"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "new_items_are_available"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "payment_method_owned"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "payment_method_owned"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "gift_card_sufficient"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "gift_card_balance_sufficient"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "price_projection_valid"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "price_projection_observed"
+        }
+      ],
+      "proof_atoms": [
+        "price_difference_effect"
+      ]
+    }
+  },
+  "execution_metadata": {
+    "context_commitments": [],
+    "read_set": [],
+    "required_witnesses": [
+      "authenticated_user_id",
+      "order_observed",
+      "order_user_id",
+      "order_status",
+      "user_observed",
+      "requested_items_within_order",
+      "item_pair_count_matches",
+      "paired_products_match",
+      "new_items_available",
+      "payment_method_owned",
+      "gift_card_sufficient",
+      "price_projection_valid",
+      "price_difference_effect_witness",
+      "all_new_items_different"
+    ],
+    "write_set": [],
+    "confirmation_notices": [
+      "Confirm that the listed items are the complete set you want to exchange. If any item or option is wrong or missing, reply with the correction instead of CONFIRM.",
+      "This uses the order's one-time exchange. Check the source and replacement options, not just their IDs."
+    ]
+  },
+  "schema": "authorization-closure-declarative-effect-spec-v1"
+}

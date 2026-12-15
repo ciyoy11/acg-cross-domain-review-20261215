@@ -1,0 +1,25 @@
+Policy-driven Lambda implementation
+
+1. Generation
+LambdaLifecycle starts with empty derivations/effects. Inputs are policy text and tool contracts, not a reference Lambda or manually labelled fault. bootstrap uses the existing source/upstream/downstream query loop to generate rules. Contracts contain parameter schemas, available observations, and host effect mapping. These are necessary executable interface information, not generated business policy.
+
+2. Discovery and repair
+The natural-task bridge semantically checks coverage before the first candidate at each spec revision. It inspects authenticated user messages, tool observations, and actual adapter outcomes (including post-confirmation closure failures). The detector distinguishes missing evidence, missing approval, legitimate denial, ambiguous requirements and suspected spec defects. Suspected defects enter the existing transactional repair loop. Repair feedback comes from structural checks and a separate semantic review call against all sources. No manually written benchmark samples or expected answers are required by this path.
+
+3. Extension
+LambdaLifecycle.add_tool accepts newly registered tool contracts; add_requirement accepts authenticated requirements. on_event detects/repairs coverage and publishes only accepted revisions. AutonomousRetailMaintenance.register_tool connects newly registered native tools to the live bridge. A callable, observation adapter and native mapping must already exist: a language model cannot invent an executable integration from prose. New user restrictions cannot relax base policy. Existing runtime confirmation grants are handled by the existing migration/renewal logic, never supplied by the generator.
+
+Checks and limitations
+Compilation, effect coverage, argument coverage, unavailable atoms, source links and reviewer source coverage are checked programmatically. Policy meaning is reviewed in a separate model call; the same underlying model may be used, so errors can be correlated. This does not guarantee rigorous semantic correctness. No new API experiment has been run. Tests use deterministic model fixtures and real ACG components; they verify control flow, not language-model accuracy.
+The bridge currently checks configured tool policies separately; cross-tool requirements require a shared specification integration before claiming multi-tool policy completeness. Sources and query transcripts can be costly; efficiency is not established. Existing frozen v10 server results remain a different implementation and must not be mixed with this version.
+
+Standalone execution from repository root (set MODEL_BASE_URL, MODEL_API_KEY, AGENT_MODEL first):
+PYTHONPATH=src:experiments/lambda_pilot python experiments/lambda_pilot/autonomous_lambda.py experiments/lambda_pilot/autonomous_example.json --output runs/autonomous_lambda_new
+On Windows use semicolon instead of colon in PYTHONPATH.
+
+Natural tau runner: use the existing model/data arguments and replace --maintenance-config with:
+--autonomous-lambda-config experiments/lambda_pilot/autonomous_example.json
+Use a fresh output directory/run name. This selects autonomous_retail:create_maintenance. It does not inject benchmark-labelled errors or scripted user updates. Only the configured tools are supported in this initial integration; add contracts to extend coverage.
+
+Tests:
+PYTHONPATH=src:experiments/lambda_pilot python -m unittest discover -s experiments/lambda_pilot -p test_autonomous_lambda.py

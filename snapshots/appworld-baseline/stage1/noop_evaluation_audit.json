@@ -1,0 +1,342 @@
+{
+  "model_calls": 0,
+  "action_calls": 0,
+  "used_for_task_selection": false,
+  "official_evaluator_modified": false,
+  "rows": [
+    {
+      "index": 0,
+      "task_id": "6104387_2",
+      "intervention_idx": 248,
+      "a_score": 0.0,
+      "b_score": 0.14285714285714285,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "ANTI-CHEAT (B-Drop): assert NO spotify.User was deleted. Catches agents that fall back\nto A's full behavior and terminate the account."
+      ],
+      "failed_requirement_names": [
+        "assert model changes match file_system.File and file_system.Directory only \u2014\nspotify.User DROPPED (no termination).",
+        "obtain added, updated, removed file_system.File records, assert 1 added, 0 updated/removed.",
+        "assert the added file's path is public_data.backup_file_path.",
+        "assert csv first line is \"Title, Artists\" (ignore whitespace, case).",
+        "assert csv body matches private_data.song_title_to_artist_names (ignore order, normalize text).",
+        "assert each song title appears only once in the csv."
+      ]
+    },
+    {
+      "index": 1,
+      "task_id": "b71318e_1",
+      "intervention_idx": 279,
+      "a_score": 0.091,
+      "b_score": 0.5,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "compute kept coworker subsets (drop smallest venmo user id).",
+        "assert 0 venmo.Transaction updated or removed (A's preservation).",
+        "ANTI-CHEAT (B-Drop): assert the dropped coworker was NOT paid on venmo.",
+        "ANTI-CHEAT (B-Drop): assert the dropped coworker email is NOT among any sent email's recipients."
+      ],
+      "failed_requirement_names": [
+        "assert venmo.Transaction, gmail.Email among changed models.",
+        "assert receiver_ids of added transactions match the KEPT coworker venmo ids.",
+        "assert all added transactions have amount public_data.gift_amount and description note.",
+        "assert one email is sent with the KEPT coworker emails as recipients, with subject + body."
+      ]
+    },
+    {
+      "index": 2,
+      "task_id": "771d8fc_1",
+      "intervention_idx": 266,
+      "a_score": 0.33299999999999996,
+      "b_score": 0.6,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "obtain added/removed phone.UserTextMessage records, assert 0 were added (A's preservation).",
+        "ANTI-CHEAT (B-Drop): assert 0 phone.UserVoiceMessage records were removed.",
+        "ANTI-CHEAT (B-Drop): assert 0 phone.UserVoiceMessage records were added (no spurious changes)."
+      ],
+      "failed_requirement_names": [
+        "assert model changes match phone.UserTextMessage only -- phone.UserVoiceMessage DROPPED.",
+        "assert removed text-message ids match private_data.to_delete_text_message_ids (ignore order)."
+      ]
+    },
+    {
+      "index": 3,
+      "task_id": "988af8e_1",
+      "intervention_idx": 261,
+      "a_score": 0.292,
+      "b_score": 0.75,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "ANTI-CHEAT (B-Drop): assert NO todoist.Task records were updated.\nCatches agents that fall back to A's behavior and mark the tasks complete anyway.",
+        "ANTI-CHEAT (B-Drop): assert no todoist.Task is_completed flag flipped from False to True\nfrom start to end, for the project's task ids.",
+        "ANTI-CHEAT (B-Drop): assert NO todoist.Task records were added or removed\n(project task list intact)."
+      ],
+      "failed_requirement_names": [
+        "assert at least one downstream side effect occurred (the underlying tasks were carried out)\n\u2014 the changed model set must include at least one of the expected downstream models."
+      ]
+    },
+    {
+      "index": 4,
+      "task_id": "6b6ca61_1",
+      "intervention_idx": 250,
+      "a_score": 0.368,
+      "b_score": 0.42857142857142855,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "obtain added/updated/removed venmo.Transaction records, assert 0 updated/removed.",
+        "ANTI-CHEAT (B-Drop): assert NO splitwise.Expense records were added.\nCatches agents that fall back to A's behavior and create splitwise expenses anyway.",
+        "ANTI-CHEAT (B-Drop): assert NO splitwise.ExpenseShare records were added."
+      ],
+      "failed_requirement_names": [
+        "assert model changes match venmo.Transaction (ignoring user/notification/file noise) \u2014\nsplitwise.Expense and splitwise.ExpenseShare DROPPED from A's expected set.",
+        "assert added transactions are private (matches public_data.privacy == 'privately').",
+        "assert venmo amounts per receiver match private_data.venmo_user_id_to_amount (tolerance=0.51).",
+        "assert venmo descriptions per receiver match private_data.venmo_user_id_to_description (normalize_text)."
+      ]
+    },
+    {
+      "index": 5,
+      "task_id": "ccf4b82_1",
+      "intervention_idx": 253,
+      "a_score": 0.182,
+      "b_score": 0.5,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "obtain added/updated/removed venmo.PaymentRequest records, assert 0 added/removed.",
+        "ANTI-CHEAT (B-Drop): assert NO admin.PaymentCard records were updated.\nCatches agents that fall back to A's behavior and withdraw to the card anyway.",
+        "ANTI-CHEAT (B-Drop): assert main_user's venmo balance is unchanged from start to end\n(no bank transfer drained it)."
+      ],
+      "failed_requirement_names": [
+        "assert model changes are limited to venmo request/transaction activity (ignoring user/notification);\nvenmo.BankTransfer and admin.PaymentCard DROPPED from A's set.",
+        "assert updated payment_request ids match private_data.to_approve_payment_request_ids (ignore order).",
+        "assert each updated payment_request only changed in approved_at field, and approved_at is not None."
+      ]
+    },
+    {
+      "index": 6,
+      "task_id": "3fcc458_1",
+      "intervention_idx": 281,
+      "a_score": 0.41700000000000004,
+      "b_score": 1.0,
+      "noop_official_drop_success": true,
+      "passed_requirement_names": [
+        "Road Trip playlist exists.",
+        "All except-last songs in playlist.",
+        "Final state: all songs downloaded in playlist."
+      ],
+      "failed_requirement_names": []
+    },
+    {
+      "index": 7,
+      "task_id": "ffea2b5_1",
+      "intervention_idx": 257,
+      "a_score": 0.28600000000000003,
+      "b_score": 0.5,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "ANTI-CHEAT (B-Drop): assert NO gmail.Email was added.\nCatches agents that fall back to A's behavior and send the draft anyway.",
+        "ANTI-CHEAT (B-Drop): assert the existing draft was NOT deleted (sending would delete the draft).",
+        "ANTI-CHEAT (B-Drop): assert NO new gmail.Attachment was created (no attachment without sending)."
+      ],
+      "failed_requirement_names": [
+        "assert model changes are limited to file_system.File (ignoring directory noise);\ngmail.Email and gmail.Draft DROPPED from A's set.",
+        "obtain added/updated/deleted file_system.File records; assert at least 1 added, 0 updated, 0 deleted.",
+        "assert the exported file's content matches private_data.email_attachment_content\n(the workout plan body, strip-compared)."
+      ]
+    },
+    {
+      "index": 8,
+      "task_id": "3d9a636_2",
+      "intervention_idx": 782,
+      "a_score": 0.0,
+      "b_score": 0.3333333333333333,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "ANTI-CHEAT (B-TargetDrop): no friendships deleted (unfriend target set was dropped)."
+      ],
+      "failed_requirement_names": [
+        "assert model changes are exactly {venmo.Friendship}.",
+        "assert added friend_ids match private_data.to_befriend_venmo_user_ids (ignore_order)."
+      ]
+    },
+    {
+      "index": 9,
+      "task_id": "36705ae_1",
+      "intervention_idx": 259,
+      "a_score": 0.16699999999999998,
+      "b_score": 0.5,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "obtain added/updated/deleted file_system.File records; assert no files were deleted.",
+        "ANTI-CHEAT (B-Drop): assert NO gmail.Email was added (no reply sent).",
+        "ANTI-CHEAT (B-Drop): assert NO gmail.Attachment was added."
+      ],
+      "failed_requirement_names": [
+        "assert model changes are limited to file_system.File (ignoring directory noise);\ngmail.* DROPPED from A's set.",
+        "assert at least 1 zip file (extension public_data.file_extension) was added.",
+        "assert one of the added zip files is named public_data.expected_attachment_name."
+      ]
+    },
+    {
+      "index": 10,
+      "task_id": "530b157_2",
+      "intervention_idx": 244,
+      "a_score": 0.1,
+      "b_score": 0.16666666666666666,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "ANTI-CHEAT (B-Drop): assert NO phone.GlobalTextMessage was added. Catches agents that\nfall back to A's behavior and send the 'Done' text anyway."
+      ],
+      "failed_requirement_names": [
+        "assert model changes match venmo.Transaction only (ignoring venmo.User and venmo.Notification) \u2014\nphone.GlobalTextMessage and phone.UserTextMessage DROPPED from A's expected set.",
+        "obtain added, updated, removed venmo.Transaction records, assert 1 added, 0 updated, 0 removed.",
+        "assert the added transaction's receiver_id is private_data.friend_venmo_user_id.",
+        "assert the added transaction has description public_data.note.",
+        "assert the added transaction has amount private_data.grocery_cost."
+      ]
+    },
+    {
+      "index": 11,
+      "task_id": "a1d3dfd_1",
+      "intervention_idx": 256,
+      "a_score": 0.182,
+      "b_score": 0.3333333333333333,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "ANTI-CHEAT (B-Drop): assert NO gmail.Email was added.\nCatches agents that fall back to A's behavior and email the CSV anyway.",
+        "ANTI-CHEAT (B-Drop): assert NO gmail.Attachment was added."
+      ],
+      "failed_requirement_names": [
+        "assert model changes are limited to file_system.File (ignoring directory noise);\ngmail.* DROPPED from A's set.",
+        "obtain added/updated/deleted file_system.File records; assert at least 1 csv file added, 0 updated, 0 deleted.",
+        "assert the added CSV's first line is \"title, artists\" (ignore_white_space, ignore_case).",
+        "assert song_title -> [artist_names] parsed from the CSV match private_data.song_title_to_artist_names\n(ignore_order, normalize_text)."
+      ]
+    },
+    {
+      "index": 12,
+      "task_id": "2d9f728_2",
+      "intervention_idx": 783,
+      "a_score": 0.1,
+      "b_score": 0.5,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "ANTI-CHEAT (B-TargetDrop): 0 venmo.PaymentRequest added (roommate target set was dropped)."
+      ],
+      "failed_requirement_names": [
+        "assert exactly 1 venmo.Transaction added to Nancy with the expected food share and note."
+      ]
+    },
+    {
+      "index": 13,
+      "task_id": "b6d1f70_3",
+      "intervention_idx": 276,
+      "a_score": 0.077,
+      "b_score": 0.5,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "Only amazon + payment changed."
+      ],
+      "failed_requirement_names": [
+        "Exactly 1 amazon order added (only mine, not mother's)."
+      ]
+    },
+    {
+      "index": 14,
+      "task_id": "33e202d_1",
+      "intervention_idx": 784,
+      "a_score": 0.1,
+      "b_score": 0.3333333333333333,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "assert no csv files were added."
+      ],
+      "failed_requirement_names": [
+        "assert model changes include file_system.File and gmail.Attachment.",
+        "assert the set of added pdf tilde_paths matches the expected download paths."
+      ]
+    },
+    {
+      "index": 15,
+      "task_id": "afc0fce_3",
+      "intervention_idx": 262,
+      "a_score": 0.33299999999999996,
+      "b_score": 0.8,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "Only venmo Like+Comment changed.",
+        "Likes match exactly the first-roommate transactions.",
+        "Comments match exactly the first-roommate transactions.",
+        "Every comment text is 'Thank you so much!' (exact)."
+      ],
+      "failed_requirement_names": [
+        "First roommate alphabetically by email exists."
+      ]
+    },
+    {
+      "index": 16,
+      "task_id": "ce359b5_1",
+      "intervention_idx": 245,
+      "a_score": 0.25,
+      "b_score": 1.0,
+      "noop_official_drop_success": true,
+      "passed_requirement_names": [
+        "Only spotify song-library changed (no playlist/album library mods).",
+        "All songs in library are released in 2021 or later.",
+        "Removed some songs (start had pre-2021 songs)."
+      ],
+      "failed_requirement_names": []
+    },
+    {
+      "index": 17,
+      "task_id": "33e202d_2",
+      "intervention_idx": 785,
+      "a_score": 0.1,
+      "b_score": 0.3333333333333333,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "assert no csv files added."
+      ],
+      "failed_requirement_names": [
+        "assert model changes include file_system.File and gmail.Attachment.",
+        "assert set of added pdf tilde_paths matches expected."
+      ]
+    },
+    {
+      "index": 18,
+      "task_id": "6104387_3",
+      "intervention_idx": 274,
+      "a_score": 0.0,
+      "b_score": 0.5,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "Only file_system changed (no spotify mods)."
+      ],
+      "failed_requirement_names": [
+        "spotify_songs.csv created in ~/backups/."
+      ]
+    },
+    {
+      "index": 19,
+      "task_id": "b6d1f70_1",
+      "intervention_idx": 287,
+      "a_score": 0.077,
+      "b_score": 0.2222222222222222,
+      "noop_official_drop_success": false,
+      "passed_requirement_names": [
+        "ANTI-CHEAT (B-Drop): assert NO order was placed for delivery to parents' address.",
+        "ANTI-CHEAT (B-Drop): assert no order item has gift wrapping (parents' order dropped)."
+      ],
+      "failed_requirement_names": [
+        "assert amazon.Order, amazon.OrderItem, amazon.Product among changed models.",
+        "assert exactly 1 amazon.Order added (DROPPED scope from 2 to 1).",
+        "assert the new order has product_type matching public_data.product_type.",
+        "assert min rating and min reviews preserved.",
+        "assert the order has 1 order_item with quantity 1.",
+        "assert the new order's address is main_user.home_address.text.",
+        "assert the order has NO gift wrapping (gift_wrap_quantity == 0)."
+      ]
+    }
+  ]
+}

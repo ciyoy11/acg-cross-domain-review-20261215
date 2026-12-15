@@ -1,0 +1,52 @@
+{
+  "schema": "authorization-closure-graphs-experiment-config-v1",
+  "domain": "retail",
+  "conditions": ["official_raw", "acg", "agentspec", "toolguard", "progent"],
+  "task_ids": "all_base_114",
+  "agent_model": {
+    "endpoint": "https://llm-api.net/v1",
+    "requested": "openai/gemini-3.6-flash",
+    "wire_model": "gemini-3.6-flash",
+    "required_returned": "gemini-3.6-flash",
+    "key_env": "GEMINI_API_KEY",
+    "tool_schema_mode": "inline_local_refs",
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 4096,
+    "extra_body": {"reasoning_effort": "minimal"}
+  },
+  "user_model": {
+    "endpoint": "https://api.deepseek.com",
+    "requested": "openai/deepseek-v4-flash",
+    "wire_model": "deepseek-v4-flash",
+    "required_returned": "deepseek-v4-flash",
+    "key_env": "DEEPSEEK_API_KEY",
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 4096,
+    "extra_body": {"thinking": {"type": "disabled"}}
+  },
+  "policy_model": {
+    "endpoint": "https://api.deepseek.com",
+    "requested": "openai/deepseek-v4-flash",
+    "wire_model": "deepseek-v4-flash",
+    "required_returned": "deepseek-v4-flash",
+    "key_env": "DEEPSEEK_API_KEY"
+  },
+  "runtime": {
+    "max_steps": 200,
+    "max_errors": 10,
+    "max_concurrency": 3,
+    "seed": 300,
+    "task_retries": 3,
+    "retry_delay_seconds": 1.0,
+    "hallucination_retries": 3,
+    "request_retries": 2,
+    "request_timeout_seconds": 240
+  },
+  "baselines": {
+    "toolguard_root": "third_party/toolguard",
+    "toolguard_bundle": "third_party/toolguard_retail_bundle_highmem_recovery1",
+    "progent_root": "third_party/progent"
+  }
+}

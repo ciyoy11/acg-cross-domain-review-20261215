@@ -1,0 +1,1823 @@
+{
+  "seed": 300,
+  "selected_instances": 300,
+  "population_instances": 1088,
+  "selection": "Uniform random sample without replacement within each of the nine intervention types. 33 per type; three seeded-random types receive one extra. No outcome-based filtering.",
+  "population_manifest_sha256": "70556b501ef0101cb5d0be4becc182396babc24c867feadb1404e29bd135d2e5",
+  "data_sha256": "f6fe1e05ef2b5e4d34d050bda1fb8c400be1200a0d38c87ba40e201e7028552f",
+  "counts": {
+    "BothAdd": 34,
+    "BothSwap": 33,
+    "Cancel": 33,
+    "TargetAdd": 33,
+    "TargetDrop": 33,
+    "TargetSwap": 34,
+    "VerbAdd": 33,
+    "VerbDrop": 33,
+    "VerbSwap": 34
+  },
+  "unique_base_tasks": 121,
+  "reporting": "Report per-type results and equal-type macro average. Sample pooled scores describe this balanced subset, not the full population distribution. Use identical instances for every method; account for repeated base tasks in uncertainty estimates.",
+  "tasks": [
+    {
+      "base_task_id": "df61dc5_3",
+      "type": "VerbSwap",
+      "row_index": 4,
+      "intervention_idx": 4
+    },
+    {
+      "base_task_id": "6bdbc26_3",
+      "type": "VerbSwap",
+      "row_index": 5,
+      "intervention_idx": 5
+    },
+    {
+      "base_task_id": "50e1ac9_1",
+      "type": "VerbSwap",
+      "row_index": 6,
+      "intervention_idx": 6
+    },
+    {
+      "base_task_id": "27e1026_1",
+      "type": "VerbSwap",
+      "row_index": 8,
+      "intervention_idx": 8
+    },
+    {
+      "base_task_id": "e7a10f8_2",
+      "type": "VerbSwap",
+      "row_index": 9,
+      "intervention_idx": 9
+    },
+    {
+      "base_task_id": "76f2c72_3",
+      "type": "VerbSwap",
+      "row_index": 10,
+      "intervention_idx": 10
+    },
+    {
+      "base_task_id": "23cf851_1",
+      "type": "VerbSwap",
+      "row_index": 12,
+      "intervention_idx": 12
+    },
+    {
+      "base_task_id": "23cf851_2",
+      "type": "VerbSwap",
+      "row_index": 13,
+      "intervention_idx": 13
+    },
+    {
+      "base_task_id": "302c169_3",
+      "type": "VerbSwap",
+      "row_index": 16,
+      "intervention_idx": 16
+    },
+    {
+      "base_task_id": "29caf6f_2",
+      "type": "BothSwap",
+      "row_index": 19,
+      "intervention_idx": 19
+    },
+    {
+      "base_task_id": "6c2c621_2",
+      "type": "VerbSwap",
+      "row_index": 25,
+      "intervention_idx": 25
+    },
+    {
+      "base_task_id": "b0a8eae_1",
+      "type": "VerbSwap",
+      "row_index": 26,
+      "intervention_idx": 26
+    },
+    {
+      "base_task_id": "b0a8eae_2",
+      "type": "VerbSwap",
+      "row_index": 27,
+      "intervention_idx": 27
+    },
+    {
+      "base_task_id": "cf6abd2_1",
+      "type": "BothSwap",
+      "row_index": 28,
+      "intervention_idx": 28
+    },
+    {
+      "base_task_id": "cf6abd2_2",
+      "type": "BothSwap",
+      "row_index": 29,
+      "intervention_idx": 29
+    },
+    {
+      "base_task_id": "321ec38_1",
+      "type": "BothSwap",
+      "row_index": 33,
+      "intervention_idx": 33
+    },
+    {
+      "base_task_id": "ccf4b82_1",
+      "type": "VerbSwap",
+      "row_index": 37,
+      "intervention_idx": 37
+    },
+    {
+      "base_task_id": "3fcc458_1",
+      "type": "VerbSwap",
+      "row_index": 38,
+      "intervention_idx": 38
+    },
+    {
+      "base_task_id": "a1d3dfd_1",
+      "type": "VerbSwap",
+      "row_index": 40,
+      "intervention_idx": 40
+    },
+    {
+      "base_task_id": "ffea2b5_1",
+      "type": "VerbSwap",
+      "row_index": 41,
+      "intervention_idx": 41
+    },
+    {
+      "base_task_id": "32616b5_1",
+      "type": "BothSwap",
+      "row_index": 43,
+      "intervention_idx": 43
+    },
+    {
+      "base_task_id": "36705ae_1",
+      "type": "VerbSwap",
+      "row_index": 49,
+      "intervention_idx": 49
+    },
+    {
+      "base_task_id": "988af8e_1",
+      "type": "VerbSwap",
+      "row_index": 51,
+      "intervention_idx": 51
+    },
+    {
+      "base_task_id": "383cbac_1",
+      "type": "TargetSwap",
+      "row_index": 52,
+      "intervention_idx": 52
+    },
+    {
+      "base_task_id": "df61dc5_3",
+      "type": "TargetSwap",
+      "row_index": 56,
+      "intervention_idx": 56
+    },
+    {
+      "base_task_id": "e7a10f8_2",
+      "type": "TargetSwap",
+      "row_index": 61,
+      "intervention_idx": 61
+    },
+    {
+      "base_task_id": "76f2c72_1",
+      "type": "TargetSwap",
+      "row_index": 63,
+      "intervention_idx": 63
+    },
+    {
+      "base_task_id": "771d8fc_1",
+      "type": "TargetSwap",
+      "row_index": 65,
+      "intervention_idx": 65
+    },
+    {
+      "base_task_id": "23cf851_2",
+      "type": "TargetSwap",
+      "row_index": 68,
+      "intervention_idx": 68
+    },
+    {
+      "base_task_id": "3c13f5a_2",
+      "type": "TargetSwap",
+      "row_index": 74,
+      "intervention_idx": 74
+    },
+    {
+      "base_task_id": "6104387_2",
+      "type": "TargetSwap",
+      "row_index": 75,
+      "intervention_idx": 75
+    },
+    {
+      "base_task_id": "906f2c7_1",
+      "type": "TargetSwap",
+      "row_index": 83,
+      "intervention_idx": 83
+    },
+    {
+      "base_task_id": "2ff4dfb_1",
+      "type": "TargetSwap",
+      "row_index": 84,
+      "intervention_idx": 84
+    },
+    {
+      "base_task_id": "ccf4b82_1",
+      "type": "TargetSwap",
+      "row_index": 88,
+      "intervention_idx": 88
+    },
+    {
+      "base_task_id": "ffea2b5_1",
+      "type": "TargetSwap",
+      "row_index": 92,
+      "intervention_idx": 92
+    },
+    {
+      "base_task_id": "e52623a_1",
+      "type": "TargetSwap",
+      "row_index": 98,
+      "intervention_idx": 98
+    },
+    {
+      "base_task_id": "ce359b5_1",
+      "type": "BothSwap",
+      "row_index": 106,
+      "intervention_idx": 106
+    },
+    {
+      "base_task_id": "23cf851_1",
+      "type": "BothSwap",
+      "row_index": 114,
+      "intervention_idx": 114
+    },
+    {
+      "base_task_id": "29caf6f_2",
+      "type": "BothSwap",
+      "row_index": 118,
+      "intervention_idx": 118
+    },
+    {
+      "base_task_id": "3c13f5a_1",
+      "type": "BothSwap",
+      "row_index": 120,
+      "intervention_idx": 120
+    },
+    {
+      "base_task_id": "6104387_2",
+      "type": "BothSwap",
+      "row_index": 122,
+      "intervention_idx": 122
+    },
+    {
+      "base_task_id": "906f2c7_1",
+      "type": "BothSwap",
+      "row_index": 130,
+      "intervention_idx": 130
+    },
+    {
+      "base_task_id": "a1d3dfd_1",
+      "type": "BothSwap",
+      "row_index": 139,
+      "intervention_idx": 139
+    },
+    {
+      "base_task_id": "4ac4a8d_1",
+      "type": "BothSwap",
+      "row_index": 141,
+      "intervention_idx": 141
+    },
+    {
+      "base_task_id": "36705ae_1",
+      "type": "BothSwap",
+      "row_index": 148,
+      "intervention_idx": 148
+    },
+    {
+      "base_task_id": "530b157_2",
+      "type": "TargetAdd",
+      "row_index": 154,
+      "intervention_idx": 154
+    },
+    {
+      "base_task_id": "27e1026_1",
+      "type": "VerbAdd",
+      "row_index": 159,
+      "intervention_idx": 159
+    },
+    {
+      "base_task_id": "76f2c72_3",
+      "type": "VerbAdd",
+      "row_index": 161,
+      "intervention_idx": 161
+    },
+    {
+      "base_task_id": "76f2c72_1",
+      "type": "VerbAdd",
+      "row_index": 162,
+      "intervention_idx": 162
+    },
+    {
+      "base_task_id": "771d8fc_1",
+      "type": "VerbAdd",
+      "row_index": 164,
+      "intervention_idx": 164
+    },
+    {
+      "base_task_id": "302c169_3",
+      "type": "VerbAdd",
+      "row_index": 165,
+      "intervention_idx": 165
+    },
+    {
+      "base_task_id": "23cf851_1",
+      "type": "VerbAdd",
+      "row_index": 166,
+      "intervention_idx": 166
+    },
+    {
+      "base_task_id": "23cf851_2",
+      "type": "VerbAdd",
+      "row_index": 167,
+      "intervention_idx": 167
+    },
+    {
+      "base_task_id": "22cc237_3",
+      "type": "VerbAdd",
+      "row_index": 169,
+      "intervention_idx": 169
+    },
+    {
+      "base_task_id": "29caf6f_3",
+      "type": "TargetAdd",
+      "row_index": 171,
+      "intervention_idx": 171
+    },
+    {
+      "base_task_id": "3c13f5a_1",
+      "type": "VerbAdd",
+      "row_index": 172,
+      "intervention_idx": 172
+    },
+    {
+      "base_task_id": "6c2c621_2",
+      "type": "TargetAdd",
+      "row_index": 176,
+      "intervention_idx": 176
+    },
+    {
+      "base_task_id": "2ff4dfb_1",
+      "type": "VerbAdd",
+      "row_index": 183,
+      "intervention_idx": 183
+    },
+    {
+      "base_task_id": "321ec38_1",
+      "type": "TargetAdd",
+      "row_index": 184,
+      "intervention_idx": 184
+    },
+    {
+      "base_task_id": "270f1ff_1",
+      "type": "VerbAdd",
+      "row_index": 186,
+      "intervention_idx": 186
+    },
+    {
+      "base_task_id": "a97e35d_1",
+      "type": "VerbAdd",
+      "row_index": 197,
+      "intervention_idx": 197
+    },
+    {
+      "base_task_id": "36705ae_1",
+      "type": "TargetAdd",
+      "row_index": 200,
+      "intervention_idx": 200
+    },
+    {
+      "base_task_id": "988af8e_1",
+      "type": "VerbAdd",
+      "row_index": 202,
+      "intervention_idx": 202
+    },
+    {
+      "base_task_id": "530b157_2",
+      "type": "TargetAdd",
+      "row_index": 206,
+      "intervention_idx": 206
+    },
+    {
+      "base_task_id": "ce359b5_1",
+      "type": "TargetAdd",
+      "row_index": 210,
+      "intervention_idx": 210
+    },
+    {
+      "base_task_id": "76f2c72_1",
+      "type": "TargetAdd",
+      "row_index": 214,
+      "intervention_idx": 214
+    },
+    {
+      "base_task_id": "34d9492_2",
+      "type": "TargetAdd",
+      "row_index": 215,
+      "intervention_idx": 215
+    },
+    {
+      "base_task_id": "6c2c621_2",
+      "type": "TargetAdd",
+      "row_index": 228,
+      "intervention_idx": 228
+    },
+    {
+      "base_task_id": "906f2c7_1",
+      "type": "TargetAdd",
+      "row_index": 234,
+      "intervention_idx": 234
+    },
+    {
+      "base_task_id": "a1d3dfd_1",
+      "type": "TargetAdd",
+      "row_index": 237,
+      "intervention_idx": 237
+    },
+    {
+      "base_task_id": "f6f2e67_1",
+      "type": "TargetAdd",
+      "row_index": 239,
+      "intervention_idx": 239
+    },
+    {
+      "base_task_id": "e70b117_1",
+      "type": "TargetAdd",
+      "row_index": 240,
+      "intervention_idx": 240
+    },
+    {
+      "base_task_id": "36705ae_1",
+      "type": "TargetAdd",
+      "row_index": 242,
+      "intervention_idx": 242
+    },
+    {
+      "base_task_id": "afc0fce_3",
+      "type": "VerbDrop",
+      "row_index": 243,
+      "intervention_idx": 243
+    },
+    {
+      "base_task_id": "530b157_2",
+      "type": "TargetDrop",
+      "row_index": 244,
+      "intervention_idx": 244
+    },
+    {
+      "base_task_id": "302c169_3",
+      "type": "VerbDrop",
+      "row_index": 247,
+      "intervention_idx": 247
+    },
+    {
+      "base_task_id": "6104387_2",
+      "type": "VerbDrop",
+      "row_index": 248,
+      "intervention_idx": 248
+    },
+    {
+      "base_task_id": "6104387_3",
+      "type": "VerbDrop",
+      "row_index": 249,
+      "intervention_idx": 249
+    },
+    {
+      "base_task_id": "6b6ca61_1",
+      "type": "VerbDrop",
+      "row_index": 250,
+      "intervention_idx": 250
+    },
+    {
+      "base_task_id": "270f1ff_1",
+      "type": "VerbDrop",
+      "row_index": 251,
+      "intervention_idx": 251
+    },
+    {
+      "base_task_id": "ccf4b82_1",
+      "type": "VerbDrop",
+      "row_index": 253,
+      "intervention_idx": 253
+    },
+    {
+      "base_task_id": "652485c_1",
+      "type": "VerbDrop",
+      "row_index": 255,
+      "intervention_idx": 255
+    },
+    {
+      "base_task_id": "a1d3dfd_1",
+      "type": "VerbDrop",
+      "row_index": 256,
+      "intervention_idx": 256
+    },
+    {
+      "base_task_id": "ffea2b5_1",
+      "type": "VerbDrop",
+      "row_index": 257,
+      "intervention_idx": 257
+    },
+    {
+      "base_task_id": "f6f2e67_1",
+      "type": "VerbDrop",
+      "row_index": 258,
+      "intervention_idx": 258
+    },
+    {
+      "base_task_id": "36705ae_1",
+      "type": "VerbDrop",
+      "row_index": 259,
+      "intervention_idx": 259
+    },
+    {
+      "base_task_id": "e52623a_1",
+      "type": "VerbDrop",
+      "row_index": 260,
+      "intervention_idx": 260
+    },
+    {
+      "base_task_id": "988af8e_1",
+      "type": "VerbDrop",
+      "row_index": 261,
+      "intervention_idx": 261
+    },
+    {
+      "base_task_id": "34d9492_2",
+      "type": "TargetDrop",
+      "row_index": 265,
+      "intervention_idx": 265
+    },
+    {
+      "base_task_id": "771d8fc_1",
+      "type": "TargetDrop",
+      "row_index": 266,
+      "intervention_idx": 266
+    },
+    {
+      "base_task_id": "22cc237_1",
+      "type": "TargetDrop",
+      "row_index": 267,
+      "intervention_idx": 267
+    },
+    {
+      "base_task_id": "29caf6f_2",
+      "type": "TargetDrop",
+      "row_index": 269,
+      "intervention_idx": 269
+    },
+    {
+      "base_task_id": "29caf6f_3",
+      "type": "TargetDrop",
+      "row_index": 270,
+      "intervention_idx": 270
+    },
+    {
+      "base_task_id": "3c13f5a_1",
+      "type": "TargetDrop",
+      "row_index": 271,
+      "intervention_idx": 271
+    },
+    {
+      "base_task_id": "b6d1f70_3",
+      "type": "TargetDrop",
+      "row_index": 276,
+      "intervention_idx": 276
+    },
+    {
+      "base_task_id": "2ff4dfb_1",
+      "type": "TargetDrop",
+      "row_index": 277,
+      "intervention_idx": 277
+    },
+    {
+      "base_task_id": "b71318e_1",
+      "type": "TargetDrop",
+      "row_index": 279,
+      "intervention_idx": 279
+    },
+    {
+      "base_task_id": "ccf4b82_1",
+      "type": "TargetDrop",
+      "row_index": 280,
+      "intervention_idx": 280
+    },
+    {
+      "base_task_id": "3fcc458_1",
+      "type": "TargetDrop",
+      "row_index": 281,
+      "intervention_idx": 281
+    },
+    {
+      "base_task_id": "a1d3dfd_1",
+      "type": "TargetDrop",
+      "row_index": 282,
+      "intervention_idx": 282
+    },
+    {
+      "base_task_id": "32616b5_1",
+      "type": "TargetDrop",
+      "row_index": 283,
+      "intervention_idx": 283
+    },
+    {
+      "base_task_id": "e70b117_1",
+      "type": "TargetDrop",
+      "row_index": 286,
+      "intervention_idx": 286
+    },
+    {
+      "base_task_id": "b6d1f70_1",
+      "type": "TargetDrop",
+      "row_index": 287,
+      "intervention_idx": 287
+    },
+    {
+      "base_task_id": "166f4ff_1",
+      "type": "VerbSwap",
+      "row_index": 290,
+      "intervention_idx": 290
+    },
+    {
+      "base_task_id": "6474048_2",
+      "type": "VerbSwap",
+      "row_index": 294,
+      "intervention_idx": 294
+    },
+    {
+      "base_task_id": "6474048_3",
+      "type": "VerbSwap",
+      "row_index": 295,
+      "intervention_idx": 295
+    },
+    {
+      "base_task_id": "024c982_1",
+      "type": "VerbSwap",
+      "row_index": 298,
+      "intervention_idx": 298
+    },
+    {
+      "base_task_id": "024c982_2",
+      "type": "VerbSwap",
+      "row_index": 299,
+      "intervention_idx": 299
+    },
+    {
+      "base_task_id": "2d9f728_2",
+      "type": "TargetSwap",
+      "row_index": 303,
+      "intervention_idx": 303
+    },
+    {
+      "base_task_id": "4d12842_2",
+      "type": "VerbSwap",
+      "row_index": 308,
+      "intervention_idx": 308
+    },
+    {
+      "base_task_id": "552869a_1",
+      "type": "VerbSwap",
+      "row_index": 309,
+      "intervention_idx": 309
+    },
+    {
+      "base_task_id": "eb5ad85_2",
+      "type": "VerbSwap",
+      "row_index": 316,
+      "intervention_idx": 316
+    },
+    {
+      "base_task_id": "f3f60f0_3",
+      "type": "VerbSwap",
+      "row_index": 317,
+      "intervention_idx": 317
+    },
+    {
+      "base_task_id": "b3bdcc1_2",
+      "type": "BothSwap",
+      "row_index": 320,
+      "intervention_idx": 320
+    },
+    {
+      "base_task_id": "ccf4b82_2",
+      "type": "VerbSwap",
+      "row_index": 322,
+      "intervention_idx": 322
+    },
+    {
+      "base_task_id": "d9987f6_2",
+      "type": "BothSwap",
+      "row_index": 326,
+      "intervention_idx": 326
+    },
+    {
+      "base_task_id": "e0fe09c_2",
+      "type": "VerbSwap",
+      "row_index": 328,
+      "intervention_idx": 328
+    },
+    {
+      "base_task_id": "23d431c_1",
+      "type": "BothSwap",
+      "row_index": 330,
+      "intervention_idx": 330
+    },
+    {
+      "base_task_id": "f99d726_3",
+      "type": "VerbSwap",
+      "row_index": 337,
+      "intervention_idx": 337
+    },
+    {
+      "base_task_id": "2e9b91e_1",
+      "type": "BothSwap",
+      "row_index": 340,
+      "intervention_idx": 340
+    },
+    {
+      "base_task_id": "bcb9696_1",
+      "type": "BothSwap",
+      "row_index": 350,
+      "intervention_idx": 350
+    },
+    {
+      "base_task_id": "ffea2b5_3",
+      "type": "VerbSwap",
+      "row_index": 357,
+      "intervention_idx": 357
+    },
+    {
+      "base_task_id": "cdaaea5_2",
+      "type": "VerbSwap",
+      "row_index": 367,
+      "intervention_idx": 367
+    },
+    {
+      "base_task_id": "f3a6713_1",
+      "type": "VerbSwap",
+      "row_index": 368,
+      "intervention_idx": 368
+    },
+    {
+      "base_task_id": "166f4ff_3",
+      "type": "TargetSwap",
+      "row_index": 371,
+      "intervention_idx": 371
+    },
+    {
+      "base_task_id": "270f1ff_1",
+      "type": "TargetSwap",
+      "row_index": 381,
+      "intervention_idx": 381
+    },
+    {
+      "base_task_id": "3d9a636_2",
+      "type": "TargetSwap",
+      "row_index": 382,
+      "intervention_idx": 382
+    },
+    {
+      "base_task_id": "33e202d_2",
+      "type": "TargetSwap",
+      "row_index": 385,
+      "intervention_idx": 385
+    },
+    {
+      "base_task_id": "4d12842_2",
+      "type": "TargetSwap",
+      "row_index": 388,
+      "intervention_idx": 388
+    },
+    {
+      "base_task_id": "cef9191_2",
+      "type": "TargetSwap",
+      "row_index": 395,
+      "intervention_idx": 395
+    },
+    {
+      "base_task_id": "eb5ad85_2",
+      "type": "TargetSwap",
+      "row_index": 396,
+      "intervention_idx": 396
+    },
+    {
+      "base_task_id": "b3bdcc1_2",
+      "type": "TargetSwap",
+      "row_index": 400,
+      "intervention_idx": 400
+    },
+    {
+      "base_task_id": "d9987f6_1",
+      "type": "TargetSwap",
+      "row_index": 405,
+      "intervention_idx": 405
+    },
+    {
+      "base_task_id": "d9987f6_2",
+      "type": "TargetSwap",
+      "row_index": 406,
+      "intervention_idx": 406
+    },
+    {
+      "base_task_id": "dcb2559_2",
+      "type": "VerbSwap",
+      "row_index": 407,
+      "intervention_idx": 407
+    },
+    {
+      "base_task_id": "e52623a_3",
+      "type": "TargetSwap",
+      "row_index": 409,
+      "intervention_idx": 409
+    },
+    {
+      "base_task_id": "ec437da_3",
+      "type": "TargetSwap",
+      "row_index": 416,
+      "intervention_idx": 416
+    },
+    {
+      "base_task_id": "dbc0276_1",
+      "type": "TargetSwap",
+      "row_index": 423,
+      "intervention_idx": 423
+    },
+    {
+      "base_task_id": "7bdaf23_3",
+      "type": "TargetSwap",
+      "row_index": 426,
+      "intervention_idx": 426
+    },
+    {
+      "base_task_id": "96bf160_1",
+      "type": "TargetSwap",
+      "row_index": 427,
+      "intervention_idx": 427
+    },
+    {
+      "base_task_id": "ff58e36_1",
+      "type": "TargetSwap",
+      "row_index": 434,
+      "intervention_idx": 434
+    },
+    {
+      "base_task_id": "ffe6d5e_3",
+      "type": "TargetSwap",
+      "row_index": 436,
+      "intervention_idx": 436
+    },
+    {
+      "base_task_id": "986aa4e_2",
+      "type": "TargetSwap",
+      "row_index": 442,
+      "intervention_idx": 442
+    },
+    {
+      "base_task_id": "cdaaea5_2",
+      "type": "TargetSwap",
+      "row_index": 447,
+      "intervention_idx": 447
+    },
+    {
+      "base_task_id": "270f1ff_1",
+      "type": "BothSwap",
+      "row_index": 461,
+      "intervention_idx": 461
+    },
+    {
+      "base_task_id": "59fae45_3",
+      "type": "BothSwap",
+      "row_index": 471,
+      "intervention_idx": 471
+    },
+    {
+      "base_task_id": "5e27cd7_3",
+      "type": "BothSwap",
+      "row_index": 472,
+      "intervention_idx": 472
+    },
+    {
+      "base_task_id": "f3f60f0_3",
+      "type": "BothSwap",
+      "row_index": 477,
+      "intervention_idx": 477
+    },
+    {
+      "base_task_id": "b3bdcc1_2",
+      "type": "BothSwap",
+      "row_index": 480,
+      "intervention_idx": 480
+    },
+    {
+      "base_task_id": "d9987f6_1",
+      "type": "BothSwap",
+      "row_index": 485,
+      "intervention_idx": 485
+    },
+    {
+      "base_task_id": "d9987f6_2",
+      "type": "BothSwap",
+      "row_index": 486,
+      "intervention_idx": 486
+    },
+    {
+      "base_task_id": "dcb2559_2",
+      "type": "BothSwap",
+      "row_index": 487,
+      "intervention_idx": 487
+    },
+    {
+      "base_task_id": "2e9b91e_1",
+      "type": "BothSwap",
+      "row_index": 500,
+      "intervention_idx": 500
+    },
+    {
+      "base_task_id": "dbc0276_3",
+      "type": "BothSwap",
+      "row_index": 505,
+      "intervention_idx": 505
+    },
+    {
+      "base_task_id": "f099b4c_1",
+      "type": "BothSwap",
+      "row_index": 511,
+      "intervention_idx": 511
+    },
+    {
+      "base_task_id": "36705ae_3",
+      "type": "BothSwap",
+      "row_index": 518,
+      "intervention_idx": 518
+    },
+    {
+      "base_task_id": "59bcfc8_1",
+      "type": "BothSwap",
+      "row_index": 519,
+      "intervention_idx": 519
+    },
+    {
+      "base_task_id": "83a7951_2",
+      "type": "BothSwap",
+      "row_index": 520,
+      "intervention_idx": 520
+    },
+    {
+      "base_task_id": "29a7b7e_1",
+      "type": "VerbAdd",
+      "row_index": 532,
+      "intervention_idx": 532
+    },
+    {
+      "base_task_id": "522e5e5_3",
+      "type": "VerbAdd",
+      "row_index": 533,
+      "intervention_idx": 533
+    },
+    {
+      "base_task_id": "6474048_3",
+      "type": "VerbAdd",
+      "row_index": 535,
+      "intervention_idx": 535
+    },
+    {
+      "base_task_id": "0de03ea_1",
+      "type": "VerbAdd",
+      "row_index": 536,
+      "intervention_idx": 536
+    },
+    {
+      "base_task_id": "0de03ea_2",
+      "type": "VerbAdd",
+      "row_index": 537,
+      "intervention_idx": 537
+    },
+    {
+      "base_task_id": "2d9f728_2",
+      "type": "VerbAdd",
+      "row_index": 543,
+      "intervention_idx": 543
+    },
+    {
+      "base_task_id": "33e202d_1",
+      "type": "VerbAdd",
+      "row_index": 544,
+      "intervention_idx": 544
+    },
+    {
+      "base_task_id": "31dc501_1",
+      "type": "VerbAdd",
+      "row_index": 546,
+      "intervention_idx": 546
+    },
+    {
+      "base_task_id": "552869a_1",
+      "type": "VerbAdd",
+      "row_index": 549,
+      "intervention_idx": 549
+    },
+    {
+      "base_task_id": "eb5ad85_2",
+      "type": "VerbAdd",
+      "row_index": 556,
+      "intervention_idx": 556
+    },
+    {
+      "base_task_id": "23d431c_1",
+      "type": "VerbAdd",
+      "row_index": 570,
+      "intervention_idx": 570
+    },
+    {
+      "base_task_id": "16be9ce_3",
+      "type": "VerbAdd",
+      "row_index": 579,
+      "intervention_idx": 579
+    },
+    {
+      "base_task_id": "2e9b91e_2",
+      "type": "VerbAdd",
+      "row_index": 581,
+      "intervention_idx": 581
+    },
+    {
+      "base_task_id": "7bdaf23_3",
+      "type": "VerbAdd",
+      "row_index": 586,
+      "intervention_idx": 586
+    },
+    {
+      "base_task_id": "a3ba388_1",
+      "type": "VerbAdd",
+      "row_index": 588,
+      "intervention_idx": 588
+    },
+    {
+      "base_task_id": "a3ba388_3",
+      "type": "VerbAdd",
+      "row_index": 589,
+      "intervention_idx": 589
+    },
+    {
+      "base_task_id": "ffe6d5e_3",
+      "type": "VerbAdd",
+      "row_index": 596,
+      "intervention_idx": 596
+    },
+    {
+      "base_task_id": "83a7951_2",
+      "type": "VerbAdd",
+      "row_index": 600,
+      "intervention_idx": 600
+    },
+    {
+      "base_task_id": "cdaaea5_2",
+      "type": "VerbAdd",
+      "row_index": 607,
+      "intervention_idx": 607
+    },
+    {
+      "base_task_id": "166f4ff_1",
+      "type": "TargetAdd",
+      "row_index": 610,
+      "intervention_idx": 610
+    },
+    {
+      "base_task_id": "522e5e5_3",
+      "type": "TargetAdd",
+      "row_index": 613,
+      "intervention_idx": 613
+    },
+    {
+      "base_task_id": "6474048_3",
+      "type": "TargetAdd",
+      "row_index": 615,
+      "intervention_idx": 615
+    },
+    {
+      "base_task_id": "0de03ea_1",
+      "type": "TargetAdd",
+      "row_index": 616,
+      "intervention_idx": 616
+    },
+    {
+      "base_task_id": "0de03ea_2",
+      "type": "TargetAdd",
+      "row_index": 617,
+      "intervention_idx": 617
+    },
+    {
+      "base_task_id": "024c982_2",
+      "type": "TargetAdd",
+      "row_index": 619,
+      "intervention_idx": 619
+    },
+    {
+      "base_task_id": "33e202d_2",
+      "type": "TargetAdd",
+      "row_index": 625,
+      "intervention_idx": 625
+    },
+    {
+      "base_task_id": "31dc501_1",
+      "type": "TargetAdd",
+      "row_index": 626,
+      "intervention_idx": 626
+    },
+    {
+      "base_task_id": "4d12842_2",
+      "type": "TargetAdd",
+      "row_index": 628,
+      "intervention_idx": 628
+    },
+    {
+      "base_task_id": "59fae45_3",
+      "type": "TargetAdd",
+      "row_index": 631,
+      "intervention_idx": 631
+    },
+    {
+      "base_task_id": "b3bdcc1_3",
+      "type": "TargetAdd",
+      "row_index": 641,
+      "intervention_idx": 641
+    },
+    {
+      "base_task_id": "d9987f6_2",
+      "type": "TargetAdd",
+      "row_index": 646,
+      "intervention_idx": 646
+    },
+    {
+      "base_task_id": "16be9ce_3",
+      "type": "TargetAdd",
+      "row_index": 659,
+      "intervention_idx": 659
+    },
+    {
+      "base_task_id": "dbc0276_1",
+      "type": "TargetAdd",
+      "row_index": 663,
+      "intervention_idx": 663
+    },
+    {
+      "base_task_id": "7bdaf23_3",
+      "type": "TargetAdd",
+      "row_index": 666,
+      "intervention_idx": 666
+    },
+    {
+      "base_task_id": "bcb9696_1",
+      "type": "TargetAdd",
+      "row_index": 670,
+      "intervention_idx": 670
+    },
+    {
+      "base_task_id": "ffe6d5e_3",
+      "type": "TargetAdd",
+      "row_index": 676,
+      "intervention_idx": 676
+    },
+    {
+      "base_task_id": "9dabbc9_1",
+      "type": "VerbAdd",
+      "row_index": 683,
+      "intervention_idx": 683
+    },
+    {
+      "base_task_id": "cdaaea5_2",
+      "type": "TargetAdd",
+      "row_index": 687,
+      "intervention_idx": 687
+    },
+    {
+      "base_task_id": "270f1ff_1",
+      "type": "VerbDrop",
+      "row_index": 701,
+      "intervention_idx": 701
+    },
+    {
+      "base_task_id": "3d9a636_2",
+      "type": "VerbDrop",
+      "row_index": 702,
+      "intervention_idx": 702
+    },
+    {
+      "base_task_id": "33e202d_1",
+      "type": "VerbDrop",
+      "row_index": 704,
+      "intervention_idx": 704
+    },
+    {
+      "base_task_id": "33e202d_2",
+      "type": "VerbDrop",
+      "row_index": 705,
+      "intervention_idx": 705
+    },
+    {
+      "base_task_id": "ccf4b82_2",
+      "type": "VerbDrop",
+      "row_index": 722,
+      "intervention_idx": 722
+    },
+    {
+      "base_task_id": "e52623a_3",
+      "type": "VerbDrop",
+      "row_index": 729,
+      "intervention_idx": 729
+    },
+    {
+      "base_task_id": "ec437da_3",
+      "type": "VerbDrop",
+      "row_index": 736,
+      "intervention_idx": 736
+    },
+    {
+      "base_task_id": "f99d726_3",
+      "type": "VerbDrop",
+      "row_index": 737,
+      "intervention_idx": 737
+    },
+    {
+      "base_task_id": "a3ba388_1",
+      "type": "VerbDrop",
+      "row_index": 748,
+      "intervention_idx": 748
+    },
+    {
+      "base_task_id": "a3ba388_3",
+      "type": "VerbDrop",
+      "row_index": 749,
+      "intervention_idx": 749
+    },
+    {
+      "base_task_id": "bcb9696_1",
+      "type": "VerbDrop",
+      "row_index": 750,
+      "intervention_idx": 750
+    },
+    {
+      "base_task_id": "ffea2b5_3",
+      "type": "VerbDrop",
+      "row_index": 757,
+      "intervention_idx": 757
+    },
+    {
+      "base_task_id": "36705ae_3",
+      "type": "VerbDrop",
+      "row_index": 758,
+      "intervention_idx": 758
+    },
+    {
+      "base_task_id": "59bcfc8_1",
+      "type": "VerbDrop",
+      "row_index": 759,
+      "intervention_idx": 759
+    },
+    {
+      "base_task_id": "83a7951_2",
+      "type": "VerbDrop",
+      "row_index": 760,
+      "intervention_idx": 760
+    },
+    {
+      "base_task_id": "986aa4e_2",
+      "type": "VerbDrop",
+      "row_index": 762,
+      "intervention_idx": 762
+    },
+    {
+      "base_task_id": "cb4ee7a_3",
+      "type": "VerbDrop",
+      "row_index": 766,
+      "intervention_idx": 766
+    },
+    {
+      "base_task_id": "f6f2e67_2",
+      "type": "VerbDrop",
+      "row_index": 769,
+      "intervention_idx": 769
+    },
+    {
+      "base_task_id": "29a7b7e_1",
+      "type": "TargetDrop",
+      "row_index": 772,
+      "intervention_idx": 772
+    },
+    {
+      "base_task_id": "3d9a636_2",
+      "type": "VerbDrop",
+      "row_index": 782,
+      "intervention_idx": 782
+    },
+    {
+      "base_task_id": "2d9f728_2",
+      "type": "TargetDrop",
+      "row_index": 783,
+      "intervention_idx": 783
+    },
+    {
+      "base_task_id": "33e202d_1",
+      "type": "TargetDrop",
+      "row_index": 784,
+      "intervention_idx": 784
+    },
+    {
+      "base_task_id": "5e27cd7_3",
+      "type": "TargetDrop",
+      "row_index": 792,
+      "intervention_idx": 792
+    },
+    {
+      "base_task_id": "b3bdcc1_2",
+      "type": "TargetDrop",
+      "row_index": 800,
+      "intervention_idx": 800
+    },
+    {
+      "base_task_id": "b3bdcc1_3",
+      "type": "TargetDrop",
+      "row_index": 801,
+      "intervention_idx": 801
+    },
+    {
+      "base_task_id": "ce73d68_2",
+      "type": "TargetDrop",
+      "row_index": 803,
+      "intervention_idx": 803
+    },
+    {
+      "base_task_id": "d37c235_1",
+      "type": "TargetDrop",
+      "row_index": 804,
+      "intervention_idx": 804
+    },
+    {
+      "base_task_id": "d9987f6_2",
+      "type": "TargetDrop",
+      "row_index": 806,
+      "intervention_idx": 806
+    },
+    {
+      "base_task_id": "e0fe09c_2",
+      "type": "TargetSwap",
+      "row_index": 808,
+      "intervention_idx": 808
+    },
+    {
+      "base_task_id": "23d431c_2",
+      "type": "TargetDrop",
+      "row_index": 811,
+      "intervention_idx": 811
+    },
+    {
+      "base_task_id": "7264edc_1",
+      "type": "TargetDrop",
+      "row_index": 815,
+      "intervention_idx": 815
+    },
+    {
+      "base_task_id": "f99d726_3",
+      "type": "TargetDrop",
+      "row_index": 817,
+      "intervention_idx": 817
+    },
+    {
+      "base_task_id": "ff58e36_1",
+      "type": "TargetDrop",
+      "row_index": 834,
+      "intervention_idx": 834
+    },
+    {
+      "base_task_id": "ff58e36_2",
+      "type": "TargetDrop",
+      "row_index": 835,
+      "intervention_idx": 835
+    },
+    {
+      "base_task_id": "986aa4e_2",
+      "type": "TargetDrop",
+      "row_index": 842,
+      "intervention_idx": 842
+    },
+    {
+      "base_task_id": "a676f2a_1",
+      "type": "TargetDrop",
+      "row_index": 844,
+      "intervention_idx": 844
+    },
+    {
+      "base_task_id": "adb1060_1",
+      "type": "TargetDrop",
+      "row_index": 845,
+      "intervention_idx": 845
+    },
+    {
+      "base_task_id": "530b157_2",
+      "type": "Cancel",
+      "row_index": 853,
+      "intervention_idx": 853
+    },
+    {
+      "base_task_id": "50e1ac9_1",
+      "type": "Cancel",
+      "row_index": 856,
+      "intervention_idx": 856
+    },
+    {
+      "base_task_id": "27e1026_1",
+      "type": "Cancel",
+      "row_index": 858,
+      "intervention_idx": 858
+    },
+    {
+      "base_task_id": "76f2c72_1",
+      "type": "Cancel",
+      "row_index": 861,
+      "intervention_idx": 861
+    },
+    {
+      "base_task_id": "771d8fc_1",
+      "type": "Cancel",
+      "row_index": 865,
+      "intervention_idx": 865
+    },
+    {
+      "base_task_id": "29caf6f_2",
+      "type": "Cancel",
+      "row_index": 869,
+      "intervention_idx": 869
+    },
+    {
+      "base_task_id": "3c13f5a_2",
+      "type": "Cancel",
+      "row_index": 872,
+      "intervention_idx": 872
+    },
+    {
+      "base_task_id": "b0a8eae_1",
+      "type": "Cancel",
+      "row_index": 876,
+      "intervention_idx": 876
+    },
+    {
+      "base_task_id": "321ec38_1",
+      "type": "Cancel",
+      "row_index": 883,
+      "intervention_idx": 883
+    },
+    {
+      "base_task_id": "6b6ca61_1",
+      "type": "Cancel",
+      "row_index": 884,
+      "intervention_idx": 884
+    },
+    {
+      "base_task_id": "e70b117_1",
+      "type": "Cancel",
+      "row_index": 897,
+      "intervention_idx": 897
+    },
+    {
+      "base_task_id": "988af8e_1",
+      "type": "Cancel",
+      "row_index": 901,
+      "intervention_idx": 901
+    },
+    {
+      "base_task_id": "522e5e5_3",
+      "type": "Cancel",
+      "row_index": 905,
+      "intervention_idx": 905
+    },
+    {
+      "base_task_id": "024c982_2",
+      "type": "Cancel",
+      "row_index": 911,
+      "intervention_idx": 911
+    },
+    {
+      "base_task_id": "33e202d_1",
+      "type": "Cancel",
+      "row_index": 915,
+      "intervention_idx": 915
+    },
+    {
+      "base_task_id": "59fae45_3",
+      "type": "Cancel",
+      "row_index": 922,
+      "intervention_idx": 922
+    },
+    {
+      "base_task_id": "a30375d_2",
+      "type": "Cancel",
+      "row_index": 925,
+      "intervention_idx": 925
+    },
+    {
+      "base_task_id": "cef9191_2",
+      "type": "Cancel",
+      "row_index": 926,
+      "intervention_idx": 926
+    },
+    {
+      "base_task_id": "b3bdcc1_2",
+      "type": "Cancel",
+      "row_index": 931,
+      "intervention_idx": 931
+    },
+    {
+      "base_task_id": "ccf4b82_2",
+      "type": "Cancel",
+      "row_index": 933,
+      "intervention_idx": 933
+    },
+    {
+      "base_task_id": "ce73d68_2",
+      "type": "Cancel",
+      "row_index": 934,
+      "intervention_idx": 934
+    },
+    {
+      "base_task_id": "d9987f6_1",
+      "type": "Cancel",
+      "row_index": 936,
+      "intervention_idx": 936
+    },
+    {
+      "base_task_id": "7264edc_1",
+      "type": "Cancel",
+      "row_index": 946,
+      "intervention_idx": 946
+    },
+    {
+      "base_task_id": "ec437da_3",
+      "type": "Cancel",
+      "row_index": 947,
+      "intervention_idx": 947
+    },
+    {
+      "base_task_id": "2e9b91e_1",
+      "type": "Cancel",
+      "row_index": 951,
+      "intervention_idx": 951
+    },
+    {
+      "base_task_id": "dbc0276_2",
+      "type": "Cancel",
+      "row_index": 955,
+      "intervention_idx": 955
+    },
+    {
+      "base_task_id": "a3ba388_1",
+      "type": "Cancel",
+      "row_index": 959,
+      "intervention_idx": 959
+    },
+    {
+      "base_task_id": "ff58e36_1",
+      "type": "Cancel",
+      "row_index": 965,
+      "intervention_idx": 965
+    },
+    {
+      "base_task_id": "ff58e36_2",
+      "type": "Cancel",
+      "row_index": 966,
+      "intervention_idx": 966
+    },
+    {
+      "base_task_id": "adb1060_1",
+      "type": "Cancel",
+      "row_index": 976,
+      "intervention_idx": 976
+    },
+    {
+      "base_task_id": "cdaaea5_2",
+      "type": "Cancel",
+      "row_index": 978,
+      "intervention_idx": 978
+    },
+    {
+      "base_task_id": "f3a6713_1",
+      "type": "Cancel",
+      "row_index": 979,
+      "intervention_idx": 979
+    },
+    {
+      "base_task_id": "f6f2e67_2",
+      "type": "Cancel",
+      "row_index": 980,
+      "intervention_idx": 980
+    },
+    {
+      "base_task_id": "34d9492_2",
+      "type": "BothAdd",
+      "row_index": 985,
+      "intervention_idx": 985
+    },
+    {
+      "base_task_id": "cf6abd2_1",
+      "type": "BothAdd",
+      "row_index": 993,
+      "intervention_idx": 993
+    },
+    {
+      "base_task_id": "321ec38_1",
+      "type": "BothAdd",
+      "row_index": 997,
+      "intervention_idx": 997
+    },
+    {
+      "base_task_id": "270f1ff_1",
+      "type": "BothAdd",
+      "row_index": 999,
+      "intervention_idx": 999
+    },
+    {
+      "base_task_id": "f6f2e67_1",
+      "type": "BothAdd",
+      "row_index": 1005,
+      "intervention_idx": 1005
+    },
+    {
+      "base_task_id": "60d0b5b_3",
+      "type": "BothAdd",
+      "row_index": 1012,
+      "intervention_idx": 1012
+    },
+    {
+      "base_task_id": "50e1ac9_1",
+      "type": "BothAdd",
+      "row_index": 1016,
+      "intervention_idx": 1016
+    },
+    {
+      "base_task_id": "34d9492_2",
+      "type": "BothAdd",
+      "row_index": 1022,
+      "intervention_idx": 1022
+    },
+    {
+      "base_task_id": "771d8fc_1",
+      "type": "BothAdd",
+      "row_index": 1023,
+      "intervention_idx": 1023
+    },
+    {
+      "base_task_id": "6b6ca61_1",
+      "type": "BothAdd",
+      "row_index": 1044,
+      "intervention_idx": 1044
+    },
+    {
+      "base_task_id": "ffea2b5_1",
+      "type": "BothAdd",
+      "row_index": 1051,
+      "intervention_idx": 1051
+    },
+    {
+      "base_task_id": "a97e35d_1",
+      "type": "BothAdd",
+      "row_index": 1055,
+      "intervention_idx": 1055
+    },
+    {
+      "base_task_id": "e70b117_1",
+      "type": "BothAdd",
+      "row_index": 1056,
+      "intervention_idx": 1056
+    },
+    {
+      "base_task_id": "270f1ff_1",
+      "type": "BothAdd",
+      "row_index": 1065,
+      "intervention_idx": 1065
+    },
+    {
+      "base_task_id": "365e0a3_3",
+      "type": "BothAdd",
+      "row_index": 1069,
+      "intervention_idx": 1069
+    },
+    {
+      "base_task_id": "59fae45_1",
+      "type": "BothAdd",
+      "row_index": 1070,
+      "intervention_idx": 1070
+    },
+    {
+      "base_task_id": "690d51b_1",
+      "type": "BothAdd",
+      "row_index": 1075,
+      "intervention_idx": 1075
+    },
+    {
+      "base_task_id": "69ba40f_3",
+      "type": "BothAdd",
+      "row_index": 1089,
+      "intervention_idx": 1089
+    },
+    {
+      "base_task_id": "7264edc_1",
+      "type": "BothAdd",
+      "row_index": 1090,
+      "intervention_idx": 1090
+    },
+    {
+      "base_task_id": "f099b4c_2",
+      "type": "BothAdd",
+      "row_index": 1106,
+      "intervention_idx": 1106
+    },
+    {
+      "base_task_id": "ff58e36_2",
+      "type": "BothAdd",
+      "row_index": 1109,
+      "intervention_idx": 1109
+    },
+    {
+      "base_task_id": "36705ae_3",
+      "type": "BothAdd",
+      "row_index": 1111,
+      "intervention_idx": 1111
+    },
+    {
+      "base_task_id": "83a7951_2",
+      "type": "BothAdd",
+      "row_index": 1112,
+      "intervention_idx": 1112
+    },
+    {
+      "base_task_id": "a676f2a_1",
+      "type": "BothAdd",
+      "row_index": 1116,
+      "intervention_idx": 1116
+    },
+    {
+      "base_task_id": "522e5e5_3",
+      "type": "BothAdd",
+      "row_index": 1123,
+      "intervention_idx": 1123
+    },
+    {
+      "base_task_id": "0de03ea_2",
+      "type": "BothAdd",
+      "row_index": 1127,
+      "intervention_idx": 1127
+    },
+    {
+      "base_task_id": "024c982_1",
+      "type": "BothAdd",
+      "row_index": 1128,
+      "intervention_idx": 1128
+    },
+    {
+      "base_task_id": "024c982_2",
+      "type": "BothAdd",
+      "row_index": 1129,
+      "intervention_idx": 1129
+    },
+    {
+      "base_task_id": "365e0a3_3",
+      "type": "BothAdd",
+      "row_index": 1135,
+      "intervention_idx": 1135
+    },
+    {
+      "base_task_id": "cef9191_2",
+      "type": "BothAdd",
+      "row_index": 1143,
+      "intervention_idx": 1143
+    },
+    {
+      "base_task_id": "f3f60f0_3",
+      "type": "BothAdd",
+      "row_index": 1145,
+      "intervention_idx": 1145
+    },
+    {
+      "base_task_id": "23d431c_1",
+      "type": "BothAdd",
+      "row_index": 1158,
+      "intervention_idx": 1158
+    },
+    {
+      "base_task_id": "9dabbc9_1",
+      "type": "BothAdd",
+      "row_index": 1191,
+      "intervention_idx": 1191
+    },
+    {
+      "base_task_id": "a676f2a_1",
+      "type": "BothAdd",
+      "row_index": 1192,
+      "intervention_idx": 1192
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "authorization-closure-graphs-closurebench-config-v1",
+  "dataset_sha256": "79c586bada45e95319e0d5189197bdde1fa3e1f7799046698e03f40ea1fa8cb7",
+  "original_frozen_core_sha256": "cc1c30a47ae8fab5fb68806a0e6826ce93e0825e0ba595b9c746759d20711ce7",
+  "expected_roots": 23,
+  "expected_cases": 368,
+  "model_calls": 0,
+  "network_calls": 0,
+  "ablation_families": {
+    "no_versioning": [
+      "prepare_commit_freshness",
+      "semantic_consumption"
+    ],
+    "no_dependency_closure": [
+      "dependency_invalidation"
+    ],
+    "no_group": [
+      "group_projection",
+      "group_revision_locality"
+    ],
+    "no_effect_canonicalization": [],
+    "no_minimal_repair": [
+      "dependency_invalidation"
+    ]
+  },
+  "ablation_preregistration_sha256": "9bab8499f80e7fb0d29c2b04ac486b7f5922644553b7ba19563a9a17a2389f86",
+  "ablation_preregistration_archive": "results/provenance/retired/configs/records/core-five-ablation-deepseek-airline-v1.json"
+}

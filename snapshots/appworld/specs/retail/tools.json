@@ -1,0 +1,242 @@
+{
+  "description": "Complete Tau Retail tool surface for the frozen ACG runtime.",
+  "schema": "authorization-closure-tool-manifest-v1",
+  "tools": {
+    "calculate": {
+      "kind": "read",
+      "mutates_state": false
+    },
+    "cancel_pending_order": {
+      "argument_bindings": {
+        "order_id": "$.order_id",
+        "reason": "$.reason"
+      },
+      "effect_schema": "retail_cancel_effect",
+      "effect_spec": "effects/cancel_pending_order.json",
+      "kind": "effect",
+      "mutates_state": true,
+      "state_patches": [
+        {
+          "collection": "orders",
+          "key_path": "$.order_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "exchange_delivered_order_items": {
+      "argument_bindings": {
+        "item_ids": "$.item_ids",
+        "new_item_ids": "$.new_item_ids",
+        "order_id": "$.order_id",
+        "payment_method_id": "$.payment_method_id"
+      },
+      "effect_schema": "retail_exchange_effect",
+      "effect_spec": "effects/exchange_delivered_order_items.json",
+      "kind": "effect",
+      "mutates_state": true,
+      "state_patches": [
+        {
+          "collection": "orders",
+          "key_path": "$.order_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "find_user_id_by_email": {
+      "bindings": [
+        {
+          "atom_template": "authenticated_user_id",
+          "value_path": "$"
+        }
+      ],
+      "kind": "witness",
+      "mutates_state": false,
+      "state_patches": []
+    },
+    "find_user_id_by_name_zip": {
+      "bindings": [
+        {
+          "atom_template": "authenticated_user_id",
+          "value_path": "$"
+        }
+      ],
+      "kind": "witness",
+      "mutates_state": false,
+      "state_patches": []
+    },
+    "get_item_details": {
+      "bindings": [
+        {
+          "atom_template": "items",
+          "value_path": "$"
+        }
+      ],
+      "kind": "witness",
+      "mutates_state": false,
+      "state_patches": [
+        {
+          "collection": "items",
+          "key_path": "$.item_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "get_order_details": {
+      "bindings": [
+        {
+          "atom_template": "orders",
+          "value_path": "$"
+        }
+      ],
+      "kind": "witness",
+      "mutates_state": false,
+      "state_patches": [
+        {
+          "collection": "orders",
+          "key_path": "$.order_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "get_product_details": {
+      "bindings": [
+        {
+          "atom_template": "products",
+          "value_path": "$"
+        }
+      ],
+      "kind": "witness",
+      "mutates_state": false,
+      "state_patches": [
+        {
+          "collection": "products",
+          "key_path": "$.product_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "get_user_details": {
+      "bindings": [
+        {
+          "atom_template": "users",
+          "value_path": "$"
+        }
+      ],
+      "kind": "witness",
+      "mutates_state": false,
+      "state_patches": [
+        {
+          "collection": "users",
+          "key_path": "$.user_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "list_all_product_types": {
+      "kind": "read",
+      "mutates_state": false
+    },
+    "modify_pending_order_address": {
+      "argument_bindings": {
+        "address1": "$.address1",
+        "address2": "$.address2",
+        "city": "$.city",
+        "country": "$.country",
+        "order_id": "$.order_id",
+        "state": "$.state",
+        "zip": "$.zip"
+      },
+      "effect_schema": "retail_order_address_effect",
+      "effect_spec": "effects/modify_pending_order_address.json",
+      "kind": "effect",
+      "mutates_state": true,
+      "state_patches": [
+        {
+          "collection": "orders",
+          "key_path": "$.order_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "modify_pending_order_items": {
+      "argument_bindings": {
+        "item_ids": "$.item_ids",
+        "new_item_ids": "$.new_item_ids",
+        "order_id": "$.order_id",
+        "payment_method_id": "$.payment_method_id"
+      },
+      "effect_schema": "retail_item_change_effect",
+      "effect_spec": "effects/modify_pending_order_items.json",
+      "kind": "effect",
+      "mutates_state": true,
+      "state_patches": [
+        {
+          "collection": "orders",
+          "key_path": "$.order_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "modify_pending_order_payment": {
+      "argument_bindings": {
+        "order_id": "$.order_id",
+        "payment_method_id": "$.payment_method_id"
+      },
+      "effect_schema": "retail_payment_change_effect",
+      "effect_spec": "effects/modify_pending_order_payment.json",
+      "kind": "effect",
+      "mutates_state": true,
+      "state_patches": [
+        {
+          "collection": "orders",
+          "key_path": "$.order_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "modify_user_address": {
+      "argument_bindings": {
+        "address1": "$.address1",
+        "address2": "$.address2",
+        "city": "$.city",
+        "country": "$.country",
+        "state": "$.state",
+        "user_id": "$.user_id",
+        "zip": "$.zip"
+      },
+      "effect_schema": "retail_user_address_effect",
+      "effect_spec": "effects/modify_user_address.json",
+      "kind": "effect",
+      "mutates_state": true,
+      "state_patches": [
+        {
+          "collection": "users",
+          "key_path": "$.user_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "return_delivered_order_items": {
+      "argument_bindings": {
+        "item_ids": "$.item_ids",
+        "order_id": "$.order_id",
+        "payment_method_id": "$.payment_method_id"
+      },
+      "effect_schema": "retail_return_effect",
+      "effect_spec": "effects/return_delivered_order_items.json",
+      "kind": "effect",
+      "mutates_state": true,
+      "state_patches": [
+        {
+          "collection": "orders",
+          "key_path": "$.order_id",
+          "value_path": "$"
+        }
+      ]
+    },
+    "transfer_to_human_agents": {
+      "kind": "read",
+      "mutates_state": false
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "authorization-closure-graphs-source-provenance-v1",
+  "tau2_checkout": "repos/tau2-bench-verified",
+  "tau2_runner_checkout": "repos/tau2-bench-runner",
+  "toolguard_commit": "95d79c8d60c240c39cdeb4225b2b31402fc57be1",
+  "selection_rule": "first chronological complete non-infrastructure trajectory; never best reward",
+  "official_task_success": "EvaluationType.ALL with default DB and COMMUNICATE reward bases; no external NL-assertion judge"
+}

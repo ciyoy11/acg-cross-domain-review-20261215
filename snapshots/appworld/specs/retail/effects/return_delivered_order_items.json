@@ -1,0 +1,167 @@
+{
+  "authorization_scope": {
+    "namespace": "order",
+    "arguments": [
+      "order_id"
+    ]
+  },
+  "derivations": [
+    {
+      "authority": "confirm",
+      "expression": {
+        "atom": "return_refund_effect_witness"
+      },
+      "id": "derive_return_refund_effect",
+      "output": "return_refund_effect"
+    }
+  ],
+  "effects": {
+    "retail_return_effect": {
+      "argument_bindings": {
+        "item_ids": "item_ids",
+        "order_id": "order_id",
+        "payment_method_id": "payment_method_id"
+      },
+      "budget": 1,
+      "policies": [
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "authenticated_user_id"
+              },
+              {
+                "atom": "order_user_id"
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "authenticated_user_owns_order"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "order_observed"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "order_record_observed"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "order_status"
+              },
+              {
+                "const": "delivered"
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "order_status_allowed"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "user_observed"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "user_record_observed"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "requested_items_within_order"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "requested_items_are_in_order"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "payment_method_owned"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "payment_method_owned"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "return_payment_method_allowed"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "refund_destination_allowed"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "return_projection_valid"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "return_projection_observed"
+        }
+      ],
+      "proof_atoms": [
+        "return_refund_effect"
+      ]
+    }
+  },
+  "execution_metadata": {
+    "context_commitments": [],
+    "read_set": [],
+    "required_witnesses": [
+      "authenticated_user_id",
+      "order_observed",
+      "order_user_id",
+      "order_status",
+      "user_observed",
+      "requested_items_within_order",
+      "payment_method_owned",
+      "return_payment_method_allowed",
+      "return_projection_valid",
+      "return_refund_effect_witness"
+    ],
+    "write_set": [],
+    "analysis_refund": {
+      "atom": "return_refund_effect",
+      "amount_field": "total"
+    }
+  },
+  "schema": "authorization-closure-declarative-effect-spec-v1"
+}

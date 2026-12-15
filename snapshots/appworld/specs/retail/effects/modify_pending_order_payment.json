@@ -1,0 +1,172 @@
+{
+  "authorization_scope": {"namespace": "order", "arguments": ["order_id"]},
+  "derivations": [
+    {
+      "authority": "confirm",
+      "expression": {
+        "atom": "payment_reallocation_effect_witness"
+      },
+      "id": "derive_payment_reallocation_effect",
+      "output": "payment_reallocation_effect"
+    }
+  ],
+  "effects": {
+    "retail_payment_change_effect": {
+      "argument_bindings": {
+        "order_id": "order_id",
+        "payment_method_id": "payment_method_id"
+      },
+      "budget": 1,
+      "policies": [
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "authenticated_user_id"
+              },
+              {
+                "atom": "order_user_id"
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "authenticated_user_owns_order"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "order_observed"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "order_record_observed"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "order_status"
+              },
+              {
+                "const": "pending"
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "order_status_allowed"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "user_observed"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "user_record_observed"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "payment_method_owned"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "payment_method_owned"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "single_original_payment"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "single_original_payment"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "new_payment_method_different"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "new_payment_method_differs"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "gift_card_sufficient_for_order"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "gift_card_balance_sufficient"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "payment_projection_valid"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "payment_projection_observed"
+        }
+      ],
+      "proof_atoms": [
+        "payment_reallocation_effect"
+      ]
+    }
+  },
+  "execution_metadata": {
+    "context_commitments": [],
+    "read_set": [],
+    "required_witnesses": [
+      "authenticated_user_id",
+      "order_observed",
+      "order_user_id",
+      "order_status",
+      "user_observed",
+      "payment_method_owned",
+      "single_original_payment",
+      "new_payment_method_different",
+      "gift_card_sufficient_for_order",
+      "payment_projection_valid",
+      "payment_reallocation_effect_witness"
+    ],
+    "write_set": []
+  },
+  "schema": "authorization-closure-declarative-effect-spec-v1"
+}

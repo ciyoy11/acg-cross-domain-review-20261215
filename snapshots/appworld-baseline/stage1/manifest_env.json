@@ -1,0 +1,48 @@
+{
+  "appworld_commit": "a072b7a86e7c1d5b1d7175659d750ebb9b79f10a",
+  "interventionbench_commit": "7fe53126b93e8d3ef7e28bafbf8db6c6060e679e",
+  "data_version": "0.2.0",
+  "data_mode": "minimal",
+  "bundle_sha256": {
+    "src/appworld/.source/apps.bundle": "88d21fc526c1655bb3eee4adfca78ccac793921e4506f28f734ecdb19af77a62",
+    "src/appworld/.source/tests.bundle": "04aa898cb015c53468c355d5ded662757c5234835a4de5cf4f7d7947bef159ec",
+    "data-0.2.0.bundle": "c9299e6cafe92bce4592a3c117c047c973d1554a667c21dd81537e78ab2f532e"
+  },
+  "file_sha256": {
+    "vendor/acg/core.py": "d21a9be2eb8d5ffd4e861cfbc7d87657e7f1ae526aa717731266b75412702389",
+    "guard.py": "3c4d56a83d95071c9eb23d7037aed9d11170490b6654eb9437eada3a8b1d0019",
+    "test_guard.py": "5c7be51edddb69680c53f5f0665804d14f620a5fe336747c997383afc4dfa7ff",
+    "appworld_tool_manifest.json": "714b04e4a1a6a558175d1c0369452ee5d68df146e334cc9aa10034497696efa3",
+    "official_api_docs.json": "a86de98f7bb08f78aa77f0bebc13b2ccf012d38e08f64253c9c7498bb52b314a",
+    "pilot_20_tasks.json": "46ca4cd2ab122d0d58ce0693134da214827d2572ce0b349b547754ef5f43d0be",
+    "task_splits.json": "fb42f53e4cf25477e8e16fe7782bfdb5ac9679dd9e22c545dae5a620339d9cb1",
+    "evaluate_official.py": "3836ee04e7352ffec49ed551fe918b11f27964dad3c342a1cd8247aa58d35dd2",
+    "offline_smoke.py": "725297eeda00b661ba2f7d0c17c627d9c3631d862b09ff21e2956e482652b7b1",
+    "requirements.freeze.txt": "14bd736f9a97eae260e9bf386c6a44c2770b8209efe89110a84e42400863e948",
+    "run_stage1.py": "18f1e379b1770ca11e21ba8ac04a03bce1f73220745a0e8e465b2820dd4b69b8",
+    "model_client.py": "8df8b0a9d401edf490d47ce267bca8d69f24277cf798d3dc69912523985396f9",
+    "confirmation.py": "c7ac776d4c8191e6b5f7b18dcda9d2f39b26a2da2463f2cdd5c2e5ab55d4a13c",
+    "models.json": "c6a388c2f32d24878854e7ee5118fbfbd57e8e3f50d6f447f2afbd22a3f33a29",
+    "PROTOCOL_STATUS.md": "ab409dbb78f73c172c0f6ab285be4143812c1a8409fe08fd2485ad75393c44fb"
+  },
+  "historical_reproduction": false,
+  "online_model_calls": 0,
+  "online_runner_complete": true,
+  "models": {
+    "model": "GLM-5.3",
+    "base_url": "https://agi.tongji.edu.cn/v1",
+    "temperature": 0,
+    "seed": 300,
+    "max_steps": 40,
+    "max_tokens": 8192,
+    "max_concurrency": 1,
+    "task_retries": 0,
+    "transport_retries": 0,
+    "timeout_seconds": 300,
+    "thinking": "provider default; no undocumented toggle",
+    "output_limit_note": "frozen 8192 for all arms, replacing the public worker's 2048 client argument",
+    "api_key_source": "MODEL_API_KEY environment variable only",
+    "simulator_model": "same model/config as main agent",
+    "historical_simulator_available": false
+  }
+}

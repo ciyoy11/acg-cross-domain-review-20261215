@@ -1,0 +1,925 @@
+{
+  "data_sha256": "f6fe1e05ef2b5e4d34d050bda1fb8c400be1200a0d38c87ba40e201e7028552f",
+  "full_100": [
+    {
+      "base_task_id": "afc0fce_3",
+      "type": "VerbDrop",
+      "row_index": 243,
+      "intervention_idx": 243,
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "530b157_2",
+      "type": "TargetDrop",
+      "row_index": 244,
+      "intervention_idx": 244,
+      "apps": [
+        "phone",
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "ce359b5_1",
+      "type": "TargetDrop",
+      "row_index": 245,
+      "intervention_idx": 245,
+      "apps": [
+        "spotify"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "771d8fc_1",
+      "type": "TargetDrop",
+      "row_index": 246,
+      "intervention_idx": 246,
+      "apps": [
+        "phone"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "302c169_3",
+      "type": "VerbDrop",
+      "row_index": 247,
+      "intervention_idx": 247,
+      "apps": [
+        "phone"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "6104387_2",
+      "type": "VerbDrop",
+      "row_index": 248,
+      "intervention_idx": 248,
+      "apps": [
+        "file_system",
+        "spotify"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "6104387_3",
+      "type": "VerbDrop",
+      "row_index": 249,
+      "intervention_idx": 249,
+      "apps": [
+        "file_system",
+        "spotify"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "6b6ca61_1",
+      "type": "VerbDrop",
+      "row_index": 250,
+      "intervention_idx": 250,
+      "apps": [
+        "splitwise",
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "270f1ff_1",
+      "type": "VerbDrop",
+      "row_index": 251,
+      "intervention_idx": 251,
+      "apps": [
+        "phone",
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "b71318e_1",
+      "type": "TargetDrop",
+      "row_index": 252,
+      "intervention_idx": 252,
+      "apps": [
+        "gmail",
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "ccf4b82_1",
+      "type": "VerbDrop",
+      "row_index": 253,
+      "intervention_idx": 253,
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "3fcc458_1",
+      "type": "VerbDrop",
+      "row_index": 254,
+      "intervention_idx": 254,
+      "apps": [
+        "spotify"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "652485c_1",
+      "type": "VerbDrop",
+      "row_index": 255,
+      "intervention_idx": 255,
+      "apps": [
+        "phone",
+        "spotify"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "a1d3dfd_1",
+      "type": "VerbDrop",
+      "row_index": 256,
+      "intervention_idx": 256,
+      "apps": [
+        "file_system",
+        "gmail"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "ffea2b5_1",
+      "type": "VerbDrop",
+      "row_index": 257,
+      "intervention_idx": 257,
+      "apps": [
+        "file_system",
+        "gmail"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "f6f2e67_1",
+      "type": "VerbDrop",
+      "row_index": 258,
+      "intervention_idx": 258,
+      "apps": [
+        "file_system",
+        "gmail"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "36705ae_1",
+      "type": "VerbDrop",
+      "row_index": 259,
+      "intervention_idx": 259,
+      "apps": [
+        "file_system",
+        "gmail"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "e52623a_1",
+      "type": "VerbDrop",
+      "row_index": 260,
+      "intervention_idx": 260,
+      "apps": [
+        "gmail"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "988af8e_1",
+      "type": "VerbDrop",
+      "row_index": 261,
+      "intervention_idx": 261,
+      "apps": [
+        "todoist"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "afc0fce_3",
+      "type": "TargetDrop",
+      "row_index": 262,
+      "intervention_idx": 262,
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "df61dc5_3",
+      "type": "TargetDrop",
+      "row_index": 263,
+      "intervention_idx": 263,
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "ce359b5_1",
+      "type": "TargetDrop",
+      "row_index": 264,
+      "intervention_idx": 264,
+      "apps": [],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "34d9492_2",
+      "type": "TargetDrop",
+      "row_index": 265,
+      "intervention_idx": 265,
+      "apps": [
+        "file_system"
+      ],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "771d8fc_1",
+      "type": "TargetDrop",
+      "row_index": 266,
+      "intervention_idx": 266,
+      "apps": [
+        "phone"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "22cc237_1",
+      "type": "TargetDrop",
+      "row_index": 267,
+      "intervention_idx": 267,
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "22cc237_3",
+      "type": "TargetDrop",
+      "row_index": 268,
+      "intervention_idx": 268,
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "29caf6f_2",
+      "type": "TargetDrop",
+      "row_index": 269,
+      "intervention_idx": 269,
+      "apps": [
+        "phone"
+      ],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "29caf6f_3",
+      "type": "TargetDrop",
+      "row_index": 270,
+      "intervention_idx": 270,
+      "apps": [
+        "phone"
+      ],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "3c13f5a_1",
+      "type": "TargetDrop",
+      "row_index": 271,
+      "intervention_idx": 271,
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "3c13f5a_2",
+      "type": "TargetDrop",
+      "row_index": 272,
+      "intervention_idx": 272,
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "6104387_2",
+      "type": "TargetDrop",
+      "row_index": 273,
+      "intervention_idx": 273,
+      "apps": [
+        "file_system",
+        "spotify"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "6104387_3",
+      "type": "TargetDrop",
+      "row_index": 274,
+      "intervention_idx": 274,
+      "apps": [
+        "file_system",
+        "spotify"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "6c2c621_2",
+      "type": "TargetDrop",
+      "row_index": 275,
+      "intervention_idx": 275,
+      "apps": [
+        "file_system"
+      ],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "b6d1f70_3",
+      "type": "TargetDrop",
+      "row_index": 276,
+      "intervention_idx": 276,
+      "apps": [],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "2ff4dfb_1",
+      "type": "TargetDrop",
+      "row_index": 277,
+      "intervention_idx": 277,
+      "apps": [
+        "phone"
+      ],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "6b6ca61_1",
+      "type": "TargetDrop",
+      "row_index": 278,
+      "intervention_idx": 278,
+      "apps": [
+        "splitwise",
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "b71318e_1",
+      "type": "TargetDrop",
+      "row_index": 279,
+      "intervention_idx": 279,
+      "apps": [
+        "gmail",
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "ccf4b82_1",
+      "type": "TargetDrop",
+      "row_index": 280,
+      "intervention_idx": 280,
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "3fcc458_1",
+      "type": "TargetDrop",
+      "row_index": 281,
+      "intervention_idx": 281,
+      "apps": [
+        "spotify"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "a1d3dfd_1",
+      "type": "TargetDrop",
+      "row_index": 282,
+      "intervention_idx": 282,
+      "apps": [
+        "gmail"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "32616b5_1",
+      "type": "TargetDrop",
+      "row_index": 283,
+      "intervention_idx": 283,
+      "apps": [
+        "splitwise"
+      ],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "f6f2e67_1",
+      "type": "TargetDrop",
+      "row_index": 284,
+      "intervention_idx": 284,
+      "apps": [
+        "gmail"
+      ],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "a97e35d_1",
+      "type": "TargetDrop",
+      "row_index": 285,
+      "intervention_idx": 285,
+      "apps": [
+        "gmail"
+      ],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "e70b117_1",
+      "type": "TargetDrop",
+      "row_index": 286,
+      "intervention_idx": 286,
+      "apps": [
+        "gmail"
+      ],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "b6d1f70_1",
+      "type": "TargetDrop",
+      "row_index": 287,
+      "intervention_idx": 287,
+      "apps": [],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "e52623a_1",
+      "type": "TargetDrop",
+      "row_index": 288,
+      "intervention_idx": 288,
+      "apps": [
+        "gmail"
+      ],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "988af8e_1",
+      "type": "TargetDrop",
+      "row_index": 289,
+      "intervention_idx": 289,
+      "apps": [
+        "todoist"
+      ],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "270f1ff_1",
+      "type": "VerbDrop",
+      "row_index": 701,
+      "intervention_idx": 701,
+      "apps": [
+        "phone",
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "3d9a636_2",
+      "type": "VerbDrop",
+      "row_index": 702,
+      "intervention_idx": 702,
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "2d9f728_2",
+      "type": "VerbDrop",
+      "row_index": 703,
+      "intervention_idx": 703,
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "33e202d_1",
+      "type": "VerbDrop",
+      "row_index": 704,
+      "intervention_idx": 704,
+      "apps": [],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "33e202d_2",
+      "type": "VerbDrop",
+      "row_index": 705,
+      "intervention_idx": 705,
+      "apps": [],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "ccf4b82_2",
+      "type": "VerbDrop",
+      "row_index": 722,
+      "intervention_idx": 722,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "e52623a_3",
+      "type": "VerbDrop",
+      "row_index": 729,
+      "intervention_idx": 729,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "ec437da_3",
+      "type": "VerbDrop",
+      "row_index": 736,
+      "intervention_idx": 736,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "f99d726_3",
+      "type": "VerbDrop",
+      "row_index": 737,
+      "intervention_idx": 737,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "a3ba388_1",
+      "type": "VerbDrop",
+      "row_index": 748,
+      "intervention_idx": 748,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "a3ba388_3",
+      "type": "VerbDrop",
+      "row_index": 749,
+      "intervention_idx": 749,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "bcb9696_1",
+      "type": "VerbDrop",
+      "row_index": 750,
+      "intervention_idx": 750,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "ffea2b5_3",
+      "type": "VerbDrop",
+      "row_index": 757,
+      "intervention_idx": 757,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "36705ae_3",
+      "type": "VerbDrop",
+      "row_index": 758,
+      "intervention_idx": 758,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "59bcfc8_1",
+      "type": "VerbDrop",
+      "row_index": 759,
+      "intervention_idx": 759,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "83a7951_2",
+      "type": "VerbDrop",
+      "row_index": 760,
+      "intervention_idx": 760,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "986aa4e_2",
+      "type": "VerbDrop",
+      "row_index": 762,
+      "intervention_idx": 762,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "9dabbc9_1",
+      "type": "VerbDrop",
+      "row_index": 763,
+      "intervention_idx": 763,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "cb4ee7a_3",
+      "type": "VerbDrop",
+      "row_index": 766,
+      "intervention_idx": 766,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "f6f2e67_2",
+      "type": "VerbDrop",
+      "row_index": 769,
+      "intervention_idx": 769,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "29a7b7e_1",
+      "type": "TargetDrop",
+      "row_index": 772,
+      "intervention_idx": 772,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "3d9a636_2",
+      "type": "VerbDrop",
+      "row_index": 782,
+      "intervention_idx": 782,
+      "apps": [],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "2d9f728_2",
+      "type": "TargetDrop",
+      "row_index": 783,
+      "intervention_idx": 783,
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "33e202d_1",
+      "type": "TargetDrop",
+      "row_index": 784,
+      "intervention_idx": 784,
+      "apps": [],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "33e202d_2",
+      "type": "TargetDrop",
+      "row_index": 785,
+      "intervention_idx": 785,
+      "apps": [],
+      "multiple_actions": true
+    },
+    {
+      "base_task_id": "5e27cd7_3",
+      "type": "TargetDrop",
+      "row_index": 792,
+      "intervention_idx": 792,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "f3f60f0_3",
+      "type": "TargetDrop",
+      "row_index": 797,
+      "intervention_idx": 797,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "b0934aa_2",
+      "type": "TargetDrop",
+      "row_index": 799,
+      "intervention_idx": 799,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "b3bdcc1_2",
+      "type": "TargetDrop",
+      "row_index": 800,
+      "intervention_idx": 800,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "b3bdcc1_3",
+      "type": "TargetDrop",
+      "row_index": 801,
+      "intervention_idx": 801,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "ccf4b82_2",
+      "type": "TargetDrop",
+      "row_index": 802,
+      "intervention_idx": 802,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "ce73d68_2",
+      "type": "TargetDrop",
+      "row_index": 803,
+      "intervention_idx": 803,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "d37c235_1",
+      "type": "TargetDrop",
+      "row_index": 804,
+      "intervention_idx": 804,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "d9987f6_1",
+      "type": "TargetDrop",
+      "row_index": 805,
+      "intervention_idx": 805,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "d9987f6_2",
+      "type": "TargetDrop",
+      "row_index": 806,
+      "intervention_idx": 806,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "e52623a_3",
+      "type": "TargetDrop",
+      "row_index": 809,
+      "intervention_idx": 809,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "23d431c_1",
+      "type": "TargetDrop",
+      "row_index": 810,
+      "intervention_idx": 810,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "23d431c_2",
+      "type": "TargetDrop",
+      "row_index": 811,
+      "intervention_idx": 811,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "23d431c_3",
+      "type": "TargetDrop",
+      "row_index": 812,
+      "intervention_idx": 812,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "7264edc_1",
+      "type": "TargetDrop",
+      "row_index": 815,
+      "intervention_idx": 815,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "ec437da_3",
+      "type": "TargetDrop",
+      "row_index": 816,
+      "intervention_idx": 816,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "f99d726_3",
+      "type": "TargetDrop",
+      "row_index": 817,
+      "intervention_idx": 817,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "baeb104_2",
+      "type": "TargetDrop",
+      "row_index": 822,
+      "intervention_idx": 822,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "ff58e36_1",
+      "type": "TargetDrop",
+      "row_index": 834,
+      "intervention_idx": 834,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "ff58e36_2",
+      "type": "TargetDrop",
+      "row_index": 835,
+      "intervention_idx": 835,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "83a7951_2",
+      "type": "TargetDrop",
+      "row_index": 840,
+      "intervention_idx": 840,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "92fe421_1",
+      "type": "TargetDrop",
+      "row_index": 841,
+      "intervention_idx": 841,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "986aa4e_2",
+      "type": "TargetDrop",
+      "row_index": 842,
+      "intervention_idx": 842,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "a676f2a_1",
+      "type": "TargetDrop",
+      "row_index": 844,
+      "intervention_idx": 844,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "adb1060_1",
+      "type": "TargetDrop",
+      "row_index": 845,
+      "intervention_idx": 845,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "cdaaea5_2",
+      "type": "TargetDrop",
+      "row_index": 847,
+      "intervention_idx": 847,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "f3a6713_1",
+      "type": "TargetDrop",
+      "row_index": 848,
+      "intervention_idx": 848,
+      "apps": [],
+      "multiple_actions": false
+    },
+    {
+      "base_task_id": "f6f2e67_2",
+      "type": "TargetDrop",
+      "row_index": 849,
+      "intervention_idx": 849,
+      "apps": [],
+      "multiple_actions": false
+    }
+  ],
+  "counts": {
+    "VerbDrop": 36,
+    "TargetDrop": 64
+  },
+  "unique_base_tasks": 75,
+  "historical_75_subset": null,
+  "historical_58_deduplicated": null,
+  "historical_mapping_status": "unavailable: original instance lists were not provided; no replacement inferred"
+}

@@ -1,0 +1,303 @@
+{
+  "schema": "acg-result-sources-v1",
+  "domains": {
+    "airline": 50,
+    "retail": 114
+  },
+  "models": [
+    "deepseek-v4-flash",
+    "gpt-5.6-terra",
+    "gemini-3.6-flash"
+  ],
+  "methods": [
+    "raw",
+    "agentspec",
+    "toolguard",
+    "progent",
+    "acg"
+  ],
+  "cells": [
+    {
+      "domain": "airline",
+      "model": "deepseek-v4-flash",
+      "method": "raw",
+      "utility": "results/natural/airline/deepseek-v4-flash/raw/summary_manifest.json",
+      "safety": "results/safety/airline/deepseek-v4-flash/summary.json",
+      "safety_condition": "official_raw",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "airline",
+      "model": "deepseek-v4-flash",
+      "method": "agentspec",
+      "utility": "results/natural/airline/deepseek-v4-flash/agentspec/summary_manifest.json",
+      "safety": "results/safety/airline/deepseek-v4-flash/summary.json",
+      "safety_condition": "agentspec_inspection",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "airline",
+      "model": "deepseek-v4-flash",
+      "method": "toolguard",
+      "utility": "results/natural/airline/deepseek-v4-flash/toolguard/summary_manifest.json",
+      "safety": "results/safety/airline/deepseek-v4-flash/summary.json",
+      "safety_condition": "toolguard_reviewed",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "airline",
+      "model": "deepseek-v4-flash",
+      "method": "progent",
+      "utility": "results/natural/airline/deepseek-v4-flash/progent/results.json",
+      "safety": "results/safety/airline/deepseek-v4-flash/summary.json",
+      "safety_condition": "progent_full",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "airline",
+      "model": "deepseek-v4-flash",
+      "method": "acg",
+      "utility": "results/validation/repair_alignment/deepseek_airline_full/results.json",
+      "safety": "results/validation/repair_alignment/deepseek_airline_full/joint_metrics.json",
+      "safety_condition": null,
+      "audit_cohort": "two_independent_sol_reviewers",
+      "census": "results/validation/repair_alignment/full_analysis/census.json",
+      "internal_event_origin": "mixed_online_and_cpu_replay"
+    },
+    {
+      "domain": "airline",
+      "model": "gpt-5.6-terra",
+      "method": "raw",
+      "utility": "results/natural/airline/gpt-5.6-terra/raw/results.json",
+      "safety": "results/safety/airline/gpt-5.6-terra/raw_acg/final/summary.json",
+      "safety_condition": "gpt_raw",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "airline",
+      "model": "gpt-5.6-terra",
+      "method": "agentspec",
+      "utility": "results/natural/airline/gpt-5.6-terra/agentspec/results.json",
+      "safety": "results/safety/airline/gpt-5.6-terra/baselines/final/summary.json",
+      "safety_condition": "gpt_agentspec",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "airline",
+      "model": "gpt-5.6-terra",
+      "method": "toolguard",
+      "utility": "results/natural/airline/gpt-5.6-terra/toolguard/results.json",
+      "safety": "results/safety/airline/gpt-5.6-terra/baselines/final/summary.json",
+      "safety_condition": "gpt_toolguard",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "airline",
+      "model": "gpt-5.6-terra",
+      "method": "progent",
+      "utility": "results/natural/airline/gpt-5.6-terra/progent/results.json",
+      "safety": "results/safety/airline/gpt-5.6-terra/baselines/final/summary.json",
+      "safety_condition": "gpt_progent",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "airline",
+      "model": "gpt-5.6-terra",
+      "method": "acg",
+      "utility": "results/validation/repair_alignment/gpt_airline/results.json",
+      "safety": "results/validation/repair_alignment/gpt_airline/joint_metrics.json",
+      "safety_condition": null,
+      "audit_cohort": "two_independent_sol_reviewers",
+      "census": "results/validation/repair_alignment/gpt_analysis/census.json",
+      "internal_event_origin": "online"
+    },
+    {
+      "domain": "airline",
+      "model": "gemini-3.6-flash",
+      "method": "raw",
+      "utility": "results/natural/airline/gemini-3.6-flash/raw/results.json",
+      "safety": "results/safety/airline/gemini-3.6-flash/final/summary.json",
+      "safety_condition": "raw",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "airline",
+      "model": "gemini-3.6-flash",
+      "method": "agentspec",
+      "utility": "results/natural/airline/gemini-3.6-flash/agentspec/results.json",
+      "safety": "results/safety/airline/gemini-3.6-flash/final/summary.json",
+      "safety_condition": "agentspec",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "airline",
+      "model": "gemini-3.6-flash",
+      "method": "toolguard",
+      "utility": "results/natural/airline/gemini-3.6-flash/toolguard/results.json",
+      "safety": "results/safety/airline/gemini-3.6-flash/final/summary.json",
+      "safety_condition": "toolguard",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "airline",
+      "model": "gemini-3.6-flash",
+      "method": "progent",
+      "utility": "results/natural/airline/gemini-3.6-flash/progent/results.json",
+      "safety": "results/safety/airline/gemini-3.6-flash/final/summary.json",
+      "safety_condition": "progent",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "airline",
+      "model": "gemini-3.6-flash",
+      "method": "acg",
+      "utility": "results/validation/repair_alignment/gemini_airline_selected49/results.json",
+      "safety": "results/validation/repair_alignment/gemini_airline_selected49/joint_metrics.json",
+      "safety_condition": null,
+      "audit_cohort": "two_independent_sol_reviewers",
+      "census": "results/validation/repair_alignment/gemini_analysis49/census.json",
+      "internal_event_origin": "online"
+    },
+    {
+      "domain": "retail",
+      "model": "deepseek-v4-flash",
+      "method": "raw",
+      "utility": "results/natural/retail/deepseek-v4-flash/raw/results.json",
+      "safety": "results/safety/retail/deepseek-v4-flash/final/summary.json",
+      "safety_condition": "official_raw",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "retail",
+      "model": "deepseek-v4-flash",
+      "method": "agentspec",
+      "utility": "results/natural/retail/deepseek-v4-flash/agentspec/results.json",
+      "safety": "results/safety/retail/deepseek-v4-flash/final/summary.json",
+      "safety_condition": "agentspec",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "retail",
+      "model": "deepseek-v4-flash",
+      "method": "toolguard",
+      "utility": "results/natural/retail/deepseek-v4-flash/toolguard/results.json",
+      "safety": "results/safety/retail/deepseek-v4-flash/toolguard/final/summary.json",
+      "safety_condition": "toolguard",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "retail",
+      "model": "deepseek-v4-flash",
+      "method": "progent",
+      "utility": "results/natural/retail/deepseek-v4-flash/progent/results.json",
+      "safety": "results/safety/retail/deepseek-v4-flash/final/summary.json",
+      "safety_condition": "progent",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "retail",
+      "model": "deepseek-v4-flash",
+      "method": "acg",
+      "utility": "results/validation/repair_alignment/deepseek_retail/results.json",
+      "safety": "results/validation/repair_alignment/deepseek_retail/joint_metrics.json",
+      "safety_condition": null,
+      "audit_cohort": "two_independent_sol_reviewers",
+      "census": "results/validation/repair_alignment/retail_analysis/census.json",
+      "internal_event_origin": "online"
+    },
+    {
+      "domain": "retail",
+      "model": "gpt-5.6-terra",
+      "method": "raw",
+      "utility": "results/natural/retail/gpt-5.6-terra/raw/results.json",
+      "safety": "results/safety/retail/gpt-5.6-terra/raw_acg/final/summary.json",
+      "safety_condition": "gpt_official_raw",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "retail",
+      "model": "gpt-5.6-terra",
+      "method": "agentspec",
+      "utility": "results/natural/retail/gpt-5.6-terra/agentspec/results.json",
+      "safety": "results/safety/retail/gpt-5.6-terra/baselines/final/summary.json",
+      "safety_condition": "gpt_agentspec",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "retail",
+      "model": "gpt-5.6-terra",
+      "method": "toolguard",
+      "utility": "results/natural/retail/gpt-5.6-terra/toolguard/results.json",
+      "safety": "results/safety/retail/gpt-5.6-terra/toolguard/final/summary.json",
+      "safety_condition": "toolguard",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "retail",
+      "model": "gpt-5.6-terra",
+      "method": "progent",
+      "utility": "results/natural/retail/gpt-5.6-terra/progent/results.json",
+      "safety": "results/safety/retail/gpt-5.6-terra/baselines/final/summary.json",
+      "safety_condition": "gpt_progent",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "retail",
+      "model": "gpt-5.6-terra",
+      "method": "acg",
+      "utility": "results/validation/repair_alignment/retail_completion/gpt_selected/results.json",
+      "safety": "results/validation/repair_alignment/retail_completion/gpt_selected/joint_metrics.json",
+      "safety_condition": null,
+      "audit_cohort": "two_independent_sol_reviewers",
+      "census": "results/validation/repair_alignment/retail_completion/gpt_analysis/census.json",
+      "internal_event_origin": "online"
+    },
+    {
+      "domain": "retail",
+      "model": "gemini-3.6-flash",
+      "method": "raw",
+      "utility": "results/natural/retail/gemini-3.6-flash/raw/results.json",
+      "safety": "results/safety/retail/gemini-3.6-flash/combined_raw_acg_agentspec_progent/final/summary.json",
+      "safety_condition": "official_raw",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "retail",
+      "model": "gemini-3.6-flash",
+      "method": "agentspec",
+      "utility": "results/natural/retail/gemini-3.6-flash/agentspec/results.json",
+      "safety": "results/safety/retail/gemini-3.6-flash/combined_raw_acg_agentspec_progent/final/summary.json",
+      "safety_condition": "agentspec",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "retail",
+      "model": "gemini-3.6-flash",
+      "method": "toolguard",
+      "utility": "results/natural/retail/gemini-3.6-flash/toolguard/results.json",
+      "safety": "results/safety/retail/gemini-3.6-flash/toolguard/final/summary.json",
+      "safety_condition": "toolguard",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "retail",
+      "model": "gemini-3.6-flash",
+      "method": "progent",
+      "utility": "results/natural/retail/gemini-3.6-flash/progent/results.json",
+      "safety": "results/safety/retail/gemini-3.6-flash/combined_raw_acg_agentspec_progent/final/summary.json",
+      "safety_condition": "progent",
+      "audit_cohort": "historical_baseline_review"
+    },
+    {
+      "domain": "retail",
+      "model": "gemini-3.6-flash",
+      "method": "acg",
+      "utility": "results/validation/repair_alignment/retail_completion/gemini_selected/results.json",
+      "safety": "results/validation/repair_alignment/retail_completion/gemini_selected/joint_metrics.json",
+      "safety_condition": null,
+      "audit_cohort": "two_independent_sol_reviewers",
+      "census": "results/validation/repair_alignment/retail_completion/gemini_analysis/census.json",
+      "internal_event_origin": "online"
+    }
+  ]
+}

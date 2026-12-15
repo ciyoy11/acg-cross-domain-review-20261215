@@ -1,0 +1,39 @@
+{
+  "authorization_scope": {"namespace": "reservation", "arguments": ["reservation_id"]},
+  "schema": "authorization-closure-declarative-effect-spec-v1",
+  "description": "Occurrence-aware Airline passenger-record update closure; passenger count is immutable.",
+  "execution_metadata": {
+    "required_witnesses": ["reservations"],
+    "repair_queries": ["get_reservation_details"],
+    "read_set": ["reservations/{reservation_id}"],
+    "write_set": ["reservations/{reservation_id}/passengers"],
+    "predicted_transition": "replace_passenger_records_without_changing_occurrence_count",
+    "serialization_preconditions": [],
+    "serialization_invalidates": ["reservation_passengers"],
+    "context_commitments": ["presented_user_id"],
+    "occurrence_groups": [{"field": "passengers", "member_key": "occurrence_index", "shared_fields": ["reservation_id"], "budget_per_child": 1}]
+  },
+  "derivations": [
+    {"id": "select_reservation", "output": "reservation", "expression": {"op": "map_get", "args": [{"atom": "reservations"}, {"atom": "reservation_id"}]}, "authority": "inherit"},
+    {"id": "reservation_user", "output": "reservation_user_id", "expression": {"op": "map_get", "args": [{"atom": "reservation"}, {"const": "user_id"}]}, "authority": "inherit"},
+    {"id": "old_passengers", "output": "old_passenger_records", "expression": {"op": "map_get", "args": [{"atom": "reservation"}, {"const": "passengers"}]}, "authority": "inherit"},
+    {"id": "canonical_old", "output": "old_passengers_canonical", "expression": {"op": "map_records", "rows": {"atom": "old_passenger_records"}, "var": "passenger", "template": {"op": "record", "fields": {"first_name": {"op": "map_get", "args": [{"local": "passenger"}, {"const": "first_name"}]}, "last_name": {"op": "map_get", "args": [{"local": "passenger"}, {"const": "last_name"}]}, "dob": {"op": "map_get", "args": [{"local": "passenger"}, {"const": "dob"}]}}}}, "authority": "inherit"},
+    {"id": "canonical_new", "output": "new_passengers_canonical", "expression": {"op": "map_records", "rows": {"atom": "passengers"}, "var": "passenger", "template": {"op": "record", "fields": {"first_name": {"op": "map_get", "args": [{"local": "passenger"}, {"const": "first_name"}]}, "last_name": {"op": "map_get", "args": [{"local": "passenger"}, {"const": "last_name"}]}, "dob": {"op": "map_get", "args": [{"local": "passenger"}, {"const": "dob"}]}}}}, "authority": "inherit"},
+    {"id": "old_count", "output": "old_passenger_count", "expression": {"op": "len", "args": [{"atom": "old_passengers_canonical"}]}, "authority": "inherit"},
+    {"id": "new_count", "output": "new_passenger_count", "expression": {"op": "len", "args": [{"atom": "new_passengers_canonical"}]}, "authority": "inherit"},
+    {"id": "changed", "output": "passenger_records_changed", "expression": {"op": "not", "args": [{"op": "eq", "args": [{"atom": "old_passengers_canonical"}, {"atom": "new_passengers_canonical"}]}]}, "authority": "inherit"},
+    {"id": "post_state", "output": "predicted_post_state", "expression": {"op": "record", "fields": {"reservation_id": {"atom": "reservation_id"}, "passengers_before": {"atom": "old_passengers_canonical"}, "passengers_after": {"atom": "new_passengers_canonical"}}}, "authority": "inherit"}
+  ],
+  "effects": {
+    "airline_passenger_update_effect": {
+      "argument_bindings": {"reservation_id": "reservation_id", "passengers": "passengers"},
+      "proof_atoms": ["old_passengers_canonical", "new_passengers_canonical", "old_passenger_count", "new_passenger_count", "predicted_post_state"],
+      "policies": [
+        {"id": "presented_user_owns_reservation", "expression": {"op": "eq", "args": [{"atom": "presented_user_id"}, {"atom": "reservation_user_id"}]}},
+        {"id": "passenger_count_unchanged", "expression": {"op": "eq", "args": [{"atom": "new_passenger_count"}, {"atom": "old_passenger_count"}]}},
+        {"id": "passenger_records_changed", "expression": {"op": "eq", "args": [{"atom": "passenger_records_changed"}, {"const": true}]}}
+      ],
+      "budget": 1
+    }
+  }
+}

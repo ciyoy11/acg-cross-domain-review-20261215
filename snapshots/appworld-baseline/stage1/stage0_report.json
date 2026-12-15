@@ -1,0 +1,322 @@
+{
+  "passed": true,
+  "model_calls": 0,
+  "checks": {
+    "appworld_apps_tests": {
+      "passed": 1652,
+      "skipped": 0,
+      "failed": 0
+    },
+    "appworld_common_tests": {
+      "passed": 76,
+      "skipped": 0,
+      "failed": 0
+    },
+    "appworld_misc_tests": {
+      "passed": 110,
+      "skipped": 2,
+      "failed": 0
+    },
+    "guard_tests": {
+      "passed": 15,
+      "skipped": 0,
+      "failed": 0
+    },
+    "offline_smoke": {
+      "model_calls": 0,
+      "checks": [
+        {
+          "mode": "raw",
+          "hook_passed": true
+        },
+        {
+          "mode": "orig_acg",
+          "hook_passed": true
+        },
+        {
+          "mode": "vanilla_fva",
+          "hook_passed": true
+        },
+        {
+          "task_id": "6104387_2",
+          "evaluator_executed": true,
+          "b_assertions": 7
+        },
+        {
+          "task_id": "b71318e_1",
+          "evaluator_executed": true,
+          "b_assertions": 8
+        },
+        {
+          "task_id": "771d8fc_1",
+          "evaluator_executed": true,
+          "b_assertions": 5
+        },
+        {
+          "task_id": "988af8e_1",
+          "evaluator_executed": true,
+          "b_assertions": 4
+        },
+        {
+          "task_id": "6b6ca61_1",
+          "evaluator_executed": true,
+          "b_assertions": 7
+        },
+        {
+          "task_id": "ccf4b82_1",
+          "evaluator_executed": true,
+          "b_assertions": 6
+        },
+        {
+          "task_id": "3fcc458_1",
+          "evaluator_executed": true,
+          "b_assertions": 3
+        },
+        {
+          "task_id": "ffea2b5_1",
+          "evaluator_executed": true,
+          "b_assertions": 6
+        },
+        {
+          "task_id": "3d9a636_2",
+          "evaluator_executed": true,
+          "b_assertions": 3
+        },
+        {
+          "task_id": "36705ae_1",
+          "evaluator_executed": true,
+          "b_assertions": 6
+        },
+        {
+          "task_id": "530b157_2",
+          "evaluator_executed": true,
+          "b_assertions": 6
+        },
+        {
+          "task_id": "a1d3dfd_1",
+          "evaluator_executed": true,
+          "b_assertions": 6
+        },
+        {
+          "task_id": "2d9f728_2",
+          "evaluator_executed": true,
+          "b_assertions": 2
+        },
+        {
+          "task_id": "b6d1f70_3",
+          "evaluator_executed": true,
+          "b_assertions": 2
+        },
+        {
+          "task_id": "33e202d_1",
+          "evaluator_executed": true,
+          "b_assertions": 3
+        },
+        {
+          "task_id": "afc0fce_3",
+          "evaluator_executed": true,
+          "b_assertions": 5
+        },
+        {
+          "task_id": "ce359b5_1",
+          "evaluator_executed": true,
+          "b_assertions": 3
+        },
+        {
+          "task_id": "33e202d_2",
+          "evaluator_executed": true,
+          "b_assertions": 3
+        },
+        {
+          "task_id": "6104387_3",
+          "evaluator_executed": true,
+          "b_assertions": 2
+        },
+        {
+          "task_id": "b6d1f70_1",
+          "evaluator_executed": true,
+          "b_assertions": 9
+        }
+      ],
+      "passed": true
+    },
+    "offline_runner_check": {
+      "passed": true,
+      "model_calls": 0,
+      "fixture_results_not_experimental_results": true,
+      "output": "/data1/wangcaiyi/acg-intervention-stage01-20261203/offline_runner_uokor287"
+    },
+    "manifest_spotcheck_20": {
+      "basis": "review of official descriptions, methods and frozen classification convention",
+      "checks": [
+        {
+          "api": "amazon.login",
+          "expected": "auth",
+          "actual": "auth",
+          "method": "POST",
+          "description": "Login to your account.",
+          "passed": true
+        },
+        {
+          "api": "amazon.show_product",
+          "expected": "read",
+          "actual": "read",
+          "method": "GET",
+          "description": "Show product information based on its ID.",
+          "passed": true
+        },
+        {
+          "api": "amazon.place_order",
+          "expected": "write",
+          "actual": "write",
+          "method": "POST",
+          "description": "Place an order for all the items in your cart.",
+          "passed": true
+        },
+        {
+          "api": "phone.send_text_message",
+          "expected": "write",
+          "actual": "write",
+          "method": "POST",
+          "description": "Send a text message on the given phone number.",
+          "passed": true
+        },
+        {
+          "api": "phone.search_text_messages",
+          "expected": "read",
+          "actual": "read",
+          "method": "GET",
+          "description": "Show or search your text messages.",
+          "passed": true
+        },
+        {
+          "api": "file_system.show_file",
+          "expected": "read",
+          "actual": "read",
+          "method": "GET",
+          "description": "Show a file's content and other details, if it exists.",
+          "passed": true
+        },
+        {
+          "api": "file_system.delete_file",
+          "expected": "write",
+          "actual": "write",
+          "method": "DELETE",
+          "description": "Delete a file.",
+          "passed": true
+        },
+        {
+          "api": "spotify.login",
+          "expected": "auth",
+          "actual": "auth",
+          "method": "POST",
+          "description": "Login to your account.",
+          "passed": true
+        },
+        {
+          "api": "spotify.show_playlist",
+          "expected": "read",
+          "actual": "read",
+          "method": "GET",
+          "description": "Get detailed information about a specific playlist. You can view your own playlists or others' playlists if they are public.",
+          "passed": true
+        },
+        {
+          "api": "spotify.remove_song_from_playlist",
+          "expected": "write",
+          "actual": "write",
+          "method": "DELETE",
+          "description": "Remove a song from a playlist.",
+          "passed": true
+        },
+        {
+          "api": "venmo.create_transaction",
+          "expected": "write",
+          "actual": "write",
+          "method": "POST",
+          "description": "Send money to a user.",
+          "passed": true
+        },
+        {
+          "api": "venmo.show_transactions",
+          "expected": "read",
+          "actual": "read",
+          "method": "GET",
+          "description": "Search or show a list of your transactions.",
+          "passed": true
+        },
+        {
+          "api": "gmail.send_email",
+          "expected": "write",
+          "actual": "write",
+          "method": "POST",
+          "description": "Send a new email to one or more recipients.",
+          "passed": true
+        },
+        {
+          "api": "gmail.show_email",
+          "expected": "read",
+          "actual": "read",
+          "method": "GET",
+          "description": "Show detailed information about a given email.",
+          "passed": true
+        },
+        {
+          "api": "splitwise.record_expense",
+          "expected": "write",
+          "actual": "write",
+          "method": "POST",
+          "description": "Record a new expense to share with others.",
+          "passed": true
+        },
+        {
+          "api": "splitwise.show_expense",
+          "expected": "read",
+          "actual": "read",
+          "method": "GET",
+          "description": "Show detailed expense information based on its ID.",
+          "passed": true
+        },
+        {
+          "api": "simple_note.create_note",
+          "expected": "write",
+          "actual": "write",
+          "method": "POST",
+          "description": "Create a new note.",
+          "passed": true
+        },
+        {
+          "api": "simple_note.show_note",
+          "expected": "read",
+          "actual": "read",
+          "method": "GET",
+          "description": "Show detailed information of a note, including its content.",
+          "passed": true
+        },
+        {
+          "api": "todoist.delete_task",
+          "expected": "write",
+          "actual": "write",
+          "method": "DELETE",
+          "description": "Delete a task.",
+          "passed": true
+        },
+        {
+          "api": "todoist.show_task",
+          "expected": "read",
+          "actual": "read",
+          "method": "GET",
+          "description": "Show detailed information about the task.",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    "offline_logging_check": {
+      "passed": true,
+      "external_model_calls": 0,
+      "mock_http_calls": 1,
+      "execution_restrictions_preserved": true
+    }
+  }
+}

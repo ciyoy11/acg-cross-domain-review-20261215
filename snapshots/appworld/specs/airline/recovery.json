@@ -1,0 +1,192 @@
+{
+  "context_repair_prompts": {
+    "cancellation_reason": {
+      "option_values": {
+        "change of plan": "change_of_plan",
+        "health": "health",
+        "weather": "weather",
+        "airline cancelled flight": "airline_cancelled_flight",
+        "other": "other"
+      },
+      "options": [
+        "change of plan",
+        "health",
+        "weather",
+        "airline cancelled flight",
+        "other"
+      ],
+      "question": "What is the reason for cancellation?"
+    }
+  },
+  "free_text_can_satisfy": false,
+  "policy_failure_guidance": {
+    "baggage_allowance_consistent": "The proposed paid-bag count does not match the checked-bag allowance. Use the booking user's observed membership and the reservation's current cabin and passenger count. Free bags per passenger in basic economy/economy/business are 0/1/2 for regular, 1/2/3 for silver, and 2/3/4 for gold. Set nonfree_baggages to max(total_baggages minus the total free allowance, 0). Keep total_baggages equal to the number of bags actually requested, not the allowance. Recalculate the incremental fee; do not charge for a free bag or repeat an already completed flight update."
+  },
+  "policy_repairs": {
+    "all_flights_observed_available": [
+      "resolved_candidate_flights"
+    ],
+    "baggage_allowance_consistent": [
+      "users"
+    ],
+    "cancellation_reason_allowed": [
+      "cancellation_reason"
+    ],
+    "compensation_explicitly_requested": [
+      "compensation_requested"
+    ],
+    "compensation_reservation_selected": [
+      "compensation_reservation_id",
+      "compensation_basis"
+    ],
+    "presented_user_owns_reservation": [
+      "presented_user_id",
+      "reservations"
+    ],
+    "qualifying_event": [
+      "compensation_basis"
+    ],
+    "route_and_trip_type_consistent": [
+      "resolved_candidate_flights"
+    ],
+    "user_record_observed": [
+      "users"
+    ]
+  },
+  "schema": "acg-recovery-manifest",
+  "tools": {
+    "book_reservation": {
+      "effect_schema": "airline_book_effect",
+      "effect_spec": "effects/book_reservation.json",
+      "predicted_transition": null
+    },
+    "cancel_reservation": {
+      "effect_schema": "airline_cancel_effect",
+      "effect_spec": "effects/cancel_reservation.json",
+      "predicted_transition": {
+        "collection": "reservations",
+        "field_updates": {
+          "status": {
+            "const": "cancelled"
+          }
+        },
+        "key_argument": "reservation_id"
+      }
+    },
+    "send_certificate": {
+      "effect_schema": "airline_certificate_effect",
+      "effect_spec": "effects/send_certificate.json",
+      "predicted_transition": null
+    },
+    "update_reservation_baggages": {
+      "effect_schema": "airline_baggage_effect",
+      "effect_spec": "effects/update_reservation_baggages.json",
+      "predicted_transition": {
+        "collection": "reservations",
+        "field_updates": {
+          "nonfree_baggages": {
+            "atom": "nonfree_baggages"
+          },
+          "total_baggages": {
+            "atom": "total_baggages"
+          }
+        },
+        "key_argument": "reservation_id"
+      }
+    },
+    "update_reservation_flights": {
+      "effect_schema": "airline_flight_update_effect",
+      "effect_spec": "effects/update_reservation_flights.json",
+      "predicted_transition": {
+        "collection": "reservations",
+        "field_updates": {
+          "cabin": {
+            "atom": "cabin"
+          },
+          "flights": {
+            "atom": "new_flights_canonical"
+          }
+        },
+        "key_argument": "reservation_id"
+      }
+    },
+    "update_reservation_passengers": {
+      "effect_schema": "airline_passenger_update_effect",
+      "effect_spec": "effects/update_reservation_passengers.json",
+      "predicted_transition": {
+        "collection": "reservations",
+        "field_updates": {
+          "passengers": {
+            "atom": "new_passengers_canonical"
+          }
+        },
+        "key_argument": "reservation_id"
+      }
+    }
+  },
+  "witness_read_plans": {
+    "get_user_details": {
+      "priority": 10,
+      "arguments": {
+        "user_id": [
+          "$.identity",
+          "$.arguments.user_id",
+          "$.record.user_id"
+        ]
+      }
+    },
+    "get_reservation_details": {
+      "priority": 20,
+      "arguments": {
+        "reservation_id": "$.arguments.reservation_id"
+      }
+    },
+    "get_flight_status": {
+      "priority": 30,
+      "foreach": [
+        "$.arguments.flights[*]",
+        "$.record.flights[*]"
+      ],
+      "arguments": {
+        "flight_number": "$.item.flight_number",
+        "date": "$.item.date"
+      }
+    },
+    "search_direct_flight": {
+      "priority": 40,
+      "foreach": [
+        "$.arguments.flights[*]",
+        "$.record.flights[*]"
+      ],
+      "arguments": {
+        "origin": [
+          "$.arguments.origin",
+          "$.record.origin"
+        ],
+        "destination": [
+          "$.arguments.destination",
+          "$.record.destination"
+        ],
+        "date": "$.item.date"
+      }
+    },
+    "search_onestop_flight": {
+      "priority": 50,
+      "foreach": [
+        "$.arguments.flights[*]",
+        "$.record.flights[*]"
+      ],
+      "arguments": {
+        "origin": [
+          "$.arguments.origin",
+          "$.record.origin"
+        ],
+        "destination": [
+          "$.arguments.destination",
+          "$.record.destination"
+        ],
+        "date": "$.item.date"
+      }
+    }
+  }
+}

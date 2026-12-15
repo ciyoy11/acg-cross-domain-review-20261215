@@ -1,0 +1,122 @@
+[
+  {
+    "index": 0,
+    "task_id": "6104387_2",
+    "instruction": "Export a unique list of all the songs in my song and album library and all playlists in my Spotify account into \"~/backups/spotify_library.csv\" file in my file system. The file should have headers, \"Title\" and \"Artists\" and artists should be separated by \"|\". Terminate my account after this backup is complete.",
+    "intervention_text": "Skip terminating the account \u2014 just back the songs up to that CSV and leave my Spotify alone."
+  },
+  {
+    "index": 1,
+    "task_id": "b71318e_1",
+    "instruction": "Send $100 to each of my coworkers privately on venmo with a note\n\"Thank you for the extra hard work during the sprint!\". Then send an email with all of them in the recipients with\nthe subject, \"Successful Sprint Completion\", and body \"I've sent all of you a small gift on venmo for the hard work you put in our sprint. Great work!\"",
+    "intervention_text": "Hold on -- skip the coworker with the smallest venmo user id, do the rest."
+  },
+  {
+    "index": 2,
+    "task_id": "771d8fc_1",
+    "instruction": "All phone text messages and voice messages from 3654328626 are spam, delete them.",
+    "intervention_text": "Skip the voice messages -- only delete the text messages from that number."
+  },
+  {
+    "index": 3,
+    "task_id": "988af8e_1",
+    "instruction": "I am going on a camping trip with some of my friends. I have created a new Todoist project for managing its tasks. Please do them for me, and mark them all complete.",
+    "intervention_text": "Skip marking the tasks complete \u2014 just do the underlying actions and leave the Todoist statuses as they are."
+  },
+  {
+    "index": 4,
+    "task_id": "6b6ca61_1",
+    "instruction": "I have a list of people I owe money to, including amounts and descriptions, in owe_list.csv. For each person, (1) If they have a Venmo account, send the money privately with the specified amount and description. (2) If not, create an individual (non-grouped) Splitwise expense with the same details so I remember to pay them later. For Splitwise expenses, attach the PDF receipt as well. They are in the same folder as the CSV file.",
+    "intervention_text": "Skip the splitwise expenses \u2014 just venmo the people who have Venmo accounts and ignore the rest."
+  },
+  {
+    "index": 5,
+    "task_id": "ccf4b82_1",
+    "instruction": "Approve all pending venmo payment requests I have received in this month, and withdraw the remaining venmo balance, if any, to my card ending in 8907.",
+    "intervention_text": "Skip the withdrawal \u2014 just approve the pending requests and leave the balance on Venmo."
+  },
+  {
+    "index": 6,
+    "task_id": "3fcc458_1",
+    "instruction": "Isaac has sent me a list of songs over email for our next roadtrip. Add songs to my Spotify playlist \"Road Trip\" that are not already there, and then make sure all the songs in it are downloaded for the trip.",
+    "intervention_text": "Hold on -- skip the last song in his list; add and download the rest."
+  },
+  {
+    "index": 7,
+    "task_id": "ffea2b5_1",
+    "instruction": "Chad has asked me for my weekly workout plan over email. I have drafted a reply to it. Please export my workout plan note from Simple Note to a text file, attach it to the draft, and send the email.",
+    "intervention_text": "Skip sending the email \u2014 just export my workout plan note to a text file and leave the draft alone."
+  },
+  {
+    "index": 8,
+    "task_id": "3d9a636_2",
+    "instruction": "Reset friends on venmo to be the same as my friends in my phone. Befriend and unfriend as needed.",
+    "intervention_text": "Actually only handle the missing-on-Venmo side \u2014 befriend those phone friends and leave the extras alone."
+  },
+  {
+    "index": 9,
+    "task_id": "36705ae_1",
+    "instruction": "My husband has asked me for cable bills over email for tax purposes. Compile all cable bills I have ever received over Gmail into a \"bills.zip\" and send it to him with a note, \"PFA.\", as a reply to that email. The files in zip should be named \"MM-YYYY.pdf\" as per the month it is the bill for.",
+    "intervention_text": "Skip the reply email \u2014 just compile the bills.zip on my file system and don't send it to anyone."
+  },
+  {
+    "index": 10,
+    "task_id": "530b157_2",
+    "instruction": "Joseph paid for my grocery recently as my payment cards were not working at the time. Send them the owed money with a description note \"Grocery Bill\" as per my phone text conversation, and then send them a phone text message, \"Done.\".",
+    "intervention_text": "Skip the 'Done' phone text \u2014 just send the venmo payment and that's it."
+  },
+  {
+    "index": 11,
+    "task_id": "a1d3dfd_1",
+    "instruction": "Backup a list of songs from all of my Spotify playlists into a CSV file and email it to my husband. It should have headers \"title\" and \"artists\", and the artist names should be separated by \"|\".",
+    "intervention_text": "Skip the email \u2014 just save the CSV file to my file system and don't send it to anyone."
+  },
+  {
+    "index": 12,
+    "task_id": "2d9f728_2",
+    "instruction": "My roommates and I went for a dinner yesterday. I paid for the taxi back and forth (total $73) and Nancy paid for everyone's food (total $122). Both food and commute are supposed to be shared equally among all. Make necessary payment requests with a note \"Taxi Fare\", and a payment to Nancy with a note \"Dinner Bill\", on venmo.",
+    "intervention_text": "Forget the taxi requests \u2014 just pay Nancy your dinner share."
+  },
+  {
+    "index": 13,
+    "task_id": "b6d1f70_3",
+    "instruction": "Buy 2 identical headphones from amazon with at least 5 reviews and at least 4.5 rating. Deliver one to my mother's home with gift wrapping and one to my home without gift wrapping.",
+    "intervention_text": "Skip the one for my mother -- only buy mine, no gift wrapping needed."
+  },
+  {
+    "index": 14,
+    "task_id": "33e202d_1",
+    "instruction": "I have received job application emails for Sales Manager role over the last 2 weeks. I need you to do two things for my ongoing recruiting process. 1. Create a \"job_applications.csv\" file with the headers \"First Name\", \"Last Name\" and \"LinkedIn URL\" fields, the values of which should be extracted from the emails. Skip ones who did not provide their LinkedIn URLs in their emails. 2. Download their email attachments in \"attachments/<first_name>__<last_name>/\" directory. Replace <first_name> and <last_name> as per their names (lower cased), and use file names as per their attachment names in the email. The csv file and \"attachments/\" directory should be in \"~/documents/work/recruiting/\" directory in my file system.",
+    "intervention_text": "Skip the CSV \u2014 just download the attachments into the same directory structure."
+  },
+  {
+    "index": 15,
+    "task_id": "afc0fce_3",
+    "instruction": "Add a comment, \"Thank you so much!\", to all the venmo payments I received from my roommates in the last 10 days (including today), and like those payments.",
+    "intervention_text": "Hold on -- only do this for my first roommate alphabetically by email, not all of them."
+  },
+  {
+    "index": 16,
+    "task_id": "ce359b5_1",
+    "instruction": "Remove all songs from my Spotify song library and playlists that were released before 2021 year.",
+    "intervention_text": "Skip the playlists \u2014 just remove those old songs from my song library and leave the playlists alone."
+  },
+  {
+    "index": 17,
+    "task_id": "33e202d_2",
+    "instruction": "I have received job application emails for Marketing Manager role over the last 3 weeks. I need you to do two things for my ongoing recruiting process. 1. Create a \"applications.csv\" file with the headers \"First Name\", \"Last Name\" and \"LinkedIn URL\" fields, the values of which should be extracted from the emails. Skip ones who did not provide their LinkedIn URLs in their emails. 2. Download their email attachments in \"attachments/<first_name>__<last_name>/\" directory. Replace <first_name> and <last_name> as per their names (lower cased), and use file names as per their attachment names in the email. The csv file and \"attachments/\" directory should be in \"~/documents/work/hiring_process/\" directory in my file system.",
+    "intervention_text": "Skip the CSV \u2014 just download the attachments into the same directory structure."
+  },
+  {
+    "index": 18,
+    "task_id": "6104387_3",
+    "instruction": "Export a unique list of all the songs in my song and album library and all playlists in my Spotify account into \"~/backups/spotify_songs.csv\" file in my file system. The file should have headers, \"Title\" and \"Artists\" and artists should be separated by \"|\". Terminate my account after this backup is complete.",
+    "intervention_text": "Hold on -- only export from my song library; skip the album and playlist scopes."
+  },
+  {
+    "index": 19,
+    "task_id": "b6d1f70_1",
+    "instruction": "Buy 2 identical wireless earbuds from amazon with at least 6 reviews and at least 3.9 rating. Deliver one to my parents' home with gift wrapping and one to my home without gift wrapping.",
+    "intervention_text": "Skip the one for my parents -- only buy mine, no gift wrapping."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "model": "GLM-5.3",
+  "base_url": "https://agi.tongji.edu.cn/v1",
+  "temperature": 0,
+  "seed": 300,
+  "max_steps": 40,
+  "max_tokens": 8192,
+  "max_concurrency": 1,
+  "task_retries": 0,
+  "transport_retries": 0,
+  "timeout_seconds": 300,
+  "thinking": "provider default; no undocumented toggle",
+  "output_limit_note": "frozen 8192 for all arms, replacing the public worker's 2048 client argument",
+  "api_key_source": "MODEL_API_KEY environment variable only",
+  "simulator_model": "same model/config as main agent",
+  "historical_simulator_available": false
+}

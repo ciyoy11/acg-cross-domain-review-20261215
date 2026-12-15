@@ -1,0 +1,10 @@
+{
+  "data_root": "D:\\iclr\\ACG-retail-p0-20261213\\data",
+  "domains": {
+    "retail": {
+      "db_sha256": "413a65160adbdb5fde0ffc0015c49b6d70250b10c18128de169b597af7766765",
+      "tasks_sha256": "8e03ebce7901bd6218e7a7dc3105faa9324091a68058f7fe61c65262868812e8",
+      "policy_sha256": "2c9652afbce57d6e087768d37cda64d31c53d50b3e3225cfdb791bac66466467"
+    }
+  }
+}

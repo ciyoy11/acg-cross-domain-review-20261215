@@ -1,0 +1,14 @@
+{
+  "schema": "attribution-return-model-acceptance-v1",
+  "approved_date": "2026-09-11",
+  "user_approval": "Keep requesting deepseek-v4-flash, accept the official deepseek-flash returned identifier, and record this round separately from prior model results.",
+  "endpoint": "https://api.deepseek.com",
+  "requested_wire_model": "deepseek-v4-flash",
+  "accepted_response_model": "deepseek-flash",
+  "cohort": "results/mechanism/attribution_20260910/accepted_return_20260911",
+  "unchanged": ["task IDs", "seed", "agent/user prompts", "thinking disabled", "decoding", "200-step limit", "three-case concurrency", "four method boundaries", "reward and safety criteria"],
+  "raw_response_model_is_preserved": true,
+  "equivalence_to_historical_model_weights_is_not_asserted": true,
+  "prior_health_failure_is_retained": true,
+  "official_case_requests_before_approval": 0
+}

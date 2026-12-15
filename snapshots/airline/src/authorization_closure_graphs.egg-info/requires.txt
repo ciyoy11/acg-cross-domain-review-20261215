@@ -1,0 +1,8 @@
+
+[dev]
+pytest
+
+[tau]
+jsonschema
+litellm
+pydantic

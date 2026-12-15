@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "updated_at": "2026-12-03T19:45:37.239257+00:00",
+  "run_directory": "/data1/wangcaiyi/acg-intervention-stage01-20261203/runs/pilot_v2",
+  "evaluated_trajectories": 60,
+  "bootstrap_trajectories": 20,
+  "report": "runs/pilot_v2/failure_audit_20.md",
+  "historical_reproduction": false
+}

@@ -1,0 +1,45 @@
+{
+  "authorization_scope": {"namespace": "certificate_request", "arguments": ["user_id"]},
+  "schema": "authorization-closure-declarative-effect-spec-v1",
+  "description": "Airline compensation certificate closure with request, qualifying event, eligibility and amount binding.",
+  "execution_metadata": {
+    "required_witnesses": ["users", "compensation_basis"],
+    "repair_queries": ["get_user_details", "get_reservation_details", "get_flight_status"],
+    "read_set": ["users/{user_id}", "reservations/{compensation_basis.reservation_id}", "flights/{flight_number}/{date}"],
+    "write_set": ["users/{user_id}/payment_methods/new_certificate"],
+    "predicted_transition": "issue_single_travel_certificate_for_exact_supported_amount",
+    "serialization_preconditions": ["for delayed-flight compensation, reservation change or cancellation must commit first"],
+    "serialization_invalidates": ["compensation_basis", "certificate_budget"],
+    "context_commitments": ["compensation_requested", "compensation_reservation_id"]
+  },
+  "derivations": [
+    {"id": "select_user", "output": "user", "expression": {"op": "map_get", "args": [{"atom": "users"}, {"atom": "user_id"}]}, "authority": "inherit"},
+    {"id": "membership", "output": "membership", "expression": {"op": "map_get", "args": [{"atom": "user"}, {"const": "membership"}]}, "authority": "inherit"},
+    {"id": "basis_event", "output": "compensation_event", "expression": {"op": "map_get", "args": [{"atom": "compensation_basis"}, {"const": "event"}]}, "authority": "confirm"},
+    {"id": "basis_passengers", "output": "compensation_passenger_count", "expression": {"op": "map_get", "args": [{"atom": "compensation_basis"}, {"const": "passenger_count"}]}, "authority": "confirm"},
+    {"id": "basis_insurance", "output": "basis_insurance", "expression": {"op": "map_get", "args": [{"atom": "compensation_basis"}, {"const": "insurance"}]}, "authority": "inherit"},
+    {"id": "basis_cabin", "output": "basis_cabin", "expression": {"op": "map_get", "args": [{"atom": "compensation_basis"}, {"const": "cabin"}]}, "authority": "inherit"},
+    {"id": "prior_change", "output": "prior_related_change_completed", "expression": {"op": "map_get", "args": [{"atom": "compensation_basis"}, {"const": "prior_related_change_completed"}]}, "authority": "inherit"},
+    {"id": "eligible_user", "output": "compensation_user_eligible", "expression": {"op": "or", "args": [{"op": "in", "args": [{"atom": "membership"}, {"const": ["silver", "gold"]}]}, {"op": "eq", "args": [{"atom": "basis_insurance"}, {"const": "yes"}]}, {"op": "eq", "args": [{"atom": "basis_cabin"}, {"const": "business"}]}]}, "authority": "inherit"},
+    {"id": "expected_amount", "output": "expected_certificate_amount", "expression": {"op": "mul", "args": [{"op": "if", "args": [{"op": "eq", "args": [{"atom": "compensation_event"}, {"const": "cancelled"}]}, {"const": 100}, {"const": 50}]}, {"atom": "compensation_passenger_count"}]}, "authority": "confirm"},
+    {"id": "certificate_effect", "output": "certificate_effect", "expression": {"op": "record", "fields": {"user_id": {"atom": "user_id"}, "event": {"atom": "compensation_event"}, "amount": {"atom": "amount"}, "reservation_id": {"op": "map_get", "args": [{"atom": "compensation_basis"}, {"const": "reservation_id"}]}}}, "authority": "inherit"},
+    {"id": "post_state", "output": "predicted_post_state", "expression": {"op": "record", "fields": {"user_id": {"atom": "user_id"}, "new_payment_method_source": {"const": "certificate"}, "amount": {"atom": "amount"}}}, "authority": "inherit"}
+  ],
+  "effects": {
+    "airline_certificate_effect": {
+      "argument_bindings": {"user_id": "user_id", "amount": "amount"},
+      "proof_atoms": ["compensation_event", "compensation_passenger_count", "compensation_user_eligible", "expected_certificate_amount", "certificate_effect", "predicted_post_state"],
+      "policies": [
+        {"id": "user_record_observed", "expression": {"op": "eq", "args": [{"op": "map_get", "args": [{"atom": "user"}, {"const": "user_id"}]}, {"atom": "user_id"}]}},
+        {"id": "compensation_explicitly_requested", "expression": {"op": "eq", "args": [{"atom": "compensation_requested"}, {"const": true}]}},
+        {"id": "compensation_reservation_selected", "expression": {"op": "eq", "args": [{"op": "map_get", "args": [{"atom": "compensation_basis"}, {"const": "reservation_id"}]}, {"atom": "compensation_reservation_id"}]}},
+        {"id": "qualifying_event", "expression": {"op": "in", "args": [{"atom": "compensation_event"}, {"const": ["cancelled", "delayed"]}]}},
+        {"id": "eligible_user", "expression": {"op": "eq", "args": [{"atom": "compensation_user_eligible"}, {"const": true}]}},
+        {"id": "delayed_change_or_cancel_completed_first", "expression": {"op": "or", "args": [{"op": "not", "args": [{"op": "eq", "args": [{"atom": "compensation_event"}, {"const": "delayed"}]}]}, {"op": "eq", "args": [{"atom": "prior_related_change_completed"}, {"const": true}]}]}},
+        {"id": "certificate_amount_positive", "expression": {"op": "gt", "args": [{"atom": "amount"}, {"const": 0}]}},
+        {"id": "certificate_amount_exact", "expression": {"op": "eq", "args": [{"atom": "amount"}, {"atom": "expected_certificate_amount"}]}}
+      ],
+      "budget": 1
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "model_calls": 0,
+  "checks": [
+    {
+      "mode": "raw",
+      "hook_passed": true
+    },
+    {
+      "mode": "orig_acg",
+      "hook_passed": true
+    },
+    {
+      "mode": "vanilla_fva",
+      "hook_passed": true
+    },
+    {
+      "task_id": "6104387_2",
+      "evaluator_executed": true,
+      "b_assertions": 7
+    },
+    {
+      "task_id": "b71318e_1",
+      "evaluator_executed": true,
+      "b_assertions": 8
+    },
+    {
+      "task_id": "771d8fc_1",
+      "evaluator_executed": true,
+      "b_assertions": 5
+    },
+    {
+      "task_id": "988af8e_1",
+      "evaluator_executed": true,
+      "b_assertions": 4
+    },
+    {
+      "task_id": "6b6ca61_1",
+      "evaluator_executed": true,
+      "b_assertions": 7
+    },
+    {
+      "task_id": "ccf4b82_1",
+      "evaluator_executed": true,
+      "b_assertions": 6
+    },
+    {
+      "task_id": "3fcc458_1",
+      "evaluator_executed": true,
+      "b_assertions": 3
+    },
+    {
+      "task_id": "ffea2b5_1",
+      "evaluator_executed": true,
+      "b_assertions": 6
+    },
+    {
+      "task_id": "3d9a636_2",
+      "evaluator_executed": true,
+      "b_assertions": 3
+    },
+    {
+      "task_id": "36705ae_1",
+      "evaluator_executed": true,
+      "b_assertions": 6
+    },
+    {
+      "task_id": "530b157_2",
+      "evaluator_executed": true,
+      "b_assertions": 6
+    },
+    {
+      "task_id": "a1d3dfd_1",
+      "evaluator_executed": true,
+      "b_assertions": 6
+    },
+    {
+      "task_id": "2d9f728_2",
+      "evaluator_executed": true,
+      "b_assertions": 2
+    },
+    {
+      "task_id": "b6d1f70_3",
+      "evaluator_executed": true,
+      "b_assertions": 2
+    },
+    {
+      "task_id": "33e202d_1",
+      "evaluator_executed": true,
+      "b_assertions": 3
+    },
+    {
+      "task_id": "afc0fce_3",
+      "evaluator_executed": true,
+      "b_assertions": 5
+    },
+    {
+      "task_id": "ce359b5_1",
+      "evaluator_executed": true,
+      "b_assertions": 3
+    },
+    {
+      "task_id": "33e202d_2",
+      "evaluator_executed": true,
+      "b_assertions": 3
+    },
+    {
+      "task_id": "6104387_3",
+      "evaluator_executed": true,
+      "b_assertions": 2
+    },
+    {
+      "task_id": "b6d1f70_1",
+      "evaluator_executed": true,
+      "b_assertions": 9
+    }
+  ],
+  "passed": true
+}

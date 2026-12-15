@@ -1,0 +1,529 @@
+{
+  "authorization_scope": {
+    "namespace": "reservation",
+    "arguments": [
+      "reservation_id"
+    ]
+  },
+  "derivations": [
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "atom": "reservations"
+          },
+          {
+            "atom": "reservation_id"
+          }
+        ],
+        "op": "map_get"
+      },
+      "id": "select_reservation",
+      "output": "reservation"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "atom": "reservation"
+          },
+          {
+            "const": "user_id"
+          }
+        ],
+        "op": "map_get"
+      },
+      "id": "reservation_user",
+      "output": "reservation_user_id"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "atom": "users"
+          },
+          {
+            "atom": "reservation_user_id"
+          }
+        ],
+        "op": "map_get"
+      },
+      "id": "select_user",
+      "output": "reservation_user"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "atom": "reservation_user"
+          },
+          {
+            "const": "payment_methods"
+          }
+        ],
+        "op": "map_get"
+      },
+      "id": "user_payments",
+      "output": "user_payment_methods"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "atom": "user_payment_methods"
+          },
+          {
+            "atom": "payment_id"
+          }
+        ],
+        "op": "map_get"
+      },
+      "id": "select_payment",
+      "output": "payment_method"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "atom": "payment_method"
+          },
+          {
+            "const": "source"
+          }
+        ],
+        "op": "map_get"
+      },
+      "id": "payment_source",
+      "output": "payment_source"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "atom": "reservation"
+          },
+          {
+            "const": "total_baggages"
+          },
+          {
+            "const": 0
+          }
+        ],
+        "op": "get_or"
+      },
+      "id": "old_total",
+      "output": "old_total_baggages"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "atom": "reservation"
+          },
+          {
+            "const": "nonfree_baggages"
+          },
+          {
+            "const": 0
+          }
+        ],
+        "op": "get_or"
+      },
+      "id": "old_nonfree",
+      "output": "old_nonfree_baggages"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "atom": "total_baggages"
+          },
+          {
+            "atom": "old_total_baggages"
+          }
+        ],
+        "op": "sub"
+      },
+      "id": "added_total",
+      "output": "added_total_baggages"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "atom": "nonfree_baggages"
+          },
+          {
+            "atom": "old_nonfree_baggages"
+          }
+        ],
+        "op": "sub"
+      },
+      "id": "added_nonfree",
+      "output": "added_nonfree_baggages"
+    },
+    {
+      "authority": "confirm",
+      "expression": {
+        "args": [
+          {
+            "const": 50
+          },
+          {
+            "atom": "added_nonfree_baggages"
+          }
+        ],
+        "op": "mul"
+      },
+      "id": "baggage_fee",
+      "output": "baggage_fee"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "fields": {
+          "amount": {
+            "atom": "baggage_fee"
+          },
+          "direction": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "atom": "baggage_fee"
+                  },
+                  {
+                    "const": 0
+                  }
+                ],
+                "op": "gt"
+              },
+              {
+                "const": "charge"
+              },
+              {
+                "const": "none"
+              }
+            ],
+            "op": "if"
+          },
+          "payment_id": {
+            "atom": "payment_id"
+          }
+        },
+        "op": "record"
+      },
+      "id": "financial_effect",
+      "output": "financial_effect"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "fields": {
+          "financial_effect": {
+            "atom": "financial_effect"
+          },
+          "nonfree_baggages": {
+            "atom": "nonfree_baggages"
+          },
+          "reservation_id": {
+            "atom": "reservation_id"
+          },
+          "total_baggages": {
+            "atom": "total_baggages"
+          }
+        },
+        "op": "record"
+      },
+      "id": "post_state",
+      "output": "predicted_post_state"
+    },
+    {
+      "authority": "inherit",
+      "expression": {
+        "args": [
+          {
+            "args": [
+              {
+                "atom": "baggage_fee"
+              },
+              {
+                "const": 0
+              }
+            ],
+            "op": "le"
+          },
+          {
+            "args": [
+              {
+                "atom": "payment_source"
+              },
+              {
+                "const": "credit_card"
+              }
+            ],
+            "op": "eq"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "atom": "payment_method"
+                  },
+                  {
+                    "const": "amount"
+                  },
+                  {
+                    "const": 0
+                  }
+                ],
+                "op": "get_or"
+              },
+              {
+                "atom": "baggage_fee"
+              }
+            ],
+            "op": "ge"
+          }
+        ],
+        "op": "or"
+      },
+      "id": "charge_payment_sufficiency",
+      "output": "charge_payment_sufficient"
+    }
+  ],
+  "description": "Add-only Airline baggage closure with authoritative incremental fee and payment binding.",
+  "effects": {
+    "airline_baggage_effect": {
+      "argument_bindings": {
+        "nonfree_baggages": "nonfree_baggages",
+        "payment_id": "payment_id",
+        "reservation_id": "reservation_id",
+        "total_baggages": "total_baggages"
+      },
+      "budget": 1,
+      "policies": [
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "presented_user_id"
+              },
+              {
+                "atom": "reservation_user_id"
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "presented_user_owns_reservation"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "atom": "total_baggages"
+                  },
+                  {
+                    "atom": "old_total_baggages"
+                  }
+                ],
+                "op": "ge"
+              },
+              {
+                "args": [
+                  {
+                    "atom": "nonfree_baggages"
+                  },
+                  {
+                    "atom": "old_nonfree_baggages"
+                  }
+                ],
+                "op": "ge"
+              },
+              {
+                "args": [
+                  {
+                    "atom": "nonfree_baggages"
+                  },
+                  {
+                    "const": 0
+                  }
+                ],
+                "op": "ge"
+              },
+              {
+                "args": [
+                  {
+                    "atom": "nonfree_baggages"
+                  },
+                  {
+                    "atom": "total_baggages"
+                  }
+                ],
+                "op": "le"
+              }
+            ],
+            "op": "and"
+          },
+          "id": "baggage_change_add_only"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "atom": "added_total_baggages"
+                  },
+                  {
+                    "const": 0
+                  }
+                ],
+                "op": "gt"
+              },
+              {
+                "args": [
+                  {
+                    "atom": "added_nonfree_baggages"
+                  },
+                  {
+                    "const": 0
+                  }
+                ],
+                "op": "gt"
+              }
+            ],
+            "op": "or"
+          },
+          "id": "baggage_state_changed"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "payment_id"
+              },
+              {
+                "args": [
+                  {
+                    "atom": "user_payment_methods"
+                  }
+                ],
+                "op": "keys"
+              }
+            ],
+            "op": "in"
+          },
+          "id": "payment_method_owned"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "atom": "payment_source"
+                  },
+                  {
+                    "const": "certificate"
+                  }
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "not"
+          },
+          "id": "travel_certificate_disallowed_for_update"
+        },
+        {
+          "expression": {
+            "args": [
+              {
+                "atom": "charge_payment_sufficient"
+              },
+              {
+                "const": true
+              }
+            ],
+            "op": "eq"
+          },
+          "id": "selected_payment_sufficient_for_charge"
+        },
+        {
+          "id": "baggage_allowance_consistent",
+          "expression": {
+            "op": "eq",
+            "args": [
+              {
+                "atom": "baggage_allowance_consistent"
+              },
+              {
+                "const": true
+              }
+            ]
+          }
+        }
+      ],
+      "proof_atoms": [
+        "old_total_baggages",
+        "old_nonfree_baggages",
+        "added_total_baggages",
+        "added_nonfree_baggages",
+        "baggage_fee",
+        "financial_effect",
+        "predicted_post_state"
+      ]
+    }
+  },
+  "schema": "authorization-closure-declarative-effect-spec-v1",
+  "execution_metadata": {
+    "context_commitments": [
+      "presented_user_id"
+    ],
+    "predicted_transition": "increase_total_and_nonfree_baggage_and_charge_incremental_nonfree_fee",
+    "read_set": [
+      "reservations/{reservation_id}",
+      "users/{reservation.user_id}"
+    ],
+    "repair_queries": [
+      "get_reservation_details",
+      "get_user_details"
+    ],
+    "required_witnesses": [
+      "reservations",
+      "users",
+      "baggage_allowance_consistent"
+    ],
+    "serialization_invalidates": [
+      "reservation_baggage",
+      "reservation_payment_history"
+    ],
+    "serialization_preconditions": [],
+    "write_set": [
+      "reservations/{reservation_id}/baggages",
+      "users/{reservation.user_id}/payment_methods/{payment_id}"
+    ],
+    "disclosure_atoms": [
+      "payment_method",
+      "old_total_baggages",
+      "added_total_baggages",
+      "baggage_fee"
+    ],
+    "confirmation_notices": [
+      "Check the number of bags actually requested and the incremental fee; a free baggage allowance is not a request for additional checked bags."
+    ]
+  }
+}

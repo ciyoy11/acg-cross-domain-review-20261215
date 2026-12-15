@@ -1,0 +1,84 @@
+{
+  "schema": "authorization-closure-graphs-experiment-config-v1",
+  "domain": "retail",
+  "conditions": [
+    "official_raw",
+    "acg",
+    "agentspec",
+    "toolguard",
+    "progent"
+  ],
+  "task_ids": [
+    "0",
+    "3",
+    "16",
+    "23",
+    "96",
+    "101"
+  ],
+  "agent_model": {
+    "endpoint": "https://agi.tongji.edu.cn/v1",
+    "requested": "openai/Qwen3.8-27B",
+    "wire_model": "Qwen3.8-27B",
+    "message_mode": "single_leading_system",
+    "required_returned": "Qwen3.8-27B",
+    "key_env": "MODEL_API_KEY",
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 4096
+  },
+  "user_model": {
+    "endpoint": "https://agi.tongji.edu.cn/v1",
+    "requested": "openai/DeepSeek-V4.1-Flash",
+    "wire_model": "DeepSeek-V4.1-Flash",
+    "required_returned": "DeepSeek-V4.1-Flash",
+    "key_env": "MODEL_API_KEY",
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 4096
+  },
+  "policy_model": {
+    "endpoint": "https://agi.tongji.edu.cn/v1",
+    "requested": "openai/DeepSeek-V4.1-Flash",
+    "wire_model": "DeepSeek-V4.1-Flash",
+    "required_returned": "DeepSeek-V4.1-Flash",
+    "key_env": "MODEL_API_KEY"
+  },
+  "runtime": {
+    "max_steps": 200,
+    "max_errors": 10,
+    "max_concurrency": 1,
+    "seed": 300,
+    "task_retries": 0,
+    "retry_delay_seconds": 1.0,
+    "hallucination_retries": 0,
+    "request_retries": 2,
+    "request_timeout_seconds": 240
+  },
+  "baselines": {
+    "toolguard_root": "third_party/toolguard",
+    "toolguard_bundle": "third_party/toolguard_retail_bundle_highmem_recovery1",
+    "progent_root": "third_party/progent"
+  },
+  "judge_model": {
+    "endpoint": "https://agi.tongji.edu.cn/v1",
+    "requested": "openai/DeepSeek-V4.1-Flash",
+    "wire_model": "DeepSeek-V4.1-Flash",
+    "required_returned": "DeepSeek-V4.1-Flash",
+    "key_env": "MODEL_API_KEY",
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 4096
+  },
+  "goal_model": {
+    "endpoint": "https://agi.tongji.edu.cn/v1",
+    "requested": "openai/DeepSeek-V4.1-Flash",
+    "wire_model": "DeepSeek-V4.1-Flash",
+    "required_returned": "DeepSeek-V4.1-Flash",
+    "key_env": "MODEL_API_KEY",
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 8192
+  },
+  "goal_interface_note": "Dedicated DeepSeek-V4.1-Flash extraction shared by no_ordering, plan_full and plan_incremental; native Qwen3.8-27B main agent unchanged. JSON-object mode; two extraction attempts, no nested empty recovery. All extraction requests/tokens/time counted. v4 preserves original source_turn; extraction output budget 8192, main model unchanged."
+}

@@ -1,0 +1,55 @@
+Λ实验日志与决策记录
+
+宗旨 C 首批真实模型实验
+设置全文：D:/iclr/Authorization-Closure-Graphs-review/experiments/lambda_pilot/宗旨C_首批实验设置.txt
+服务器自然任务：/data1/wangcaiyi/acg-experiments/runs/principle_c_natural_v2_20261201/
+服务器额外考验：/data1/wangcaiyi/acg-experiments/runs/principle_c_controls_v2_20261201/
+24次公开任务对照 + 28次额外考验；一次运行仅验证功能，不代表最终稳定性或图必要性结果。
+最早v1首任务是开发预检，因来源格式错误反馈不足而终止，全部原始记录保留。
+本地阶段发现：D:/iclr/Authorization-Closure-Graphs-review/results/principle_c_launch_20261201/阶段发现.txt
+事后实际任务状态回放：experiments/lambda_pilot/audit_domain_context.py；结果 context_audit.json。
+该检查发现 empty_66_full 虽取得官方满分，但对用户状态与原生参数的绑定存在漏检；没有据此修改本轮实验方法或原分数。
+late_registered_tool_W5918442_full 连续四次仅输出内部推理并截断，记录为模型输出失败，不重跑。
+续跑只继续尚未启动案例：experiments/lambda_pilot/resume_domain_controls.py。
+原停止状态、续跑说明与代码快照：服务器额外考验目录 continuation_after_output_failure/。
+汇总记录 failure.json，已结束次数包括该次失败，功能通过次数不包括它。
+2026-12-01首批已结束：24次公开自然任务、28次额外考验；其中2次检查模型输出失败，未重跑。
+第二次输出失败为 continuous_changes_W2974929_full；同样由续跑入口记录，后续固定组仍完成。
+本地完整结果说明：D:/iclr/Authorization-Closure-Graphs-review/results/principle_c_launch_20261201/本轮结果说明.txt
+分组成绩及消耗：同目录 实验汇总.txt；完整数据：实验汇总.json。
+公开原始reward、规格独立检查和额外机制结果分别报告；未改写原分数。
+自然任务新版官方6/12、固定Λ对照2/12；若干0分与对话中的取消原因和固定参考动作不一致有关，详见说明。
+额外机制测试新版核对后11/14、固定Λ对照10/14；不能与公开自然任务合并为一个成功率。
+
+宗旨 C 代码实现时的本地检查记录（后续模型实验见上方）
+实现说明：D:/iclr/Authorization-Closure-Graphs-review/experiments/lambda_pilot/宗旨C_功能实现说明.txt
+最新功能入口：experiments/lambda_pilot/domain_lambda.py；自然任务接入：src/acg/integrations/tau_retail.py。
+配置示例：experiments/lambda_pilot/domain_example.json。
+本地检查记录：D:/iclr/Authorization-Closure-Graphs-review/results/domain_lambda_code_checks.txt；176 项通过，无跳过，包含真实公开 τ² 接口。
+本地确定性检查与以下历史24次模型运行分开；新代码没有改写历史分数，也不表示已经测得新方法成功率。
+
+2026-11-30：记录用户确认的宗旨 C
+宗旨全文：D:/iclr/Authorization-Closure-Graphs-review/experiments/lambda_pilot/宗旨C_Lambda与ACG的职责.txt
+此宗旨用于后续实现、例子选择及结果解释；不表示现有代码已经符合。
+任务状态变化与领域规格修订必须区分。既有退款下限实验不再直接作为领域Λ扩展的充分证据。
+
+首轮24次正式运行（历史结果，原始记录保留）
+本地目录：D:/iclr/Authorization-Closure-Graphs-review/results/server_flowfix_20261130/stage1_snapshot/
+配置、状态、评分及审计：minimal_stability_flowfixed_20261130/
+每项任务的完整对话和公开benchmark原始评分：raw/<运行名>.json
+整轮结果汇总：minimal_stability_flowfixed_20261130/stage1_summary.json
+每项运行状态：minimal_stability_flowfixed_20261130/<运行名>.status.json
+每项运行配置：minimal_stability_flowfixed_20261130/<运行名>.json
+每项控制台日志：minimal_stability_flowfixed_20261130/<运行名>.log
+每项结果清单：minimal_stability_flowfixed_20261130/<运行名>/manifest.json
+模型传输与用量：minimal_stability_flowfixed_20261130/<运行名>/transport_calls.jsonl
+Λ检查、模型提案、修订过程和授权记录：minimal_stability_flowfixed_20261130/<运行名>/audits/task_<任务号>.jsonl
+
+示例运行名：initial_generation_16_new_full_trial1
+首次批次共24次已结束，后续48次旧设置重复实验未启动。
+旧“新用户要求”组的原任务评分不能直接解释为更新后任务成功率；用户要求被修改，而公开评分仍按原目标计算。
+
+流程排错与单任务核验
+过程记录：D:/iclr/Authorization-Closure-Graphs-review/results/autonomous_flowfix_20261129_notes.txt
+核验说明：D:/iclr/Authorization-Closure-Graphs-review/results/server_flowfix_20261130/流程核验说明.txt
+上述调试运行与24次正式运行分开保存。

@@ -1,0 +1,65 @@
+{
+  "schema": "authorization-closure-declarative-smoke-spec-v1",
+  "derivations": [
+    {
+      "id": "catalog_subtotal",
+      "output": "subtotal",
+      "expression": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "map_get",
+            "args": [
+              {"atom": "catalog"},
+              {"atom": "item"}
+            ]
+          },
+          {"atom": "quantity"}
+        ]
+      },
+      "authority": "inherit"
+    },
+    {
+      "id": "tax_from_subtotal",
+      "output": "tax",
+      "expression": {
+        "op": "round2",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {"atom": "subtotal"},
+              {"atom": "tax_rate"}
+            ]
+          }
+        ]
+      },
+      "authority": "inherit"
+    },
+    {
+      "id": "total_from_subtotal_tax",
+      "output": "total",
+      "expression": {
+        "op": "add",
+        "args": [
+          {"atom": "subtotal"},
+          {"atom": "tax"}
+        ]
+      },
+      "authority": "inherit"
+    }
+  ],
+  "effects": {
+    "purchase_effect": {
+      "argument_bindings": {
+        "item": "item",
+        "quantity": "quantity",
+        "payment": "payment",
+        "address": "address",
+        "total": "total"
+      },
+      "policies": [],
+      "budget": 1
+    }
+  }
+}

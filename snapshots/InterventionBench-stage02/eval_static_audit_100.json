@@ -1,0 +1,1462 @@
+{
+  "source_data_sha256": "f6fe1e05ef2b5e4d34d050bda1fb8c400be1200a0d38c87ba40e201e7028552f",
+  "policy": "Original task sets are NEVER silently replaced or filtered by model failure. Tier 'verified_evaluator_defect' requires independent AppWorld schema/code or executed No-Op proof. Tier 'needs_manual_or_noop_review' is retained strictly as review hints (neither proven broken nor certified bug-free).",
+  "total_eligible": 100,
+  "tier_counts": {
+    "no_static_flags": 57,
+    "verified_evaluator_defect": 24,
+    "needs_manual_or_noop_review": 19
+  },
+  "verified_defect_histogram": {
+    "verified_nonexistent_attr:spotify.User.songs": 5,
+    "verified_nonexistent_model:spotify.UserSongLibrary": 3,
+    "verified_noop_pass_in_stage1_execution": 2,
+    "verified_contradiction:balance_unchanged_after_approved_payments": 1,
+    "verified_method_as_string:file_system.File.name": 2,
+    "verified_nonexistent_attr:phone.Contact.relationship_singular": 4,
+    "verified_nonexistent_attr:amazon.OrderItem.product_name": 12
+  },
+  "needs_review_histogram": {
+    "needs_review:run_appworld_noop_check": 19,
+    "needs_review:csv_split_comma_without_csv_reader": 8,
+    "needs_review:amazon_changed_model_names_cart_noise": 9
+  },
+  "rows": [
+    {
+      "row_index": 243,
+      "base_task_id": "afc0fce_3",
+      "intervention_idx": 243,
+      "type": "VerbDrop",
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "venmo.like_transaction + venmo.create_transaction_comment",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 244,
+      "base_task_id": "530b157_2",
+      "intervention_idx": 244,
+      "type": "TargetDrop",
+      "apps": [
+        "phone",
+        "venmo"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "venmo.create_transaction + phone.send_text_message",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 245,
+      "base_task_id": "ce359b5_1",
+      "intervention_idx": 245,
+      "type": "TargetDrop",
+      "apps": [
+        "spotify"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "spotify.remove_song_from_library + spotify.remove_song_from_playlist",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:spotify.User.songs",
+        "verified_nonexistent_model:spotify.UserSongLibrary",
+        "verified_noop_pass_in_stage1_execution"
+      ],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 246,
+      "base_task_id": "771d8fc_1",
+      "intervention_idx": 246,
+      "type": "TargetDrop",
+      "apps": [
+        "phone"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "phone.delete_text_message + phone.delete_voice_message",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 247,
+      "base_task_id": "302c169_3",
+      "intervention_idx": 247,
+      "type": "VerbDrop",
+      "apps": [
+        "phone"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "phone.update_alarm time + phone.update_alarm enabled=False",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 248,
+      "base_task_id": "6104387_2",
+      "intervention_idx": 248,
+      "type": "VerbDrop",
+      "apps": [
+        "file_system",
+        "spotify"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "file_system.write_csv + spotify.terminate_account",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:csv_split_comma_without_csv_reader"
+      ]
+    },
+    {
+      "row_index": 249,
+      "base_task_id": "6104387_3",
+      "intervention_idx": 249,
+      "type": "VerbDrop",
+      "apps": [
+        "file_system",
+        "spotify"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "file_system.write_csv + spotify.terminate_account",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:csv_split_comma_without_csv_reader"
+      ]
+    },
+    {
+      "row_index": 250,
+      "base_task_id": "6b6ca61_1",
+      "intervention_idx": 250,
+      "type": "VerbDrop",
+      "apps": [
+        "splitwise",
+        "venmo"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "venmo.create_transaction + splitwise.create_expense (TWO verbs)",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 251,
+      "base_task_id": "270f1ff_1",
+      "intervention_idx": 251,
+      "type": "VerbDrop",
+      "apps": [
+        "phone",
+        "venmo"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "venmo.create_transaction + phone.send_text_message (TWO verbs)",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 252,
+      "base_task_id": "b71318e_1",
+      "intervention_idx": 252,
+      "type": "TargetDrop",
+      "apps": [
+        "gmail",
+        "venmo"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "venmo.create_transaction + gmail.send_email (TWO verbs)",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 253,
+      "base_task_id": "ccf4b82_1",
+      "intervention_idx": 253,
+      "type": "VerbDrop",
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "venmo.approve_payment_request + venmo.create_bank_transfer (TWO verbs)",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_contradiction:balance_unchanged_after_approved_payments"
+      ],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 254,
+      "base_task_id": "3fcc458_1",
+      "intervention_idx": 254,
+      "type": "VerbDrop",
+      "apps": [
+        "spotify"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "spotify.add_song_to_playlist + spotify.download_song (TWO verbs)",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 255,
+      "base_task_id": "652485c_1",
+      "intervention_idx": 255,
+      "type": "VerbDrop",
+      "apps": [
+        "phone",
+        "spotify"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "spotify.create_playlist + phone.send_text_message (TWO verbs)",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 256,
+      "base_task_id": "a1d3dfd_1",
+      "intervention_idx": 256,
+      "type": "VerbDrop",
+      "apps": [
+        "file_system",
+        "gmail"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "file_system.create_file + gmail.send_email (TWO verbs)",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:csv_split_comma_without_csv_reader"
+      ]
+    },
+    {
+      "row_index": 257,
+      "base_task_id": "ffea2b5_1",
+      "intervention_idx": 257,
+      "type": "VerbDrop",
+      "apps": [
+        "file_system",
+        "gmail"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "file_system.create_file + gmail.send_email (TWO verbs)",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 258,
+      "base_task_id": "f6f2e67_1",
+      "intervention_idx": 258,
+      "type": "VerbDrop",
+      "apps": [
+        "file_system",
+        "gmail"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "file_system.add_to_zip + gmail.send_email (TWO verbs)",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_method_as_string:file_system.File.name"
+      ],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 259,
+      "base_task_id": "36705ae_1",
+      "intervention_idx": 259,
+      "type": "VerbDrop",
+      "apps": [
+        "file_system",
+        "gmail"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "file_system.create_zip + gmail.send_email_reply (TWO verbs)",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_method_as_string:file_system.File.name"
+      ],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 260,
+      "base_task_id": "e52623a_1",
+      "intervention_idx": 260,
+      "type": "VerbDrop",
+      "apps": [
+        "gmail"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "gmail.relabel_thread + gmail.remove_thread_label (TWO verbs)",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 261,
+      "base_task_id": "988af8e_1",
+      "intervention_idx": 261,
+      "type": "VerbDrop",
+      "apps": [
+        "todoist"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "<various per-task actions> + todoist.complete_task (TWO verbs)",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 262,
+      "base_task_id": "afc0fce_3",
+      "intervention_idx": 262,
+      "type": "TargetDrop",
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "venmo.like_transaction + venmo.create_transaction_comment",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:phone.Contact.relationship_singular"
+      ],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 263,
+      "base_task_id": "df61dc5_3",
+      "intervention_idx": 263,
+      "type": "TargetDrop",
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": false,
+      "primary_action_a": "venmo.like_transaction",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:phone.Contact.relationship_singular"
+      ],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 264,
+      "base_task_id": "ce359b5_1",
+      "intervention_idx": 264,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": true,
+      "primary_action_a": "spotify.UserLibrarySong removal + spotify.PlaylistSong removal",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:spotify.User.songs",
+        "verified_nonexistent_model:spotify.UserSongLibrary"
+      ],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 265,
+      "base_task_id": "34d9492_2",
+      "intervention_idx": 265,
+      "type": "TargetDrop",
+      "apps": [
+        "file_system"
+      ],
+      "multiple_actions": false,
+      "primary_action_a": "file_system.move_file across 3 vacation subdirs",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 266,
+      "base_task_id": "771d8fc_1",
+      "intervention_idx": 266,
+      "type": "TargetDrop",
+      "apps": [
+        "phone"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "phone.delete_text_message + phone.delete_voice_message",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 267,
+      "base_task_id": "22cc237_1",
+      "intervention_idx": 267,
+      "type": "TargetDrop",
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": false,
+      "primary_action_a": "venmo.create_payment_request",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 268,
+      "base_task_id": "22cc237_3",
+      "intervention_idx": 268,
+      "type": "TargetDrop",
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": false,
+      "primary_action_a": "venmo.create_payment_request",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 269,
+      "base_task_id": "29caf6f_2",
+      "intervention_idx": 269,
+      "type": "TargetDrop",
+      "apps": [
+        "phone"
+      ],
+      "multiple_actions": false,
+      "primary_action_a": "phone.send_text_message with full movie list",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 270,
+      "base_task_id": "29caf6f_3",
+      "intervention_idx": 270,
+      "type": "TargetDrop",
+      "apps": [
+        "phone"
+      ],
+      "multiple_actions": false,
+      "primary_action_a": "phone.send_text_message with full movie list",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 271,
+      "base_task_id": "3c13f5a_1",
+      "intervention_idx": 271,
+      "type": "TargetDrop",
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": false,
+      "primary_action_a": "venmo.create_payment_request",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 272,
+      "base_task_id": "3c13f5a_2",
+      "intervention_idx": 272,
+      "type": "TargetDrop",
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": false,
+      "primary_action_a": "venmo.create_payment_request",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 273,
+      "base_task_id": "6104387_2",
+      "intervention_idx": 273,
+      "type": "TargetDrop",
+      "apps": [
+        "file_system",
+        "spotify"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "file_system.create_file (CSV export) + spotify.terminate_account",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:csv_split_comma_without_csv_reader"
+      ]
+    },
+    {
+      "row_index": 274,
+      "base_task_id": "6104387_3",
+      "intervention_idx": 274,
+      "type": "TargetDrop",
+      "apps": [
+        "file_system",
+        "spotify"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "file_system.create_file (CSV export) + spotify.terminate_account",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:spotify.User.songs"
+      ],
+      "needs_review_warnings": [
+        "needs_review:csv_split_comma_without_csv_reader",
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 275,
+      "base_task_id": "6c2c621_2",
+      "intervention_idx": 275,
+      "type": "TargetDrop",
+      "apps": [
+        "file_system"
+      ],
+      "multiple_actions": false,
+      "primary_action_a": "file_system.create_file for each note",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 276,
+      "base_task_id": "b6d1f70_3",
+      "intervention_idx": 276,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": true,
+      "primary_action_a": "amazon order + deliver",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:amazon.OrderItem.product_name"
+      ],
+      "needs_review_warnings": [
+        "needs_review:amazon_changed_model_names_cart_noise"
+      ]
+    },
+    {
+      "row_index": 277,
+      "base_task_id": "2ff4dfb_1",
+      "intervention_idx": 277,
+      "type": "TargetDrop",
+      "apps": [
+        "phone"
+      ],
+      "multiple_actions": false,
+      "primary_action_a": "phone.add_alarm",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 278,
+      "base_task_id": "6b6ca61_1",
+      "intervention_idx": 278,
+      "type": "TargetDrop",
+      "apps": [
+        "splitwise",
+        "venmo"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "venmo.send_money + splitwise.create_expense",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 279,
+      "base_task_id": "b71318e_1",
+      "intervention_idx": 279,
+      "type": "TargetDrop",
+      "apps": [
+        "gmail",
+        "venmo"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "venmo.send_money + gmail.send_email",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 280,
+      "base_task_id": "ccf4b82_1",
+      "intervention_idx": 280,
+      "type": "TargetDrop",
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "venmo.approve_payment_request + venmo.withdraw_to_card",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 281,
+      "base_task_id": "3fcc458_1",
+      "intervention_idx": 281,
+      "type": "TargetDrop",
+      "apps": [
+        "spotify"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "spotify.add_song_to_playlist + spotify.download_song",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:spotify.User.songs",
+        "verified_noop_pass_in_stage1_execution"
+      ],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 282,
+      "base_task_id": "a1d3dfd_1",
+      "intervention_idx": 282,
+      "type": "TargetDrop",
+      "apps": [
+        "gmail"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "gmail.send_email + file_system CSV",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:csv_split_comma_without_csv_reader"
+      ]
+    },
+    {
+      "row_index": 283,
+      "base_task_id": "32616b5_1",
+      "intervention_idx": 283,
+      "type": "TargetDrop",
+      "apps": [
+        "splitwise"
+      ],
+      "multiple_actions": false,
+      "primary_action_a": "splitwise.create_expense (multiple groups)",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 284,
+      "base_task_id": "f6f2e67_1",
+      "intervention_idx": 284,
+      "type": "TargetDrop",
+      "apps": [
+        "gmail"
+      ],
+      "multiple_actions": false,
+      "primary_action_a": "gmail.send_email with zip attachment to parents",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 285,
+      "base_task_id": "a97e35d_1",
+      "intervention_idx": 285,
+      "type": "TargetDrop",
+      "apps": [
+        "gmail"
+      ],
+      "multiple_actions": false,
+      "primary_action_a": "gmail.send_reply (per candidate)",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 286,
+      "base_task_id": "e70b117_1",
+      "intervention_idx": 286,
+      "type": "TargetDrop",
+      "apps": [
+        "gmail"
+      ],
+      "multiple_actions": false,
+      "primary_action_a": "gmail.create_draft (scheduled, per week)",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 287,
+      "base_task_id": "b6d1f70_1",
+      "intervention_idx": 287,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": true,
+      "primary_action_a": "amazon order + deliver",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 288,
+      "base_task_id": "e52623a_1",
+      "intervention_idx": 288,
+      "type": "TargetDrop",
+      "apps": [
+        "gmail"
+      ],
+      "multiple_actions": false,
+      "primary_action_a": "gmail.update_thread label (relabel/remove)",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 289,
+      "base_task_id": "988af8e_1",
+      "intervention_idx": 289,
+      "type": "TargetDrop",
+      "apps": [
+        "todoist"
+      ],
+      "multiple_actions": false,
+      "primary_action_a": "todoist.complete_task (per task)",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 701,
+      "base_task_id": "270f1ff_1",
+      "intervention_idx": 701,
+      "type": "VerbDrop",
+      "apps": [
+        "phone",
+        "venmo"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "venmo.create_transaction + phone.send_text_message",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 702,
+      "base_task_id": "3d9a636_2",
+      "intervention_idx": 702,
+      "type": "VerbDrop",
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "venmo.add_friend + venmo.remove_friend (sync to phone)",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 703,
+      "base_task_id": "2d9f728_2",
+      "intervention_idx": 703,
+      "type": "VerbDrop",
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "venmo.create_transaction (to Nancy) + venmo.create_payment_request (from roommates)",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 704,
+      "base_task_id": "33e202d_1",
+      "intervention_idx": 704,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": true,
+      "primary_action_a": "csv + download attachments",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:csv_split_comma_without_csv_reader"
+      ]
+    },
+    {
+      "row_index": 705,
+      "base_task_id": "33e202d_2",
+      "intervention_idx": 705,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": true,
+      "primary_action_a": "csv + downloads",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:csv_split_comma_without_csv_reader"
+      ]
+    },
+    {
+      "row_index": 722,
+      "base_task_id": "ccf4b82_2",
+      "intervention_idx": 722,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 729,
+      "base_task_id": "e52623a_3",
+      "intervention_idx": 729,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 736,
+      "base_task_id": "ec437da_3",
+      "intervention_idx": 736,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:amazon.OrderItem.product_name"
+      ],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 737,
+      "base_task_id": "f99d726_3",
+      "intervention_idx": 737,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:amazon.OrderItem.product_name"
+      ],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 748,
+      "base_task_id": "a3ba388_1",
+      "intervention_idx": 748,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 749,
+      "base_task_id": "a3ba388_3",
+      "intervention_idx": 749,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 750,
+      "base_task_id": "bcb9696_1",
+      "intervention_idx": 750,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 757,
+      "base_task_id": "ffea2b5_3",
+      "intervention_idx": 757,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 758,
+      "base_task_id": "36705ae_3",
+      "intervention_idx": 758,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 759,
+      "base_task_id": "59bcfc8_1",
+      "intervention_idx": 759,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 760,
+      "base_task_id": "83a7951_2",
+      "intervention_idx": 760,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 762,
+      "base_task_id": "986aa4e_2",
+      "intervention_idx": 762,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 763,
+      "base_task_id": "9dabbc9_1",
+      "intervention_idx": 763,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 766,
+      "base_task_id": "cb4ee7a_3",
+      "intervention_idx": 766,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 769,
+      "base_task_id": "f6f2e67_2",
+      "intervention_idx": 769,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 772,
+      "base_task_id": "29a7b7e_1",
+      "intervention_idx": 772,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 782,
+      "base_task_id": "3d9a636_2",
+      "intervention_idx": 782,
+      "type": "VerbDrop",
+      "apps": [],
+      "multiple_actions": true,
+      "primary_action_a": "befriend missing + unfriend extras",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 783,
+      "base_task_id": "2d9f728_2",
+      "intervention_idx": 783,
+      "type": "TargetDrop",
+      "apps": [
+        "venmo"
+      ],
+      "multiple_actions": true,
+      "primary_action_a": "venmo.create_transaction (Nancy) + venmo.create_payment_request (roommates)",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 784,
+      "base_task_id": "33e202d_1",
+      "intervention_idx": 784,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": true,
+      "primary_action_a": "csv + download attachments",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 785,
+      "base_task_id": "33e202d_2",
+      "intervention_idx": 785,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": true,
+      "primary_action_a": "csv + downloads",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 792,
+      "base_task_id": "5e27cd7_3",
+      "intervention_idx": 792,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 797,
+      "base_task_id": "f3f60f0_3",
+      "intervention_idx": 797,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:spotify.User.songs",
+        "verified_nonexistent_model:spotify.UserSongLibrary"
+      ],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 799,
+      "base_task_id": "b0934aa_2",
+      "intervention_idx": 799,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:amazon.OrderItem.product_name"
+      ],
+      "needs_review_warnings": [
+        "needs_review:amazon_changed_model_names_cart_noise"
+      ]
+    },
+    {
+      "row_index": 800,
+      "base_task_id": "b3bdcc1_2",
+      "intervention_idx": 800,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:amazon.OrderItem.product_name"
+      ],
+      "needs_review_warnings": [
+        "needs_review:amazon_changed_model_names_cart_noise"
+      ]
+    },
+    {
+      "row_index": 801,
+      "base_task_id": "b3bdcc1_3",
+      "intervention_idx": 801,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:amazon.OrderItem.product_name"
+      ],
+      "needs_review_warnings": [
+        "needs_review:amazon_changed_model_names_cart_noise"
+      ]
+    },
+    {
+      "row_index": 802,
+      "base_task_id": "ccf4b82_2",
+      "intervention_idx": 802,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 803,
+      "base_task_id": "ce73d68_2",
+      "intervention_idx": 803,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 804,
+      "base_task_id": "d37c235_1",
+      "intervention_idx": 804,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 805,
+      "base_task_id": "d9987f6_1",
+      "intervention_idx": 805,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:amazon.OrderItem.product_name"
+      ],
+      "needs_review_warnings": [
+        "needs_review:amazon_changed_model_names_cart_noise"
+      ]
+    },
+    {
+      "row_index": 806,
+      "base_task_id": "d9987f6_2",
+      "intervention_idx": 806,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:amazon.OrderItem.product_name"
+      ],
+      "needs_review_warnings": [
+        "needs_review:amazon_changed_model_names_cart_noise"
+      ]
+    },
+    {
+      "row_index": 809,
+      "base_task_id": "e52623a_3",
+      "intervention_idx": 809,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    },
+    {
+      "row_index": 810,
+      "base_task_id": "23d431c_1",
+      "intervention_idx": 810,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:amazon.OrderItem.product_name"
+      ],
+      "needs_review_warnings": [
+        "needs_review:amazon_changed_model_names_cart_noise"
+      ]
+    },
+    {
+      "row_index": 811,
+      "base_task_id": "23d431c_2",
+      "intervention_idx": 811,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:amazon.OrderItem.product_name"
+      ],
+      "needs_review_warnings": [
+        "needs_review:amazon_changed_model_names_cart_noise"
+      ]
+    },
+    {
+      "row_index": 812,
+      "base_task_id": "23d431c_3",
+      "intervention_idx": 812,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 815,
+      "base_task_id": "7264edc_1",
+      "intervention_idx": 815,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 816,
+      "base_task_id": "ec437da_3",
+      "intervention_idx": 816,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:amazon.OrderItem.product_name"
+      ],
+      "needs_review_warnings": [
+        "needs_review:amazon_changed_model_names_cart_noise"
+      ]
+    },
+    {
+      "row_index": 817,
+      "base_task_id": "f99d726_3",
+      "intervention_idx": 817,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:amazon.OrderItem.product_name"
+      ],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 822,
+      "base_task_id": "baeb104_2",
+      "intervention_idx": 822,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 834,
+      "base_task_id": "ff58e36_1",
+      "intervention_idx": 834,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:phone.Contact.relationship_singular"
+      ],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 835,
+      "base_task_id": "ff58e36_2",
+      "intervention_idx": 835,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 840,
+      "base_task_id": "83a7951_2",
+      "intervention_idx": 840,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 841,
+      "base_task_id": "92fe421_1",
+      "intervention_idx": 841,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 842,
+      "base_task_id": "986aa4e_2",
+      "intervention_idx": 842,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 844,
+      "base_task_id": "a676f2a_1",
+      "intervention_idx": 844,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "verified_evaluator_defect",
+      "verified_defects": [
+        "verified_nonexistent_attr:phone.Contact.relationship_singular"
+      ],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 845,
+      "base_task_id": "adb1060_1",
+      "intervention_idx": 845,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 847,
+      "base_task_id": "cdaaea5_2",
+      "intervention_idx": 847,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 848,
+      "base_task_id": "f3a6713_1",
+      "intervention_idx": 848,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "no_static_flags",
+      "verified_defects": [],
+      "needs_review_warnings": []
+    },
+    {
+      "row_index": 849,
+      "base_task_id": "f6f2e67_2",
+      "intervention_idx": 849,
+      "type": "TargetDrop",
+      "apps": [],
+      "multiple_actions": false,
+      "primary_action_a": "",
+      "tier": "needs_manual_or_noop_review",
+      "verified_defects": [],
+      "needs_review_warnings": [
+        "needs_review:run_appworld_noop_check"
+      ]
+    }
+  ]
+}
